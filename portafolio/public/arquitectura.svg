@@ -29,34 +29,34 @@
   }
   /* SQL to API to UI, then the same path in reverse. */
   @keyframes liftUI {
-    0%,31%,69%,100% { transform:translateY(-38px) }
-    37%,63% { transform:translateY(68px) }
+    0%,31%,69%,100% { transform:translateY(22px) }
+    37%,63% { transform:translateY(84px) }
   }
   @keyframes liftAPI {
-    0%,14%,86%,100% { transform:translateY(-57px) }
-    20%,80% { transform:translateY(57px) }
+    0%,14%,86%,100% { transform:translateY(0px) }
+    20%,80% { transform:translateY(72px) }
   }
-  @keyframes liftSQL { 0%,100% { transform:translateY(38px) } }
-  /* Each panel sits 76 units above its active plate and floats up by 4. */
+  @keyframes liftSQL { 0%,100% { transform:translateY(50px) } }
+  /* Each panel sits 76 units above its active plate and floats up by 2. */
   @keyframes revealSQL {
     0%,2%,14%,86%,98%,100% { opacity:0; transform:translateY(15px) scale(.83) }
     4%,12%,88%,96% { opacity:1; transform:translateY(0) scale(1.12) }
-    8%,92% { opacity:1; transform:translateY(-4px) scale(1.12) }
+    8%,92% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes revealAPI {
     0%,20%,31%,69%,80%,100% { opacity:0; transform:translateY(15px) scale(.83) }
     22%,29%,71%,78% { opacity:1; transform:translateY(0) scale(1.12) }
-    25.5%,74.5% { opacity:1; transform:translateY(-4px) scale(1.12) }
+    25.5%,74.5% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes revealUI {
     0%,37%,63%,100% { opacity:0; transform:translateY(15px) scale(.83) }
     39%,61% { opacity:1; transform:translateY(0) scale(1.12) }
-    50% { opacity:1; transform:translateY(-4px) scale(1.12) }
+    50% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes transfer {
-    0%,12%,88%,100% { transform:translate(29px,388px);color:#b79aff }
-    21%,29%,71%,79% { transform:translate(29px,285px);color:#78b9ff }
-    39%,61% { transform:translate(29px,174px);color:#65f5e2 }
+    0%,12%,88%,100% { transform:translate(29px,400px);color:#b79aff }
+    21%,29%,71%,79% { transform:translate(29px,300px);color:#78b9ff }
+    39%,61% { transform:translate(29px,190px);color:#65f5e2 }
   }
   @keyframes read { 0%,49%,100% {opacity:1} 50%,99% {opacity:0} }
   @keyframes save { 0%,50%,100% {opacity:0} 51%,99% {opacity:1} }
@@ -71,7 +71,7 @@
 <linearGradient id="plate0" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#1d777b"/></linearGradient><linearGradient id="plate1" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#285393"/></linearGradient><linearGradient id="plate2" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#56448e"/></linearGradient>
 </defs>
 <!-- Move the upper endpoints with Angular. Clip the lower ends at SQL. -->
-<clipPath id="guide-limit"><rect width="350" height="388"/></clipPath>
+<clipPath id="guide-limit"><rect width="350" height="400"/></clipPath>
 <g fill="none" stroke="#83bfff" opacity=".55" stroke-dasharray="4 6" clip-path="url(#guide-limit)">
   <path class="guides" d="M29 106V426M321 106V426M99 127V447M251 127V447"/>
 </g>
@@ -83,13 +83,13 @@
 <g class="pulse" fill="none"><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="13" filter="url(#light)"/><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="3" stroke="#efffff"/></g>
 <path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" class="dash" stroke-dasharray="3 4"/>
 </g>
-<g transform="scale(.86)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><ellipse cy="-15" rx="31" ry="11"/><path d="M-31 -15V14C-31 29 31 29 31 14V-15 M-31 0C-31 15 31 15 31 0"/></g>
+<g transform="scale(.73)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><ellipse cy="-15" rx="31" ry="11"/><path d="M-31 -15V14C-31 29 31 29 31 14V-15 M-31 0C-31 15 31 15 31 0"/></g>
 <path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#b79aff"/>
 <text x="184" y="-6" stroke="none" fill="#b79aff" font-family="monospace" font-size="12" letter-spacing="2">03 / DATA</text>
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">SQL</text>
 <text class="sample request" x="184" y="49" fill="#b79aff">CV.sql</text>
 </g></g>
-<g transform="translate(175 312)"><g class="mini window-data">
+<g transform="translate(175 324)"><g class="mini window-data">
 <rect x="-107" y="-43" width="214" height="94" rx="8" fill="#071325" stroke="#bb9bff" stroke-width="1.6"/>
 <path d="M-106 -35Q-106 -42 -98 -42H98Q106 -42 106 -35V-22H-106Z" fill="#bb9bff" opacity=".16"/>
 <g font-family="monospace" font-size="11">
@@ -119,13 +119,13 @@
 <g class="pulse" fill="none"><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="13" filter="url(#light)"/><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="3" stroke="#efffff"/></g>
 <path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" class="dash" stroke-dasharray="3 4"/>
 </g>
-<g transform="scale(.86)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-31 0L0 -17L32 0L0 17Z"/><circle cx="-31" r="8"/><circle cy="-17" r="8"/><circle cx="32" r="8"/><circle cy="17" r="8"/></g>
+<g transform="scale(.73)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-31 0L0 -17L32 0L0 17Z"/><circle cx="-31" r="8"/><circle cy="-17" r="8"/><circle cx="32" r="8"/><circle cy="17" r="8"/></g>
 <path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#78b9ff"/>
 <text x="184" y="-6" stroke="none" fill="#78b9ff" font-family="monospace" font-size="12" letter-spacing="2">02 / API</text>
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">.NET</text>
 <text class="sample request" x="184" y="49" fill="#78b9ff">C#</text>
 </g></g>
-<g transform="translate(175 209)"><g class="mini window-api">
+<g transform="translate(175 224)"><g class="mini window-api">
 <rect x="-107" y="-43" width="214" height="94" rx="8" fill="#071325" stroke="#78b9ff" stroke-width="1.6"/>
 <path d="M-106 -35Q-106 -42 -98 -42H98Q106 -42 106 -35V-22H-106Z" fill="#78b9ff" opacity=".16"/>
 <g font-family="monospace" font-size="11">
@@ -155,13 +155,13 @@
 <g class="pulse" fill="none"><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="13" filter="url(#light)"/><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="3" stroke="#efffff"/></g>
 <path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" class="dash" stroke-dasharray="3 4"/>
 </g>
-<g transform="scale(.86)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-23 -13L-43 0L-23 13 M23 -13L43 0L23 13 M10 -20L-10 20"/></g>
+<g transform="scale(.73)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-23 -13L-43 0L-23 13 M23 -13L43 0L23 13 M10 -20L-10 20"/></g>
 <path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#65f5e2"/>
 <text x="184" y="-6" stroke="none" fill="#65f5e2" font-family="monospace" font-size="12" letter-spacing="2">01 / UI</text>
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">Angular</text>
 <text class="sample request" x="184" y="49" fill="#65f5e2">CV · PDF</text>
 </g></g>
-<g transform="translate(175 98)"><g class="mini window-ui">
+<g transform="translate(175 114)"><g class="mini window-ui">
 <rect x="-107" y="-43" width="214" height="94" rx="8" fill="#071325" stroke="#65f5e2" stroke-width="1.6"/>
 <path d="M-106 -35Q-106 -42 -98 -42H98Q106 -42 106 -35V-22H-106Z" fill="#65f5e2" opacity=".16"/>
 <g font-family="monospace" font-size="11">
