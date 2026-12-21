@@ -4429,3 +4429,7 @@ html { background: var(--bg); scroll-padding-top: 108px; }
   :root body .hero h1 { font-size: clamp(37px, 11.9vw, 66px); margin: 17px 0; }
   .hero-lead { font-size: 17px; }
 }
+@media (max-width: 600px) and (max-height: 675px) {
+  .hero .actions { width: calc(100% - 82px); margin-right: auto; margin-left: 0; }
+  .hero .actions > a { padding-inline: 6px; gap: 4px; }
+}
