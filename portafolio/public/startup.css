@@ -1,0 +1,49 @@
+/* Donato Aquino Barrios: indicador inicial hasta que la aplicación está lista. */
+.startup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 24px;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at center, #102b45 0, #081321 56%, #050b13 100%);
+  color: #eaf6ff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+.startup__grid {
+  position: absolute;
+  inset: -40%;
+  opacity: .18;
+  background-image: linear-gradient(#4de4ce33 1px, transparent 1px), linear-gradient(90deg, #579bff33 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(500px) rotateX(45deg);
+  animation: startup-data 8s linear infinite;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse, #000, transparent 65%);
+}
+.startup__core { position: relative; width: 156px; height: 156px; display: grid; place-items: center; margin-bottom: 30px; }
+.startup__chip { width: 78px; height: 78px; color: #72e5dc; filter: drop-shadow(0 0 12px #4bd7da88); animation: startup-breathe 2.4s ease-in-out infinite; }
+.startup__orbit { position: absolute; border-radius: 50%; border: 1px solid #77bcff38; }
+.startup__orbit::before { content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid transparent; border-top-color: #82dfff; border-right-color: #9785ff; filter: drop-shadow(0 0 6px #5cd9ff); }
+.startup__orbit--outer { inset: 0; animation: startup-spin 3s linear infinite; }
+.startup__orbit--inner { inset: 14px; border-style: dashed; animation: startup-spin 5s linear infinite reverse; }
+.startup__orbit--inner::before { border-top-color: #59e1ba; border-right-color: transparent; }
+.startup__signal { position: absolute; inset: -10px; border: 1px solid #63caff; border-radius: 50%; opacity: 0; animation: startup-signal 3s ease-out infinite; }
+.startup__signal--two { animation-delay: 1.5s; border-color: #a88bff; }
+.startup__name { position: relative; font-size: clamp(16px, 4vw, 20px); font-weight: 650; letter-spacing: .14em; margin: 0 0 10px; }
+.startup__caption { position: relative; color: #91acbf; font-size: 10px; letter-spacing: .32em; margin: 0; }
+.startup__activity { display: flex; gap: 8px; margin-top: 25px; }
+.startup__activity i { width: 4px; height: 4px; border-radius: 50%; background: #75dded; animation: startup-breathe 1.2s ease-in-out infinite; }
+.startup__activity i:nth-child(2) { animation-delay: .2s; }
+.startup__activity i:nth-child(3) { animation-delay: .4s; }
+.startup__fallback { position: relative; max-width: 360px; font-size: 13px; line-height: 1.6; margin-top: 30px; color: #b7cad8; }
+@keyframes startup-spin { to { transform: rotate(360deg); } }
+@keyframes startup-breathe { 50% { opacity: .45; } }
+@keyframes startup-signal { 0% { transform: scale(.85); opacity: .4; } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes startup-data { to { background-position: 0 48px; } }
+@media (prefers-reduced-motion: reduce) { .startup *, .startup *::before { animation: none !important; } .startup__signal { display: none; } }

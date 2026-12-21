@@ -18,8 +18,28 @@
     <meta property="og:url" content="https://portafolio.donato-aquino-barrios.com/" />
     <meta property="og:image" content="https://portafolio.donato-aquino-barrios.com/images/donato-aquino.jpg" />
     <meta name="theme-color" content="#081321" />
+    <link rel="stylesheet" href="startup.css" data-beasties-skip />
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="startup" role="status" aria-label="Cargando portafolio / Loading portfolio">
+        <div class="startup__grid" aria-hidden="true"></div>
+        <div class="startup__core" aria-hidden="true">
+          <span class="startup__orbit startup__orbit--outer"></span>
+          <span class="startup__orbit startup__orbit--inner"></span>
+          <svg class="startup__chip" viewBox="0 0 80 80" fill="none">
+            <path d="M28 10v12m12-12v12m12-12v12M28 58v12m12-12v12m12-12v12M10 28h12M10 40h12M10 52h12m36-24h12M58 40h12M58 52h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="22" y="22" width="36" height="36" rx="10" stroke="currentColor" stroke-width="2"/>
+            <path d="m35 32-8 8 8 8m10-16 8 8-8 8m-3-20-5 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="startup__signal startup__signal--one"></span>
+          <span class="startup__signal startup__signal--two"></span>
+        </div>
+        <p class="startup__name">DONATO AQUINO</p>
+        <p class="startup__caption">PORTAFOLIO</p>
+        <span class="startup__activity" aria-hidden="true"><i></i><i></i><i></i></span>
+        <noscript><p class="startup__fallback">Activa JavaScript para explorar el portafolio. / Enable JavaScript to explore the portfolio.</p></noscript>
+      </div>
+    </app-root>
   </body>
 </html>
