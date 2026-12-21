@@ -10,6 +10,8 @@ Presentación profesional de desarrollo Full Stack, datos e integración de inte
 - Asistente Donato con consultas escritas o por micrófono, preguntas sugeridas, transcripción editable y preferencias de voz adaptables.
 - Contacto por correo o WhatsApp, con validaciones.
 
+Para dictar una consulta, mantén pulsado el micrófono y suéltalo, o toca una vez para comenzar y otra para terminar. Durante la grabación, Enviar también la termina y transcribe. Revisa el texto antes de enviarlo al asistente.
+
 ## Requisitos
 
 Node.js 22 y .NET 10 SDK.

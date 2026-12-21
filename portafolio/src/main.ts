@@ -6,6 +6,7 @@ import {
   inject,
   signal,
   untracked,
+  viewChild,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { CommonModule } from "@angular/common";
@@ -1457,7 +1458,15 @@ const mediaAssets: Record<string, MediaAsset> = {
                   class="button primary"
                   type="submit"
                   [disabled]="
-                    busy() || voiceInputActive() || question.trim().length > 500
+                    busy() ||
+                    (voiceInputActive() &&
+                      voiceInput()?.state() !== 'listening') ||
+                    (!voiceInputActive() && question.trim().length > 500)
+                  "
+                  [attr.title]="
+                    voiceInput()?.state() === 'listening'
+                      ? t('Terminar y transcribir')
+                      : null
                   "
                 >
                   {{ busy() ? t("Consultando…") : t("Enviar ↗") }}
@@ -1623,6 +1632,7 @@ class App {
   private readonly audioCache = new Map<string, string>();
   readonly busy = signal(false);
   readonly voiceInputActive = signal(false);
+  readonly voiceInput = viewChild(VoiceInput);
   readonly questionHints = signal(false);
   question = "";
   readonly conversation = signal<
@@ -2259,6 +2269,10 @@ class App {
     );
   }
   async askAssistant() {
+    if (this.voiceInput()?.state() === "listening") {
+      this.voiceInput()?.finish();
+      return;
+    }
     const text = this.question.trim();
     if (!text || text.length > 500 || this.busy() || this.voiceInputActive())
       return;

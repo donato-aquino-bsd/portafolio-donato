@@ -490,5 +490,6 @@
   "¿Cómo has utilizado Azure?": "كيف استخدمت Azure؟",
   "¿Cómo integras inteligencia artificial?": "كيف تدمج الذكاء الاصطناعي؟",
   "¿Dónde puedo consultar tu CV?": "أين يمكنني الاطلاع على سيرتك الذاتية؟",
-  "Cerrar": "إغلاق"
+  "Cerrar": "إغلاق",
+  "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "اضغط مطولًا ثم ارفع إصبعك، أو انقر لبدء التسجيل وإنهائه. يمكنك أيضًا الضغط على إرسال لتحويل الصوت إلى نص."
 }

@@ -23,11 +23,14 @@ import { PortfolioI18n } from "./i18n";
     <button
       type="button"
       class="voice-trigger"
-      (click)="helpVisible.set(false); toggle()"
+      (click)="onClick($event)"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerCancel($event)"
+      (lostpointercapture)="onPointerCancel($event)"
+      (contextmenu)="$event.preventDefault()"
       (focus)="helpVisible.set(true)"
-      [disabled]="
-        disabled() || state() === 'transcribing' || state() === 'requesting'
-      "
+      [disabled]="disabled() || state() === 'transcribing'"
       [attr.aria-pressed]="state() === 'listening'"
       [attr.aria-describedby]="
         helpVisible() && state() === 'idle' && !notice()
@@ -78,7 +81,9 @@ import { PortfolioI18n } from "./i18n";
     @if (helpVisible() && state() === "idle" && !notice()) {
       <div class="voice-bubble">
         <span id="voice-input-help" role="tooltip">{{
-          t("Pulsa el micrófono, habla y revisa el texto antes de enviarlo.")
+          t(
+            "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir."
+          )
         }}</span>
         <button
           type="button"
@@ -108,6 +113,11 @@ export class VoiceInput implements OnDestroy {
   private timer?: ReturnType<typeof setInterval>;
   private controller?: AbortController;
   private generation = 0;
+  private pointerGesture?: {
+    id: number;
+    startedAt: number;
+    startedCapture: boolean;
+  };
   t(text: string) {
     return this.i18n.t(text);
   }
@@ -135,10 +145,57 @@ export class VoiceInput implements OnDestroy {
           ? "Transcribiendo…"
           : this.notice();
   }
+  // Una pulsación breve fija la grabación; una mantenida termina al soltar.
+  // El clic sintético del puntero no vuelve a activar el micrófono.
+  onPointerDown(event: PointerEvent) {
+    if (
+      !event.isPrimary ||
+      event.button !== 0 ||
+      this.disabled() ||
+      this.pointerGesture ||
+      (this.state() !== "idle" && this.state() !== "listening")
+    )
+      return;
+    event.preventDefault();
+    const startedCapture = this.state() === "idle";
+    this.pointerGesture = {
+      id: event.pointerId,
+      startedAt: event.timeStamp,
+      startedCapture,
+    };
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    this.helpVisible.set(false);
+    if (startedCapture) void this.toggle();
+  }
+  onPointerUp(event: PointerEvent) {
+    const gesture = this.pointerGesture;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    event.preventDefault();
+    this.pointerGesture = undefined;
+    if (!gesture.startedCapture || event.timeStamp - gesture.startedAt >= 350) {
+      if (this.state() === "requesting") this.cancel();
+      else this.finish();
+    }
+  }
+  onPointerCancel(event: PointerEvent) {
+    if (this.pointerGesture?.id === event.pointerId) this.cancel();
+  }
+  onClick(event: MouseEvent) {
+    // Teclado y tecnología de asistencia generan clics sin pulsación de puntero.
+    if (event.detail !== 0 || this.pointerGesture) return;
+    this.helpVisible.set(false);
+    void this.toggle();
+  }
+  finish() {
+    if (this.state() !== "listening" || this.recorder?.state !== "recording")
+      return;
+    this.state.set("transcribing");
+    this.recorder.stop();
+    this.release();
+  }
   async toggle() {
     if (this.state() === "listening") {
-      this.recorder?.stop();
-      this.release();
+      this.finish();
       return;
     }
     if (this.state() !== "idle" || this.disabled()) return;
@@ -195,8 +252,7 @@ export class VoiceInput implements OnDestroy {
       this.state.set("listening");
       this.timer = setInterval(() => {
         this.seconds.update((value) => value + 1);
-        if (this.seconds() >= 60 && recorder.state === "recording")
-          recorder.stop();
+        if (this.seconds() >= 60) this.finish();
       }, 1000);
     } catch {
       if (generation !== this.generation) return;
@@ -256,6 +312,7 @@ export class VoiceInput implements OnDestroy {
     this.stream = undefined;
   }
   cancel() {
+    this.pointerGesture = undefined;
     this.helpVisible.set(false);
     ++this.generation;
     this.controller?.abort();
