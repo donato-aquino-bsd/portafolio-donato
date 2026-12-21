@@ -40,6 +40,8 @@ app.Use(async (context, next) => {
     await next();
 });
 app.UseRateLimiter();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.MapGet("/api/health", (PortfolioAssistant assistant) => Results.Ok(new { status = "ready", aiConfigured = assistant.IsConfigured, persistentDatabase = false }));
 app.MapGet("/api/contact/options",(PortfolioContact contact)=>Results.Ok(new{ready=contact.Ready,whatsAppReady=contact.WhatsAppReady,maxFiles=PortfolioContact.FileCount,maxFileBytes=PortfolioContact.FileLimit}));
 app.MapPost("/api/contact/whatsapp",async(HttpRequest request,PortfolioContact contact,IConfiguration config,CancellationToken ct)=>{

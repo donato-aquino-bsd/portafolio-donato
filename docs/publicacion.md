@@ -1,0 +1,24 @@
+# Publicación del portafolio
+
+La imagen reúne la interfaz y la API bajo un mismo origen HTTPS. El asistente y el formulario requieren configuración privada del servidor; no necesitan una base de datos.
+
+## Preparación
+
+Ejecutar las comprobaciones del README y construir desde la raíz:
+
+```sh
+docker build -t portafolio-donato:release .
+```
+
+Configurar mediante variables de entorno `PortfolioAi__ApiKey`, modelos de conversación, transcripción y voz, así como `PortfolioContact__Enabled`, remitente, destinatario, autenticación SMTP y `PortfolioContact__AllowedOrigins__0`. Los nombres completos se consultan en `appsettings.example.json`. Los valores reales pertenecen al archivo privado del servidor y no a la imagen ni al repositorio.
+
+## Instalación y comprobación
+
+1. Ejecutar una sola instancia y conectar el puerto 8080 únicamente al proxy local del servidor.
+2. Configurar el dominio HTTPS en el proxy y el mismo origen en la API. Mantener las credenciales fuera del directorio público.
+3. Comprobar `/api/health`, `/api/contact/options`, ambos CV, imágenes, documentos y recursos de idiomas.
+4. Probar texto y voz del asistente. El micrófono requiere permiso del visitante y HTTPS.
+5. Probar el formulario sin duplicar envíos reales ya comprobados. Confirmar la entrega con el titular cuando corresponda.
+6. Registrar el commit, el identificador de imagen, la configuración privada y el estado observado. Conservar la imagen previa para volver a ella si falla la nueva.
+
+Los dominios, destinos y verificaciones del entorno del titular se documentan en el respaldo privado. La configuración de publicación no modifica el entorno de desarrollo ni otras aplicaciones.
