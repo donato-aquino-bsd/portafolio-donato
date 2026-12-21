@@ -55,3 +55,9 @@ El repositorio contiene código, recursos públicos y los PDF vigentes. Para res
 ## Autor
 
 Donato Aquino Barrios.
+
+## Perfiles y currículum
+
+[GitHub](https://github.com/donato-aquino-bsd) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/) · [Torre AI](https://torre.ai/donatoaquinobarrios) · [Workana](https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef) · [Directorio completo](docs/perfiles-profesionales.md).
+
+[CV 2027 · Español](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [CV 2027 · English](cv/CV_2027_Donato_Aquino_Barrios_EN.pdf).
