@@ -179,7 +179,6 @@
   "Slack · Linear · Visual Studio / VS Code · documentación · Excel · respaldos y recuperación": "Slack · Linear · Visual Studio / VS Code · documentation · Excel · backups and recovery",
   "Soy": "I am",
   "Stack": "Stack",
-  "Sólo se recuerdan en este navegador tus preferencias de idioma, voz, velocidad y lectura. La conversación no se guarda de forma persistente en el portafolio. El audio reciente y las respuestas se conservan temporalmente en memoria para reproducirlos.": "Only your language, voice, speed and reading preferences are remembered in this browser. The conversation is not persistently saved in the portfolio. Recent audio and responses are temporarily kept in memory to play them back.",
   "T-SQL": "T-SQL",
   "TERADATA": "TERADATA",
   "TU CONSULTA": "YOUR QUERY",
@@ -491,5 +490,8 @@
   "¿Cómo integras inteligencia artificial?": "How do you integrate artificial intelligence?",
   "¿Dónde puedo consultar tu CV?": "Where can I view your CV?",
   "Cerrar": "Close",
-  "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "Hold and release, or tap to start and stop. You can also press Send to transcribe."
+  "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "Hold and release, or tap to start and stop. You can also press Send to transcribe.",
+  "Cargando CV…": "Loading résumé…",
+  "El visor tardó demasiado o no es compatible con este navegador.": "The viewer timed out or is not supported by this browser.",
+  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Preferences stay in this browser. Generated audio stays in this tab for 30 minutes after last use. Reloading clears the chat."
 }

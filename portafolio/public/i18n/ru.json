@@ -179,7 +179,6 @@
   "Slack · Linear · Visual Studio / VS Code · documentación · Excel · respaldos y recuperación": "Slack · Linear · Visual Studio / VS Code · документация · Excel · бэкапы и восстановление",
   "Soy": "Я",
   "Stack": "Стек",
-  "Sólo se recuerdan en este navegador tus preferencias de idioma, voz, velocidad y lectura. La conversación no se guarda de forma persistente en el portafolio. El audio reciente y las respuestas se conservan temporalmente en memoria para reproducirlos.": "В этом браузере запоминаются только ваши предпочтения языка, голоса, скорости и чтения. Разговор не сохраняется постоянно в портфолио. Последнее аудио и ответы временно хранятся в памяти для воспроизведения.",
   "T-SQL": "T-SQL",
   "TERADATA": "TERADATA",
   "TU CONSULTA": "ВАШ ЗАПРОС",
@@ -491,5 +490,8 @@
   "¿Cómo integras inteligencia artificial?": "Как вы интегрируете искусственный интеллект?",
   "¿Dónde puedo consultar tu CV?": "Где можно посмотреть ваше резюме?",
   "Cerrar": "Закрыть",
-  "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "Удерживайте и отпустите или нажмите для начала и завершения. Также можно нажать «Отправить» для расшифровки."
+  "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "Удерживайте и отпустите или нажмите для начала и завершения. Также можно нажать «Отправить» для расшифровки.",
+  "Cargando CV…": "Загрузка резюме…",
+  "El visor tardó demasiado o no es compatible con este navegador.": "Истекло время ожидания или браузер не поддерживает просмотр.",
+  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Настройки остаются в браузере, созданное аудио — в этой вкладке 30 минут после последнего использования. При перезагрузке чат очищается."
 }

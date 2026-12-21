@@ -63,7 +63,18 @@ import type {
       </button>
     </nav>
     @if (busy()) {
-      <p class="pdf-status" role="status">{{ t("Preparando página…") }}</p>
+      <div class="pdf-status" role="status"><div class="startup__core" aria-hidden="true">
+          <span class="startup__orbit startup__orbit--outer"></span>
+          <span class="startup__orbit startup__orbit--inner"></span>
+          <svg class="startup__chip" viewBox="0 0 80 80" fill="none">
+            <path d="M28 10v12m12-12v12m12-12v12M28 58v12m12-12v12m12-12v12M10 28h12M10 40h12M10 52h12m36-24h12M58 40h12M58 52h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="22" y="22" width="36" height="36" rx="10" stroke="currentColor" stroke-width="2"/>
+            <path d="m35 32-8 8 8 8m10-16 8 8-8 8m-3-20-5 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="startup__signal startup__signal--one"></span>
+          <span class="startup__signal startup__signal--two"></span>
+        </div>
+        {{ total() ? t("Preparando página…") : t("Cargando CV…") }}</div>
     }
     @if (error()) {
       <p class="pdf-status" role="alert">
@@ -72,7 +83,7 @@ import type {
     }
     <div
       #container
-      class="pdf-scroll"
+      class="pdf-scroll" [style.visibility]="busy() || error() ? 'hidden' : 'visible'"
       tabindex="0"
       [attr.aria-label]="t('Documento PDF; desplázate para recorrer la página')"
     >
@@ -87,6 +98,7 @@ import type {
   styles: [
     `
       :host {
+        position: relative;
         display: flex;
         flex-direction: column;
         width: 100%;
@@ -156,9 +168,22 @@ import type {
       .pdf-status {
         margin: 0;
         padding: 8px;
-        font: 11px system-ui;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        overflow: auto;
+        z-index: 2;
+        font: 600 16px/1.6 system-ui;
         color: #c2d3ec;
-        background: #142c46;
+        background: radial-gradient(ellipse at center, #15364e, #081321 76%);
+      }
+      .startup__core {
+        flex-shrink: 0;
+        zoom: .68;
       }
       .pdf-readable {
         position: absolute;
@@ -219,7 +244,17 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   private rendering?: RenderTask;
   private observer?: ResizeObserver;
   private previousWidth = 0;
+  private deadline?: number;
+  private startDeadline() {
+    clearTimeout(this.deadline);
+    this.deadline = window.setTimeout(() => {
+      this.error.set("El visor tardó demasiado o no es compatible con este navegador.");
+      this.busy.set(false);
+      this.dispose();
+    }, 20000);
+  }
   async ngAfterViewInit() {
+    this.startDeadline();
     try {
       const pdf = await import("pdfjs-dist");
       if (this.closed) return;
@@ -247,6 +282,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
       this.observer.observe(this.container.nativeElement);
     } catch {
       if (!this.closed) {
+        clearTimeout(this.deadline);
         this.error.set("No se pudo cargar el documento.");
         this.busy.set(false);
       }
@@ -254,6 +290,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   }
   private async render() {
     if (!this.document || this.closed) return;
+    if (!this.busy()) this.startDeadline();
     this.busy.set(true);
     this.error.set("");
     try {
@@ -293,6 +330,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
     } catch {
       if (!this.closed) this.error.set("No se pudo dibujar la página.");
     } finally {
+      clearTimeout(this.deadline);
       if (!this.closed) this.busy.set(false);
     }
   }
@@ -315,6 +353,11 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
     }
   }
   ngOnDestroy() {
+    this.dispose();
+  }
+  private dispose() {
+    clearTimeout(this.deadline);
+    if (this.closed) return;
     this.closed = true;
     this.observer?.disconnect();
     this.rendering?.cancel();

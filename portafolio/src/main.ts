@@ -1,3 +1,4 @@
+import { SpeechCache } from "./speech-cache";
 import {
   Component,
   HostListener,
@@ -181,6 +182,7 @@ const mediaAssets: Record<string, MediaAsset> = {
       ><code class="code-drift code-three">await response.json();</code
       ><code class="code-drift code-four">context → response → voice</code>
     </div>
+    <div class="site-header">
     <header class="topbar shell">
       <a
         class="wordmark"
@@ -240,6 +242,7 @@ const mediaAssets: Record<string, MediaAsset> = {
         <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
     </header>
+    </div>
     @if (menuOpen()) {
       <button
         class="site-menu-backdrop"
@@ -1304,7 +1307,7 @@ const mediaAssets: Record<string, MediaAsset> = {
                 <p>
                   {{
                     t(
-                      "Sólo se recuerdan en este navegador tus preferencias de idioma, voz, velocidad y lectura. La conversación no se guarda de forma persistente en el portafolio. El audio reciente y las respuestas se conservan temporalmente en memoria para reproducirlos."
+                      "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar."
                     )
                   }}
                 </p>
@@ -1629,7 +1632,7 @@ class App {
   private readonly soundSamples = new Uint8Array(512);
   private speechRequest?: AbortController;
   private chatRequest?: AbortController;
-  private readonly audioCache = new Map<string, string>();
+  private readonly audioCache = new SpeechCache();
   readonly busy = signal(false);
   readonly voiceInputActive = signal(false);
   readonly voiceInput = viewChild(VoiceInput);
@@ -1703,6 +1706,8 @@ class App {
     } catch {
       /* A disabled store never prevents the conversation. */
     }
+    if (this.voiceEnabled())
+      void this.speech("portfolio-greeting").catch(() => {}); // Retry on user request.
     let previousLocale = this.locale();
     effect(() => {
       const locale = this.locale();
@@ -1794,7 +1799,6 @@ class App {
     this.chatRequest?.abort();
     window.visualViewport?.removeEventListener("resize", this.syncViewport);
     window.removeEventListener("resize", this.syncViewport);
-    for (const url of this.audioCache.values()) URL.revokeObjectURL(url);
   }
   // Guarda el disparador del modal para devolver el foco y mantiene las demostraciones separadas de los datos personales.
   openMedia(id: string, event?: Event) {
@@ -2112,6 +2116,11 @@ class App {
     document.querySelector<HTMLAudioElement>("#assistant-audio")?.pause();
     this.speechBusy.set(false);
   }
+  private speech(answerId: string) {
+    return this.audioCache.get({
+      answerId, locale: this.locale(), voice: this.voice(), rate: this.speechRate(),
+    });
+  }
   async playSpeech(answerId: string) {
     this.stopAudio();
     this.audioNotice.set("");
@@ -2121,43 +2130,7 @@ class App {
     this.speechRequest = controller;
     this.speechBusy.set(true);
     try {
-      const cacheKey = [
-        answerId,
-        this.locale(),
-        this.voice(),
-        this.speechRate(),
-      ].join("|");
-      let url = this.audioCache.get(cacheKey);
-      if (!url) {
-        const response = await fetch("/api/assistant/speech", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            answerId,
-            locale: this.locale(),
-            voice: this.voice(),
-            rate: this.speechRate(),
-          }),
-          signal: controller.signal,
-        });
-        if (!response.ok) {
-          const error = await response.json().catch(() => null);
-          throw new Error(
-            error?.error ||
-              "La voz no está disponible por ahora. Puedes leer la respuesta.",
-          );
-        }
-        const blob = await response.blob();
-        if (!blob.type.startsWith("audio/") || !blob.size)
-          throw new Error("No se recibió un audio válido.");
-        url = URL.createObjectURL(blob);
-        if (this.audioCache.size >= 4) {
-          const oldest = this.audioCache.keys().next().value!;
-          URL.revokeObjectURL(this.audioCache.get(oldest)!);
-          this.audioCache.delete(oldest);
-        }
-        this.audioCache.set(cacheKey, url);
-      }
+      const url = await this.speech(answerId);
       if (controller.signal.aborted || !this.demo()) return;
       this.audioUrl.set(url);
       setTimeout(() => {
@@ -2176,13 +2149,9 @@ class App {
             );
         }
       });
-    } catch (error) {
+    } catch {
       if (!controller.signal.aborted)
-        this.audioNotice.set(
-          error instanceof Error
-            ? error.message
-            : "La voz no está disponible. La respuesta escrita sigue aquí.",
-        );
+        this.audioNotice.set("La voz no está disponible. La respuesta escrita sigue aquí.");
     } finally {
       if (this.speechRequest === controller) this.speechBusy.set(false);
     }
