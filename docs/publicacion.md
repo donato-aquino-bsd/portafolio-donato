@@ -17,6 +17,7 @@ Configurar mediante variables de entorno `PortfolioAi__ApiKey`, modelos de conve
 1. Ejecutar una sola instancia y conectar el puerto 8080 únicamente al proxy local del servidor.
 2. Configurar el dominio HTTPS en el proxy y el mismo origen en la API. Mantener las credenciales fuera del directorio público.
 3. Comprobar `/api/health`, `/api/contact/options`, ambos CV, imágenes, documentos y recursos de idiomas.
+   Revisar también el primer acceso: el icono del navegador, el icono táctil y la vista previa deben usar los recursos tecnológicos de `public/brand`; la pantalla inicial utiliza el loader SVG/CSS. La fotografía pertenece a la presentación profesional.
 4. Probar texto y voz del asistente. El micrófono requiere permiso del visitante y HTTPS.
 5. Probar el formulario sin duplicar envíos reales ya comprobados. Confirmar la entrega con el titular cuando corresponda.
 6. Registrar el commit, el identificador de imagen, la configuración privada y el estado observado. Conservar la imagen previa para volver a ella si falla la nueva.
