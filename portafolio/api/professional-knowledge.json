@@ -4,20 +4,20 @@
   "experience": [
     {
       "organization": "BSD Enterprise",
-      "period": "2019 a Actualidad",
+      "period": "Septiembre de 2019 a la actualidad",
       "role": "Analista SQL / Full Stack Developer",
       "work": "Trabajo remoto. Sistemas empresariales Angular y .NET, APIs REST, ETL con SSIS/DTSX, Data Warehouse, Teradata, SQL Server, T-SQL, optimización de consultas, SQL Server Agent, análisis de incidencias y participación en despliegues DEV/QA/PROD."
     },
     {
-      "role": "Desarrollador independiente",
-      "period": "Actualidad",
+      "role": "Desarrollador de software independiente",
+      "period": "Desde 2024 (inicio aproximado) hasta la actualidad",
       "work": "Comercio electrónico, portales con usuarios y roles, catálogos, pedidos, capacitación, reportes, importación y exportación, tareas programadas, reintentos y prevención de duplicados. Integración de asistentes de IA para texto, imágenes y audio, documentación, respaldos y recuperación. No se publican nombres ni datos de aplicaciones privadas."
     },
     {
       "organization": "Xalapa Systems",
-      "period": "2016 a 2019",
-      "role": "Desarrollo de software",
-      "work": "Aplicaciones web y móviles híbridas, backend e integración de datos."
+      "period": "Enero de 2016 a agosto de 2019 (meses aproximados)",
+      "role": "Full Stack Developer",
+      "work": "Desarrollo web y móvil híbrido con PHP, MySQL, Bootstrap y jQuery. Gestión de datos e integración de funciones web y backend."
     }
   ],
   "skills": {
@@ -30,7 +30,13 @@
       "Tailwind CSS",
       "HTML",
       "CSS",
-      "SCSS"
+      "SCSS",
+      "Signals",
+      "Reactive Forms",
+      "Routing",
+      "Lazy Loading",
+      "Chart.js",
+      "Conocimientos de React.js y Svelte"
     ],
     "backend": [
       "C#",
@@ -61,7 +67,10 @@
       "Linux",
       "Postman",
       "Visual Studio",
-      "VS Code"
+      "VS Code",
+      "Azure DevOps",
+      "IIS",
+      "CI/CD"
     ],
     "ai": [
       "OpenAI API",
@@ -76,13 +85,21 @@
       "Linear",
       "documentación",
       "Excel",
-      "respaldos y recuperación"
+      "respaldos y recuperación",
+      "ReportLab",
+      "PyMuPDF",
+      "PDF.js",
+      "Google Drive"
+    ],
+    "mobile": [
+      "Ionic",
+      "Cordova"
     ]
   },
   "levels": "Más de cinco años en Angular y SQL. Aproximadamente dos años de IA aplicada, nivel intermedio. No se afirma entrenamiento de modelos fundacionales ni certificaciones no verificadas.",
   "languages": "Español nativo. Inglés de lectura intermedia, sin dominio conversacional.",
   "workPreference": "Trabajo remoto / home office, desde México.",
-  "education": "Ingeniería en Sistemas Computacionales, titulado, Instituto Tecnológico Superior de Xalapa.",
+  "education": "Ingeniería en Sistemas Computacionales, titulado, Instituto Tecnológico Superior de Xalapa, Veracruz, México.",
   "contact": {
     "linkedin": "https://www.linkedin.com/in/donato-aquino-barrios-82096a58/",
     "github": "https://github.com/donato-aquino-bsd",

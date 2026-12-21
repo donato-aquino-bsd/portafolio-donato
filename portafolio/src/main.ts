@@ -48,7 +48,7 @@ const mediaAssets: Record<string, MediaAsset> = {
     kind: "pdf",
   },
   cvEn: {
-    title: "CV 2027 · English",
+    title: "CV 2027 · Inglés",
     url: "/cv/CV_2027_Donato_Aquino_Barrios_EN.pdf",
     kind: "pdf",
   },
@@ -259,7 +259,7 @@ const mediaAssets: Record<string, MediaAsset> = {
           <p class="hero-intro">{{ t("Desarrollo soluciones con Angular, .NET y SQL; conecto procesos, información e inteligencia artificial.") }}</p>
           <div class="actions">
             <a class="button primary" href="#proyectos"
-              >{{ t("Explorar proyectos") }} <span>↘</span></a
+              >{{ t("Explorar especialidades") }} <span aria-hidden="true">↘</span></a
             ><a
               class="text-link"
               [href]="primaryCv().url"
@@ -273,13 +273,13 @@ const mediaAssets: Record<string, MediaAsset> = {
               >{{
                 primaryCvLanguage() === "es"
                   ? t("Ver CV · Español ↗")
-                  : t("CV · English ↗")
+                  : t("Ver CV · Inglés ↗")
               }}</a
             >
           </div>
           <div class="hero-meta">
-            <span>{{ t("⌁ Angular & SQL · +5 años") }}</span
-            ><span>{{ t("◎ Remoto / home office") }}</span>
+            <span>{{ t("⌁ Angular y SQL · más de 5 años") }}</span
+            ><span>{{ t("◎ IA aplicada · nivel intermedio, 2 años aprox.") }}</span>
           </div>
         </div>
         <picture class="stack-design">
@@ -388,7 +388,7 @@ const mediaAssets: Record<string, MediaAsset> = {
                 </div>
                 <div class="specialty-visual">
                   {{ t("APIs REST → ETL") }}<br /><strong>{{
-                    t("SQL Server · Teradata")
+                    t("Data Warehouse · SQL Server · Teradata")
                   }}</strong>
                 </div>
                 <div class="code-status">
@@ -477,65 +477,49 @@ const mediaAssets: Record<string, MediaAsset> = {
                 >{{ t("Resolver.") }}</span
               >
             </h2>
-            <p class="experience-intro">
-              {{
-                t(
-                  "Más de cinco años en Angular y SQL. Aproximadamente dos años integrando IA a nivel intermedio."
-                )
-              }}
-            </p>
-            <div class="experience-cv-actions">
-              <a
-                class="text-link"
-                href="/cv/CV_2027_Donato_Aquino_Barrios.pdf"
-                (click)="openMedia('cvEs', $event)"
-                aria-haspopup="dialog"
-                >{{ t("CV · Español ↗") }}</a
-              >
-              <a
-                class="text-link"
-                href="/cv/CV_2027_Donato_Aquino_Barrios_EN.pdf"
-                (click)="openMedia('cvEn', $event)"
-                aria-haspopup="dialog"
-                >{{ t("CV · English ↗") }}</a
-              >
-            </div>
+            <dl class="credentials">
+              <dt>{{ t("Formación") }}</dt>
+              <dd>{{ t("Ingeniería en Sistemas Computacionales · Titulado") }}</dd>
+              <dd>Instituto Tecnológico Superior de Xalapa, Veracruz, México</dd>
+              <dt>{{ t("Idiomas") }}</dt>
+              <dd>{{ t("Español nativo · Inglés de lectura intermedia, sin dominio conversacional.") }}</dd>
+            </dl>
           </div>
           <div class="timeline">
             <article>
               <span class="timeline-dot"></span>
-              <p class="tiny-label">{{ t("2019 — ACTUALIDAD") }}</p>
+              <p class="tiny-label">{{ t("Sept. 2019 — actualidad") }}</p>
               <h3>{{ t("Analista SQL / Full Stack Developer") }}</h3>
               <h4>{{ t("BSD Enterprise") }}</h4>
               <p>
                 {{
                   t(
-                    "Sistemas empresariales con Angular y .NET; ETL, Data Warehouse, Teradata, optimización SQL y participación en despliegues."
+                    "Desarrollo sistemas empresariales con Angular, .NET Core y APIs REST. Diseño procesos ETL con SSIS y DTSX, optimizo consultas y superviso tareas con SQL Server Agent."
                   )
                 }}
               </p>
             </article>
             <article>
               <span class="timeline-dot"></span>
-              <p class="tiny-label">{{ t("ACTUALIDAD") }}</p>
+              <p class="tiny-label">{{ t("Desde 2024 (inicio aprox.)") }}</p>
               <h3>{{ t("Desarrollo independiente") }}</h3>
               <p>
                 {{
                   t(
-                    "Comercio electrónico, portales con roles y permisos, capacitación, reportes, servicios programados e integración de asistentes con IA."
+                    "Desarrollo tiendas en línea y portales con roles y permisos. Automatizo la sincronización de datos con reintentos y prevención de duplicados e integro asistentes de texto, voz e imágenes."
                   )
                 }}
               </p>
             </article>
             <article>
               <span class="timeline-dot"></span>
-              <p class="tiny-label">2016 — 2019</p>
-              <h3>{{ t("Desarrollo de software") }}</h3>
+              <p class="tiny-label">{{ t("Ene. 2016 — ago. 2019 (meses aprox.)") }}</p>
+              <h3>{{ t("Desarrollador Full Stack") }}</h3>
               <h4>{{ t("Xalapa Systems") }}</h4>
               <p>
                 {{
                   t(
-                    "Aplicaciones web y móviles híbridas, backend e integración de datos."
+                    "Desarrollé aplicaciones web y móviles híbridas con PHP, MySQL, Bootstrap y jQuery. Integré funciones del servidor y gestioné datos."
                   )
                 }}
               </p>
@@ -707,21 +691,6 @@ const mediaAssets: Record<string, MediaAsset> = {
           }}
         </p>
         <portfolio-contact />
-        <div class="actions">
-          <a
-            class="button primary"
-            href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >{{ t("Conectar en LinkedIn ↗") }}</a
-          ><a
-            class="button secondary"
-            href="https://github.com/donato-aquino-bsd"
-            target="_blank"
-            rel="noopener noreferrer"
-            >{{ t("Explorar GitHub ↗") }}</a
-          >
-        </div>
         <nav
           class="profile-links"
           [attr.aria-label]="t('Perfiles profesionales de Donato')"
@@ -763,13 +732,6 @@ const mediaAssets: Record<string, MediaAsset> = {
             ><small>{{ t("Servicios profesionales ↗") }}</small></a
           >
         </nav>
-        <p class="language-note">
-          {{
-            t(
-              "Español nativo · Inglés de lectura intermedia, sin dominio conversacional."
-            )
-          }}
-        </p>
       </section>
     </main>
     <footer class="shell">
@@ -1251,13 +1213,6 @@ const mediaAssets: Record<string, MediaAsset> = {
                 <p>
                   {{
                     t(
-                      "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio."
-                    )
-                  }}
-                </p>
-                <p>
-                  {{
-                    t(
                       "No acepta contratos, envía mensajes ni realiza gestiones. Usa los perfiles profesionales para contactar a Donato."
                     )
                   }}
@@ -1612,37 +1567,37 @@ class App {
       name: "Frontend",
       references: ["angular"],
       icon: "⌘",
-      text: "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS",
+      text: "AngularJS · Angular 11–22 · TypeScript · RxJS · Signals · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS",
     },
     {
       name: "Backend",
       references: ["dotnet", "mvc"],
       icon: "{ }",
-      text: "C# · .NET / ASP.NET MVC · Entity Framework Core · APIs REST · Node.js · PHP",
+      text: "C# · .NET Framework · .NET Core · .NET 10 · ASP.NET MVC · Entity Framework Core · APIs REST · Node.js · PHP",
     },
     {
       name: "Datos & DWH",
       references: ["sql", "teradata", "etl"],
       icon: "▥",
-      text: "SQL Server · Teradata · T-SQL · PostgreSQL · MySQL · SSIS / DTSX · SQL Server Agent",
+      text: "Data Warehouse · SQL Server · Teradata · T-SQL · PostgreSQL · MySQL · SSIS / DTSX · SQL Server Agent",
     },
     {
       name: "Nube & entrega",
       references: ["azure"],
       icon: "↗",
-      text: "Azure · máquinas virtuales · Docker · Git / GitHub · CI/CD · Windows / Linux · Postman",
+      text: "Azure · Azure DevOps · IIS · máquinas virtuales · Docker · Git / GitHub · CI/CD · Windows / Linux · Postman",
     },
     {
       name: "IA & automatización",
       references: ["ai", "automation"],
       icon: "✦",
-      text: "OpenAI API · Codex · incorporación de Claude · contexto · conocimiento · Python · PowerShell",
+      text: "OpenAI Responses API · Codex · incorporación de Claude · contexto · conocimiento · Python · PowerShell",
     },
     {
       name: "Colaboración",
       references: ["documents", "recovery"],
       icon: "◎",
-      text: "Slack · Linear · Visual Studio / VS Code · documentación · Excel · respaldos y recuperación",
+      text: "Slack · Linear · Visual Studio / VS Code · PDF.js · Google Drive · documentación · Excel · respaldos y recuperación",
     },
     {
       name: "Correo e integraciones",
