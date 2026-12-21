@@ -2,6 +2,8 @@
 
 Presentación profesional de desarrollo Full Stack, datos e integración de inteligencia artificial. Incluye experiencia, especialidades, ejemplos interactivos, currículum en español e inglés y formulario de contacto.
 
+[Visitar portafolio](https://portafolio.donato-aquino-barrios.com)
+
 ## Funciones
 
 - Diseño adaptable a escritorio, tablet y móvil.
