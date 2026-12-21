@@ -52,11 +52,7 @@ const mediaAssets: Record<string, MediaAsset> = {
     url: "/cv/CV_2027_Donato_Aquino_Barrios_EN.pdf",
     kind: "pdf",
   },
-  portrait: {
-    title: "Donato Aquino Barrios · Foto profesional",
-    url: "/images/donato-aquino.jpg",
-    kind: "image",
-  },
+
 };
 
 @Component({
@@ -253,29 +249,14 @@ const mediaAssets: Record<string, MediaAsset> = {
     }
     <main id="contenido">
       <section id="inicio" class="hero shell">
-        <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="live-dot"></span>
             {{ t("DESARROLLADOR FULL STACK · TRABAJO REMOTO") }}
           </div>
-          <h1>
-            {{ t("Del dato") }}<br />{{ t("al") }}
-            <span class="gradient">{{ t("producto.") }}</span>
-          </h1>
-          <p class="hero-lead">
-            {{ t("Interfaces claras. Sistemas conectados.") }}<br />{{
-              t("Datos que trabajan a tu favor.")
-            }}
-          </p>
-          <p class="hero-intro">
-            {{ t("Soy") }} <strong>{{ t("Donato Aquino Barrios") }}</strong
-            >{{
-              t(
-                ". Desarrollo soluciones con Angular, .NET y SQL; conecto procesos, información e inteligencia artificial."
-              )
-            }}
-          </p>
+          <h1 dir="ltr">Donato<br/><span class="gradient">Aquino Barrios</span></h1>
+          <p class="hero-lead">{{ t("Interfaces claras. Sistemas conectados.") }}<br/>{{ t("Datos que trabajan a tu favor.") }}</p>
+          <p class="hero-intro">{{ t("Desarrollo soluciones con Angular, .NET y SQL; conecto procesos, información e inteligencia artificial.") }}</p>
           <div class="actions">
             <a class="button primary" href="#proyectos"
               >{{ t("Explorar proyectos") }} <span>↘</span></a
@@ -301,39 +282,7 @@ const mediaAssets: Record<string, MediaAsset> = {
             ><span>{{ t("◎ Remoto / home office") }}</span>
           </div>
         </div>
-        <aside class="profile-card">
-          <div class="profile-top">
-            <span class="tiny-label">{{ t("PERFIL / 01") }}</span
-            ><span class="status-light">{{
-              t("DESARROLLO E INNOVACIÓN")
-            }}</span>
-          </div>
-          <button
-            class="portrait-preview"
-            type="button"
-            (click)="openMedia('portrait')"
-            [attr.aria-label]="t('Ampliar foto de Donato Aquino Barrios')"
-            aria-haspopup="dialog"
-          >
-            <img
-              class="portrait"
-              src="/images/donato-aquino.jpg"
-              [attr.alt]="t('Donato Aquino Barrios')"
-              width="460"
-              height="460"
-            />
-          </button>
-          <div class="profile-bottom">
-            <div>
-              <strong>{{ t("Donato Aquino") }}</strong
-              ><span>{{ t("Full Stack · Datos · IA aplicada") }}</span>
-            </div>
-            <span class="profile-arrow">↗</span>
-          </div>
-          <div class="profile-code">
-            <span>const enfoque =</span> 'construir, comprobar, mejorar';
-          </div>
-        </aside>
+        <img class="stack-design" src="/arquitectura.svg" alt="Angular · .NET · SQL" width="478" height="470"/>
       </section>
       <div class="stack-strip">
         <div class="shell">

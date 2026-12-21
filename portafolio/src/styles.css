@@ -4404,3 +4404,28 @@ html { background: var(--bg); scroll-padding-top: 108px; }
 @media (prefers-reduced-motion: reduce) {
   .pdf-status .startup__core *, .pdf-status .startup__core *::before { animation: none !important; }
 }
+
+/* Portada con diagrama de arquitectura sobre el fondo animado. */
+.stack-design {
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+  justify-self: center;
+  filter: drop-shadow(0 18px 22px #02091488);
+}
+:root body .hero h1 {
+  font-size: clamp(42px, 5.5vw, 78px);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+.hero-intro { font-size: 16px; max-width: 475px; }
+@media (min-width: 761px) {
+  .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 30px; }
+}
+@media (max-width: 760px) {
+  .hero { padding-block: 37px 14px; gap: 10px; }
+  .hero-intro { font-size: 14px; }
+  .stack-design { max-width: 390px; }
+  :root body .hero h1 { font-size: clamp(37px, 11.9vw, 66px); margin: 17px 0; }
+  .hero-lead { font-size: 17px; }
+}

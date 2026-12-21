@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 470"><defs>
+<filter id="light" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="plate0" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#1d777b"/></linearGradient><linearGradient id="plate1" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#285393"/></linearGradient><linearGradient id="plate2" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#56448e"/></linearGradient>
+</defs>
+<g fill="none" stroke="#83bfff" opacity=".5" stroke-dasharray="4 6"><path d="M29 106V350M321 106V350M175 106V422M99 145V389M251 145V389"/></g><g transform="translate(175 350)" stroke="#b79aff">
+<path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
+<path d="M-146 8L0 80L146 8" opacity=".7" filter="url(#light)" stroke-width="6"/>
+<path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" fill="url(#plate2)" stroke-width="2"/>
+<path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" stroke-dasharray="3 4"/>
+<g stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><ellipse cy="-15" rx="31" ry="11"/><path d="M-31 -15V14C-31 29 31 29 31 14V-15 M-31 0C-31 15 31 15 31 0"/></g>
+<path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#b79aff"/>
+<text x="184" y="-6" stroke="none" fill="#b79aff" font-family="monospace" font-size="12" letter-spacing="2">03 / DATA</text>
+<text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">SQL</text></g><g transform="translate(175 228)" stroke="#78b9ff">
+<path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
+<path d="M-146 8L0 80L146 8" opacity=".7" filter="url(#light)" stroke-width="6"/>
+<path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" fill="url(#plate1)" stroke-width="2"/>
+<path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" stroke-dasharray="3 4"/>
+<g stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-31 0L0 -17L32 0L0 17Z"/><circle cx="-31" r="8"/><circle cy="-17" r="8"/><circle cx="32" r="8"/><circle cy="17" r="8"/></g>
+<path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#78b9ff"/>
+<text x="184" y="-6" stroke="none" fill="#78b9ff" font-family="monospace" font-size="12" letter-spacing="2">02 / API</text>
+<text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">.NET</text></g><g transform="translate(175 106)" stroke="#65f5e2">
+<path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
+<path d="M-146 8L0 80L146 8" opacity=".7" filter="url(#light)" stroke-width="6"/>
+<path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" fill="url(#plate0)" stroke-width="2"/>
+<path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" stroke-dasharray="3 4"/>
+<g stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-23 -13L-43 0L-23 13 M23 -13L43 0L23 13 M10 -20L-10 20"/></g>
+<path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#65f5e2"/>
+<text x="184" y="-6" stroke="none" fill="#65f5e2" font-family="monospace" font-size="12" letter-spacing="2">01 / UI</text>
+<text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">Angular</text></g></svg>
