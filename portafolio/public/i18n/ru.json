@@ -493,5 +493,7 @@
   "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "Удерживайте и отпустите или нажмите для начала и завершения. Также можно нажать «Отправить» для расшифровки.",
   "Cargando CV…": "Загрузка резюме…",
   "El visor tardó demasiado o no es compatible con este navegador.": "Истекло время ожидания или браузер не поддерживает просмотр.",
-  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Настройки остаются в браузере, созданное аудио — в этой вкладке 30 минут после последнего использования. При перезагрузке чат очищается."
+  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Настройки остаются в браузере, созданное аудио — в этой вкладке 30 минут после последнего использования. При перезагрузке чат очищается.",
+  "Ayuda para redactar": "Помощь с текстом",
+  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Опишите задачу, срок и ожидаемый результат. Проверьте детали и не указывайте пароли."
 }

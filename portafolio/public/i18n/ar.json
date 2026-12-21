@@ -493,5 +493,7 @@
   "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "اضغط مطولًا ثم ارفع إصبعك، أو انقر لبدء التسجيل وإنهائه. يمكنك أيضًا الضغط على إرسال لتحويل الصوت إلى نص.",
   "Cargando CV…": "جارٍ تحميل السيرة الذاتية…",
   "El visor tardó demasiado o no es compatible con este navegador.": "انتهت مهلة العرض أو أن هذا المتصفح لا يدعم العارض.",
-  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "تُحفظ التفضيلات في هذا المتصفح والصوت المُولّد في علامة التبويب هذه لمدة 30 دقيقة بعد آخر استخدام. تُمسح المحادثة عند إعادة التحميل."
+  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "تُحفظ التفضيلات في هذا المتصفح والصوت المُولّد في علامة التبويب هذه لمدة 30 دقيقة بعد آخر استخدام. تُمسح المحادثة عند إعادة التحميل.",
+  "Ayuda para redactar": "مساعدة في الكتابة",
+  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "اشرح ما تحتاج إليه والموعد والنتيجة المتوقعة. راجع التفاصيل ولا تدرج كلمات المرور."
 }

@@ -670,3 +670,37 @@
 .contact-form .scope-input input {
   font-size: 16px;
 }
+
+.contact-form { overflow-anchor: none; }
+.message-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.contact-form .message-tools label { margin: 0; }
+.contact-form .message-tools button {
+  font-size: 13px;
+  color: #92efe4;
+  padding: 6px 10px;
+  background: #102e40;
+}
+#writing-help {
+  margin-block: 8px;
+  border-inline-start: 2px solid #65f5e2;
+  padding: 8px 12px;
+  background: #10283c;
+  color: #d6e2f1;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.contact-form #contact-message {
+  font-size: 16px;
+  height: clamp(134px, 29dvh, 235px);
+  min-height: 110px;
+}
+@media (max-width: 600px) {
+  .contact-steps { margin-bottom: 14px; }
+  .contact-form .message-tools button { font-size: 12px; }
+}

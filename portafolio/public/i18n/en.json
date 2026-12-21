@@ -493,5 +493,7 @@
   "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir.": "Hold and release, or tap to start and stop. You can also press Send to transcribe.",
   "Cargando CV…": "Loading résumé…",
   "El visor tardó demasiado o no es compatible con este navegador.": "The viewer timed out or is not supported by this browser.",
-  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Preferences stay in this browser. Generated audio stays in this tab for 30 minutes after last use. Reloading clears the chat."
+  "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Preferences stay in this browser. Generated audio stays in this tab for 30 minutes after last use. Reloading clears the chat.",
+  "Ayuda para redactar": "Writing help",
+  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Describe what you need, your deadline and the expected outcome. Review the details and leave out passwords."
 }

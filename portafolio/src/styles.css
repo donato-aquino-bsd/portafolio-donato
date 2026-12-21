@@ -4434,3 +4434,10 @@ html { background: var(--bg); scroll-padding-top: 108px; }
   .hero .actions > a { padding-inline: 6px; gap: 4px; }
 }
 .stack-design img { display: block; width: 100%; height: auto; }
+
+/* Keep the writing area clear while a short viewport is used for text entry. */
+@media (max-height: 500px) {
+  app-root:has(portfolio-contact :is(textarea, input):focus) .assistant-fab {
+    visibility: hidden;
+  }
+}

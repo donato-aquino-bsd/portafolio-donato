@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { PortfolioI18n } from "./i18n";
 
@@ -9,7 +9,7 @@ import { PortfolioI18n } from "./i18n";
   template: `
     <form
       class="contact-form"
-      (ngSubmit)="submit()"
+      (ngSubmit)="$event.preventDefault()"
       (input)="whatsappLink.set('')"
       novalidate
       aria-labelledby="contact-form-title"
@@ -123,11 +123,17 @@ import { PortfolioI18n } from "./i18n";
         </div>
       }
       @if (step() === 1) {
-        <label
-          >{{ t("Tu mensaje") }}
-          <span class="required-mark" aria-hidden="true">*</span
-          ><textarea
+        <div class="message-tools">
+          <label for="contact-message">{{ t("Tu mensaje") }} <span class="required-mark" aria-hidden="true">*</span></label>
+          <button type="button" aria-controls="writing-help" [attr.aria-expanded]="helpOpen()"
+            (click)="helpOpen.set(!helpOpen())">{{ t("Ayuda para redactar") }} {{ helpOpen() ? "−" : "+" }}</button>
+        </div>
+        <div id="writing-help" [hidden]="!helpOpen()">
+          {{ t("Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.") }}
+        </div>
+        <textarea id="contact-message" aria-describedby="message-hint"
             name="message"
+            (input)="clearLengthError()"
             [(ngModel)]="message"
             minlength="20"
             maxlength="6000"
@@ -135,8 +141,7 @@ import { PortfolioI18n } from "./i18n";
             required
             [attr.aria-invalid]="attempted() && message.trim().length < 20"
           ></textarea>
-        </label>
-        <p class="contact-hint">
+        <p class="contact-hint" id="message-hint">
           {{
             t(
               "Describe lo que necesitas, el objetivo y cualquier detalle útil."
@@ -144,6 +149,9 @@ import { PortfolioI18n } from "./i18n";
           }}
           {{ message.length }} / 6000
         </p>
+        @if (error() && message.trim().length < 20) {
+          <p class="contact-error" role="alert">{{ t(error()) }}</p>
+        }
         <label class="contact-upload"
           >{{ t("Adjuntar documentos o imágenes") }}
           <small>{{ t("Opcional") }}</small
@@ -278,7 +286,8 @@ import { PortfolioI18n } from "./i18n";
           }}</span>
           <div class="channel-actions">
             <button
-              type="submit"
+              type="button"
+              (click)="submit()"
               class="contact-primary"
               [disabled]="sending() || !ready() || sent() || uncertain()"
             >
@@ -327,7 +336,7 @@ import { PortfolioI18n } from "./i18n";
           tabindex="-1"
           autocomplete="off"
       /></label>
-      @if (error()) {
+      @if (error() && (step() !== 1 || message.trim().length >= 20)) {
         <p class="contact-error" role="alert">{{ t(error()) }}</p>
       }
       @if (sent()) {
@@ -433,15 +442,55 @@ export class ContactForm {
       ? this.selected.filter((x) => x !== id)
       : [...this.selected, id];
   }
+  readonly helpOpen = signal(false);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  clearLengthError() {
+    if (this.error() === "Escribe un mensaje de al menos 20 caracteres.") this.error.set("");
+  }
+  private showStep(step: number) {
+    this.step.set(step);
+    // Render inside the user gesture so mobile keyboards can focus the new control.
+    this.changeDetector.detectChanges();
+    const root: HTMLElement = this.host.nativeElement;
+    const nav = root.querySelector<HTMLElement>(".contact-steps")!;
+    const target = root.querySelector<HTMLElement>([
+      ".contact-topics button.selected", "textarea[name=message]", "input[name=name]",
+    ][step])!;
+    target.focus({ preventScroll: true });
+    const align = () => {
+      if (!target.isConnected || document.activeElement !== target) return;
+      const top = (document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0) + 10;
+      const viewport = window.visualViewport;
+      const available = (viewport?.height ?? innerHeight) - top;
+      const field = target.getBoundingClientRect();
+      const start = nav.getBoundingClientRect().top;
+      // Prefer the full step. In a short viewport keep the field and its label in view.
+      const anchor = field.top - start + Math.min(field.height, 126) > available
+        ? Math.max(start, field.top - Math.max(0, Math.min(62, available - Math.min(field.height, 126))))
+        : start;
+      window.scrollBy({top: anchor - top - (viewport?.offsetTop ?? 0), behavior: "instant"});
+    };
+    align();
+    requestAnimationFrame(align);
+    const viewport = window.visualViewport;
+    if (viewport) {
+      const cleanup = () => viewport.removeEventListener("resize", align);
+      viewport.addEventListener("resize", align);
+      target.addEventListener("blur", cleanup, {once:true});
+      window.setTimeout(cleanup, 850);
+    }
+  }
   go(step: number) {
+    if (this.sending()) return;
     this.error.set("");
     if (step === 2 && this.message.trim().length < 20) {
-      this.step.set(1);
       this.attempted.set(true);
       this.error.set("Escribe un mensaje de al menos 20 caracteres.");
+      this.showStep(1);
       return;
     }
-    this.step.set(step);
+    this.showStep(step);
   }
   chooseFiles(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -474,8 +523,8 @@ export class ContactForm {
     this.attempted.set(true);
     this.error.set("");
     if (this.message.trim().length < 20) {
-      this.step.set(1);
       this.error.set("Escribe un mensaje de al menos 20 caracteres.");
+      this.showStep(1);
       return false;
     }
     if (!this.validName() || !this.validEmail() || !this.consent) {
@@ -528,6 +577,7 @@ export class ContactForm {
     }
   }
   async submit() {
+    if (this.step() !== 2) return;
     if (this.sending() || this.sent() || this.uncertain()) return;
     if (!this.validate()) return;
     if (!this.ready()) {
