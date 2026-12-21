@@ -10,6 +10,7 @@
       animation: transfer 16s ease-in-out infinite;
     }
     .ui { animation-name: liftUI }
+    .guides { animation: liftUI 16s ease-in-out infinite }
     .api { animation-name: liftAPI }
     .data { animation-name: liftSQL }
     .packet { opacity:1 }
@@ -66,7 +67,11 @@
 <filter id="light" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
 <linearGradient id="plate0" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#1d777b"/></linearGradient><linearGradient id="plate1" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#285393"/></linearGradient><linearGradient id="plate2" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#56448e"/></linearGradient>
 </defs>
-<g fill="none" stroke="#83bfff" opacity=".5" stroke-dasharray="4 6"><path d="M29 174V388M321 174V388M99 195V410M251 195V410"/></g>
+<!-- Move the upper endpoints with Angular. Clip the lower ends at SQL. -->
+<clipPath id="guide-limit"><rect width="350" height="388"/></clipPath>
+<g fill="none" stroke="#83bfff" opacity=".55" stroke-dasharray="4 6" clip-path="url(#guide-limit)">
+  <path class="guides" d="M29 106V426M321 106V426M99 127V447M251 127V447"/>
+</g>
 <g transform="translate(175 350)"><g class="level data" stroke="#b79aff">
 <g transform="scale(1 .61)">
 <path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
@@ -153,7 +158,7 @@
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">Angular</text>
 <text class="sample request" x="184" y="49" fill="#65f5e2">CV · PDF</text>
 </g></g>
-<g transform="translate(175 61)"><g class="mini window-ui">
+<g transform="translate(175 93)"><g class="mini window-ui">
 <rect x="-107" y="-43" width="214" height="94" rx="8" fill="#071325" stroke="#65f5e2" stroke-width="1.6"/>
 <path d="M-106 -35Q-106 -42 -98 -42H98Q106 -42 106 -35V-22H-106Z" fill="#65f5e2" opacity=".16"/>
 <g font-family="monospace" font-size="11">

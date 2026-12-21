@@ -284,7 +284,7 @@ const mediaAssets: Record<string, MediaAsset> = {
         </div>
         <picture class="stack-design">
           <source media="(prefers-reduced-motion: reduce)" srcset="/arquitectura-estatica.svg" />
-          <img [src]="'/arquitectura.svg?v=5#' + i18n.language()" alt="Angular · .NET · SQL" width="478" height="470" />
+          <img [src]="'/arquitectura.svg?v=6#' + i18n.language()" alt="Angular · .NET · SQL" width="478" height="470" />
         </picture>
       </section>
       <div class="stack-strip">
