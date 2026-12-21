@@ -282,7 +282,10 @@ const mediaAssets: Record<string, MediaAsset> = {
             ><span>{{ t("◎ Remoto / home office") }}</span>
           </div>
         </div>
-        <img class="stack-design" src="/arquitectura.svg" alt="Angular · .NET · SQL" width="478" height="470"/>
+        <picture class="stack-design">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/arquitectura-estatica.svg" />
+          <img src="/arquitectura.svg?v=2" alt="Angular · .NET · SQL" width="478" height="470" />
+        </picture>
       </section>
       <div class="stack-strip">
         <div class="shell">

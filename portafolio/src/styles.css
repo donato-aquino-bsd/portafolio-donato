@@ -4433,3 +4433,4 @@ html { background: var(--bg); scroll-padding-top: 108px; }
   .hero .actions { width: calc(100% - 82px); margin-right: auto; margin-left: 0; }
   .hero .actions > a { padding-inline: 6px; gap: 4px; }
 }
+.stack-design img { display: block; width: 100%; height: auto; }
