@@ -1,0 +1,56 @@
+{
+  "profiles": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/donato-aquino-bsd",
+      "kind": "perfil_publico"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/donato-aquino-barrios-82096a58/",
+      "kind": "perfil_publico"
+    },
+    {
+      "name": "Torre AI",
+      "url": "https://torre.ai/donatoaquinobarrios",
+      "kind": "perfil_publico"
+    },
+    {
+      "name": "Workana",
+      "url": "https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef",
+      "kind": "perfil_publico"
+    }
+  ],
+  "employmentPlatforms": [
+    {
+      "name": "Indeed",
+      "url": "https://mx.indeed.com/",
+      "kind": "portal_de_empleo",
+      "note": "CV en la plataforma; no se ha localizado una URL pública individual compartible."
+    },
+    {
+      "name": "OCC",
+      "url": "https://www.occ.com.mx/",
+      "kind": "portal_de_empleo",
+      "note": "CV en la plataforma; no se ha localizado una URL pública individual compartible."
+    },
+    {
+      "name": "Computrabajo",
+      "url": "https://mx.computrabajo.com/",
+      "kind": "portal_de_empleo",
+      "note": "CV en la plataforma; no se ha localizado una URL pública individual compartible."
+    },
+    {
+      "name": "Hireline",
+      "url": "https://hireline.io/mx",
+      "kind": "portal_de_empleo",
+      "note": "CV en la plataforma; no se ha localizado una URL pública individual compartible."
+    },
+    {
+      "name": "Get on Board",
+      "url": "https://www.getonbrd.com/",
+      "kind": "portal_de_empleo",
+      "note": "CV en la plataforma; no se ha localizado una URL pública individual compartible."
+    }
+  ]
+}

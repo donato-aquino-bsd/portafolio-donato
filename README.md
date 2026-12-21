@@ -1,0 +1,57 @@
+# Portafolio de Donato Aquino Barrios
+
+Presentación profesional de desarrollo Full Stack, datos e integración de inteligencia artificial. Incluye experiencia, especialidades, ejemplos interactivos, currículum en español e inglés y formulario de contacto.
+
+## Funciones
+
+- Diseño adaptable a escritorio, tablet y móvil.
+- Interfaz disponible en seis idiomas.
+- Currículum de dos páginas por idioma, con visor integrado.
+- Asistente Donato con respuestas sobre experiencia profesional y reproducción de voz.
+- Contacto por correo o WhatsApp, con validaciones.
+
+## Requisitos
+
+Node.js 22 y .NET 10 SDK.
+
+## Configuración
+
+Dentro de `portafolio`, copia `proxy.conf.example.json` como `proxy.conf.json` y configura el destino de la API. En `api`, copia `appsettings.example.json` como `appsettings.json` y define los hosts y orígenes permitidos. Los valores del entorno del titular se recuperan del respaldo privado.
+
+## Ejecución
+
+Entra en la carpeta de la aplicación e instala las dependencias:
+
+```sh
+cd portafolio
+npm ci
+```
+
+Inicia el frontend y la API en terminales separadas:
+
+```sh
+npm start
+```
+
+```sh
+dotnet run --project api
+```
+
+Configura el destino del proxy y las variables de entorno del backend para tu instalación. La documentación privada del proyecto contiene los valores del entorno del titular y los pasos completos de recuperación. Las funciones de correo y del asistente requieren sus credenciales de servidor.
+
+## Comprobaciones
+
+```sh
+npm run build
+npm run verify:locales
+dotnet build api
+dotnet run --project tests/ContactChecks
+```
+
+## Descarga y recuperación
+
+El repositorio contiene código, recursos públicos y los PDF vigentes. Para restaurar la configuración del titular, utiliza también el respaldo privado de desarrollo, que incluye un manifiesto de integridad y una guía de recuperación. Las credenciales se aprovisionan por separado y nunca forman parte del repositorio ni de los respaldos de archivos.
+
+## Autor
+
+Donato Aquino Barrios.

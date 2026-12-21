@@ -1,0 +1,20 @@
+.privado/
+respaldos/
+**/node_modules/
+**/.angular/
+**/dist/
+**/bin/
+**/obj/
+
+# Credenciales privadas; nunca publicar archivos de entorno.
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+*.log
+
+**/.vscode/
+**/proxy.conf.json
+**/api/appsettings.json

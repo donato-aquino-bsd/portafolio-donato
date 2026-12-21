@@ -1,0 +1,495 @@
+{
+  "technologies": [
+    {
+      "id": "angular",
+      "name": "Angular",
+      "icon": "⌘",
+      "concept": "Framework para construir interfaces web mediante componentes, formularios, navegación y herramientas de desarrollo.",
+      "applied": "Más de cinco años trabajando con Angular en sistemas empresariales y desarrollo independiente: pantallas de administración, formularios, catálogos, capacitación y reportes conectados con APIs. Experiencia con AngularJS y evolución de interfaces hacia versiones posteriores de Angular.",
+      "examples": [
+        "Interfaces adaptables con TypeScript y RxJS; uso de Angular Material, PrimeNG y Tailwind CSS según el proyecto.",
+        "En este portafolio: componentes standalone, Signals, filtros, modales accesibles, detección de idioma y un asistente con texto y voz."
+      ],
+      "versions": "Experiencia con AngularJS y Angular desde la versión 11. En proyectos recientes trabajo con Angular 22. AngularJS y Angular son tecnologías distintas dentro de esta trayectoria.",
+      "stack": [
+        "AngularJS",
+        "Angular 11+",
+        "Angular 22",
+        "TypeScript",
+        "RxJS",
+        "Signals",
+        "Angular Material",
+        "PrimeNG",
+        "Tailwind CSS"
+      ],
+      "sources": [
+        {
+          "label": "Angular · documentación oficial",
+          "url": "https://angular.dev/overview"
+        }
+      ],
+      "code": [
+        {
+          "label": "Interfaz Angular del portafolio",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/main.ts"
+        },
+        {
+          "label": "Idiomas y detección del dispositivo",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/i18n.ts"
+        },
+        {
+          "label": "Cómo ejecutar los ejemplos",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/examples/README.md"
+        }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET / C#",
+      "icon": "{ }",
+      "concept": ".NET es una plataforma de desarrollo. ASP.NET Core permite construir aplicaciones web y APIs que conectan interfaces, reglas de negocio y datos.",
+      "applied": "Desarrollo y mantenimiento de sistemas con C#, .NET y .NET Core, APIs REST y servicios web; integración con frontend Angular y bases de datos SQL.",
+      "examples": [
+        "Servicios para usuarios, roles, catálogos, registros, reportes e importación y exportación de información.",
+        "En este portafolio: API del asistente, configuración del servidor y acceso a modelos de IA sin colocar la clave en el navegador."
+      ],
+      "versions": "Trayectoria con .NET desde 2.0, .NET Framework desde la versión 4 y .NET Core. En las APIs recientes trabajo con .NET 10.",
+      "stack": [
+        ".NET 2.0",
+        ".NET Framework 4",
+        ".NET Core",
+        "C#",
+        ".NET 10",
+        "ASP.NET Core",
+        "APIs REST",
+        "Entity Framework Core"
+      ],
+      "sources": [
+        {
+          "label": "ASP.NET Core · Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-10.0"
+        }
+      ],
+      "code": [
+        {
+          "label": "API del portafolio",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/tree/main/portafolio/api"
+        },
+        {
+          "label": "Ejemplo ejecutable en C# / .NET",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/tree/main/portafolio/examples/ConsultaExperiencia"
+        }
+      ]
+    },
+    {
+      "id": "mvc",
+      "name": "MVC",
+      "icon": "◇",
+      "concept": "Modelo-Vista-Controlador es un patrón que separa los datos y reglas, la presentación y la coordinación de las solicitudes.",
+      "applied": "Trabajo con ASP.NET MVC y organización por responsabilidades en aplicaciones web: separar interfaz, servicios, lógica de negocio y acceso a datos para facilitar el mantenimiento.",
+      "examples": [
+        "Formularios y operaciones de administración conectados con servicios y validaciones.",
+        "Integración de interfaces Angular con APIs; Angular y una API no implican por sí solos que toda la solución utilice MVC."
+      ],
+      "stack": [
+        "ASP.NET MVC",
+        "C#",
+        "Servicios",
+        "Separación de responsabilidades"
+      ],
+      "sources": [
+        {
+          "label": "MVC · Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-10.0"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "sql",
+      "name": "SQL Server",
+      "icon": "▥",
+      "concept": "Sistema de gestión de bases de datos relacionales. T-SQL permite consultar y transformar la información almacenada.",
+      "applied": "Más de cinco años de experiencia en SQL: modelado, consultas, procedimientos almacenados, vistas, índices, integración y optimización, con seguimiento de procesos mediante SQL Server Agent.",
+      "examples": [
+        "Consultas acotadas por IDs, fechas y contexto; filtros y paginación para evitar recorridos innecesarios.",
+        "Importación y exportación, validación de datos, prevención de duplicados, respaldos y recuperación."
+      ],
+      "stack": [
+        "SQL Server",
+        "T-SQL",
+        "SQL Server Agent",
+        "SSMS",
+        "Índices",
+        "Procedimientos almacenados"
+      ],
+      "sources": [
+        {
+          "label": "SQL Server · Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server"
+        }
+      ],
+      "code": [
+        {
+          "label": "Consulta SQL sobre referencias públicas",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/examples/consulta-referencias.sql"
+        }
+      ]
+    },
+    {
+      "id": "teradata",
+      "name": "Teradata / Data Warehouse",
+      "icon": "▤",
+      "concept": "Un Data Warehouse integra información de distintas fuentes para análisis y reportes. Teradata es una plataforma utilizada en este tipo de entornos empresariales.",
+      "applied": "Experiencia documentada en Teradata y administración de Data Warehouse dentro del trabajo como Analista SQL / Full Stack Developer, con integración de datos, análisis de incidencias y optimización de consultas.",
+      "examples": [
+        "Procesos de integración y transformación para disponer de información consistente en consultas y reportes.",
+        "Seguimiento de ejecuciones, revisión de resultados y mantenimiento de procesos de datos."
+      ],
+      "stack": [
+        "Teradata",
+        "Data Warehouse",
+        "SQL",
+        "ETL",
+        "Calidad de datos"
+      ],
+      "sources": [
+        {
+          "label": "Data Warehouse · Teradata",
+          "url": "https://www.teradata.com/platform/workloads/data-warehouses"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "etl",
+      "name": "ETL / SSIS",
+      "icon": "⇄",
+      "concept": "ETL significa extraer, transformar y cargar datos. SQL Server Integration Services permite construir procesos de integración y transformación empresarial.",
+      "applied": "Diseño de procesos ETL con SSIS y paquetes DTSX para integración de datos y entornos Data Warehouse; monitoreo de procesos automáticos con SQL Server Agent.",
+      "examples": [
+        "Mover información entre fuentes, aplicar transformaciones y comprobar la calidad de los resultados.",
+        "Analizar incidencias y dar seguimiento a tareas programadas y cargas de datos."
+      ],
+      "stack": [
+        "SSIS",
+        "DTSX",
+        "SQL Server Agent",
+        "ETL",
+        "Data Warehouse"
+      ],
+      "sources": [
+        {
+          "label": "SSIS · Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/sql/integration-services/sql-server-integration-services"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure / Cloud",
+      "icon": "☁",
+      "concept": "Cloud computing ofrece recursos como servidores, almacenamiento y bases de datos por internet. Azure es la plataforma de nube de Microsoft.",
+      "applied": "Implementación y despliegue de aplicaciones y APIs, configuración de máquinas virtuales y contenedores, uso del portal y Azure CLI, monitoreo y preparación de respaldos y recuperación.",
+      "examples": [
+        "Preparar entornos y configuración para frontend, backend y servicios programados.",
+        "Revisar estados, registros y recursos; documentar la recuperación y comparar capacidad y costos antes de ampliar infraestructura."
+      ],
+      "stack": [
+        "Microsoft Azure",
+        "Máquinas virtuales",
+        "Docker",
+        "Azure CLI",
+        "Windows / Linux",
+        "CI/CD"
+      ],
+      "sources": [
+        {
+          "label": "Cloud computing · Microsoft Azure",
+          "url": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-cloud-computing"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "ai",
+      "name": "Inteligencia artificial aplicada",
+      "icon": "✦",
+      "concept": "Integrar modelos mediante APIs permite generar respuestas a partir de instrucciones y contexto. La calidad depende también de la información proporcionada y la revisión de los resultados.",
+      "applied": "Aproximadamente dos años de IA aplicada, a nivel intermedio: asistentes con bases de conocimiento, contexto conversacional e integración de texto, imágenes y audio. Uso de Codex e incorporación de Claude para apoyar el desarrollo.",
+      "examples": [
+        "En este portafolio: respuestas basadas en el perfil profesional y voz generada por IA, con preferencias de idioma y controles de reproducción.",
+        "Procesamiento multimodal, avisos de fallos y seguimiento de consultas en proyectos de automatización; revisión de resultados y documentación."
+      ],
+      "stack": [
+        "OpenAI API",
+        "Responses API",
+        "Texto y voz",
+        "Contexto",
+        "Codex",
+        "Claude",
+        "Python"
+      ],
+      "sources": [
+        {
+          "label": "Generación de texto · OpenAI",
+          "url": "https://developers.openai.com/api/docs/guides/text"
+        }
+      ],
+      "code": [
+        {
+          "label": "Integración del asistente",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/api/PortfolioAssistant.cs"
+        },
+        {
+          "label": "Interfaz y visualización de audio",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/main.ts"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "name": "Correo e integraciones",
+      "icon": "✉",
+      "concept": "El correo transaccional envía avisos y consultas desde una aplicación mediante un servidor SMTP o una API de correo autorizada.",
+      "applied": "Desarrollo de componentes de correo y notificaciones, plantillas HTML/CSS, configuración de remitentes, manejo de errores y estados de envío. Integración con Gmail mediante SMTP y con Microsoft mediante API como opciones del formulario profesional.",
+      "examples": [
+        "Mensajes estructurados con datos de la consulta, tecnologías de interés, Reply-To y adjuntos; configuración sensible únicamente en el servidor.",
+        "Confirmación después de la aceptación del proveedor, prevención de reenvíos duplicados y tratamiento de resultados inciertos sin prometer recepción o lectura."
+      ],
+      "stack": [
+        "Gmail",
+        "Outlook",
+        "SMTP",
+        "Microsoft Graph",
+        "MailKit",
+        "HTML / CSS"
+      ],
+      "sources": [
+        {
+          "label": "Contraseñas de aplicación · Google",
+          "url": "https://support.google.com/accounts/answer/185833"
+        },
+        {
+          "label": "Envío de correo · Microsoft Graph",
+          "url": "https://learn.microsoft.com/en-us/graph/api/user-sendmail"
+        }
+      ],
+      "code": [
+        {
+          "label": "Integración de correo del portafolio",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/api/PortfolioContact.cs"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "commerce",
+      "name": "Comercio electrónico",
+      "icon": "▦",
+      "concept": "Organizar la consulta de productos y la gestión comercial desde una aplicación web.",
+      "applied": "Desarrollo de una tienda de ropa y productos con catálogo, variantes, promociones, pedidos y administración, integrando frontend Angular, APIs y datos.",
+      "examples": [
+        "Interfaces para consultar y administrar productos, imágenes y variantes.",
+        "Flujos de pedidos, usuarios y permisos; integración, importación y exportación de información."
+      ],
+      "stack": [
+        "Angular",
+        ".NET",
+        "SQL",
+        "Catálogos",
+        "Pedidos"
+      ],
+      "sources": [],
+      "code": []
+    },
+    {
+      "id": "learning",
+      "name": "Capacitación y gestión",
+      "icon": "⌘",
+      "concept": "Reunir aprendizaje, información de integrantes y herramientas de administración en un portal.",
+      "applied": "Desarrollo de portales con registro, perfiles, roles, permisos, equipos, capacitación y reportes; materiales organizados y consulta de documentos dentro de la misma interfaz.",
+      "examples": [
+        "Catálogos de materiales, guías y recursos con previsualización de PDF.",
+        "Gestión de integrantes y equipos, búsqueda por identificadores e información acorde con los permisos del usuario."
+      ],
+      "stack": [
+        "Angular",
+        ".NET",
+        "SQL",
+        "Roles y permisos",
+        "PDF.js"
+      ],
+      "sources": [],
+      "code": [
+        {
+          "label": "Ejemplo público: visor de PDF",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/pdf-viewer.ts"
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "Automatización de procesos",
+      "icon": "⇄",
+      "concept": "Ejecutar tareas repetitivas con seguimiento del avance y tratamiento explícito de errores.",
+      "applied": "Desarrollo de servicios programados para sincronización de datos, actualización de registros y atención asistida por IA, con estados, reintentos y prevención de duplicados.",
+      "examples": [
+        "Colas de trabajo, registro de avance y recuperación de tareas interrumpidas.",
+        "Mantenimiento de información temporal, filtros por ID y fecha y observaciones para los casos que requieren revisión."
+      ],
+      "stack": [
+        "C# / .NET",
+        "SQL",
+        "Python",
+        "PowerShell",
+        "Servicios programados"
+      ],
+      "sources": [],
+      "code": []
+    },
+    {
+      "id": "enterprise",
+      "name": "Sistemas empresariales y datos",
+      "icon": "▥",
+      "concept": "Conectar las operaciones de una aplicación con información consistente para consulta y análisis.",
+      "applied": "Trabajo en sistemas empresariales con Angular y .NET, APIs REST, servicios web, dashboards, ETL, Teradata y Data Warehouse, según la trayectoria documentada en el CV.",
+      "examples": [
+        "Optimización SQL, monitoreo de procesos con SQL Server Agent y análisis de incidencias.",
+        "Participación en despliegues y mantenimiento de ambientes de desarrollo, pruebas y operación."
+      ],
+      "stack": [
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Teradata",
+        "SSIS / DTSX"
+      ],
+      "sources": [],
+      "code": []
+    },
+    {
+      "id": "portfolio",
+      "name": "Asistente y experiencia interactiva",
+      "icon": "✦",
+      "concept": "Presentar una trayectoria profesional mediante una interfaz adaptable y una conversación basada en información revisada.",
+      "applied": "Este portafolio combina Angular 22, una API .NET 10, respuestas y voz generadas por IA, seis idiomas, visores de documentos y animaciones programadas.",
+      "examples": [
+        "Robot flotante desplazable, visualización de ondas con Web Audio y Canvas, SVG y animaciones CSS con movimiento reducido.",
+        "Documentos Español/English, navegación de teclado, diseño adaptable y enlaces a perfiles profesionales."
+      ],
+      "stack": [
+        "Angular 22",
+        ".NET 10",
+        "OpenAI API",
+        "Web Audio",
+        "Canvas",
+        "SVG",
+        "PDF.js"
+      ],
+      "sources": [],
+      "code": [
+        {
+          "label": "Código público del portafolio",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/tree/main/portafolio"
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "name": "Desarrollo web y móvil híbrido",
+      "icon": "▣",
+      "concept": "Crear interfaces web e integrar funcionalidades móviles híbridas con servicios y datos.",
+      "applied": "Experiencia documentada en aplicaciones web y móviles híbridas, backend e integración de datos; desarrollo con PHP, MySQL, Bootstrap y jQuery en Xalapa Systems. El CV también incluye Ionic y Cordova como herramientas de desarrollo híbrido.",
+      "examples": [
+        "Formularios, interfaces adaptables y funcionalidades conectadas con servicios backend.",
+        "Mantenimiento de aplicaciones y gestión de información entre la interfaz y la base de datos."
+      ],
+      "stack": [
+        "PHP",
+        "MySQL",
+        "Bootstrap",
+        "jQuery",
+        "Ionic",
+        "Cordova"
+      ],
+      "sources": [],
+      "code": []
+    },
+    {
+      "id": "documents",
+      "name": "Catálogos y documentos interactivos",
+      "icon": "▤",
+      "concept": "Presentar recursos y documentos de forma organizada, con búsqueda, filtros y visualización dentro de la aplicación.",
+      "applied": "Desarrollo de catálogos con imágenes, categorías, valores y búsquedas por cantidad o cercanía; integración de guías y documentos PDF con vista previa, controles de página y zoom.",
+      "examples": [
+        "En este portafolio: CV en español e inglés con cambio de idioma dentro del visor, páginas renderizadas con PDF.js y desplazamiento táctil.",
+        "Generación y revisión de documentos PDF, manejo de imágenes y organización de materiales para consulta y descarga."
+      ],
+      "stack": [
+        "Angular",
+        "PDF.js",
+        "Canvas",
+        "Python",
+        "ReportLab",
+        "PyMuPDF"
+      ],
+      "sources": [],
+      "code": [
+        {
+          "label": "Visor PDF con páginas y zoom",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/pdf-viewer.ts"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "Sincronización y recuperación de datos",
+      "icon": "⇄",
+      "concept": "Mantener información consistente entre fuentes y preparar la recuperación del trabajo y sus materiales.",
+      "applied": "Importación, exportación y sincronización de información entre aplicaciones, bases SQL y archivos Excel; organización de respaldos, documentación de recuperación y verificación de integridad de archivos.",
+      "examples": [
+        "Identificadores para relacionar registros, validación de duplicados y seguimiento del avance de las actualizaciones.",
+        "Control de cambios en Git, copias de datos y materiales, manifiestos y verificación de hashes para comprobar los respaldos."
+      ],
+      "stack": [
+        "SQL Server",
+        "Excel",
+        "Python",
+        "PowerShell",
+        "Git",
+        "GitHub"
+      ],
+      "sources": [],
+      "code": []
+    },
+    {
+      "id": "contact",
+      "name": "Contacto y notificaciones",
+      "icon": "✉",
+      "concept": "Recibir consultas y propuestas de forma guiada y organizarlas para dar seguimiento.",
+      "applied": "Formulario interactivo con selección de tecnologías, campos opcionales, adjuntos y revisión de la consulta; correo de notificación con diseño HTML/CSS y respuesta dirigida a quien escribió.",
+      "examples": [
+        "Validación en navegador y servidor, límites de archivos y selección opcional de servicios.",
+        "Remitente y destino configurados de forma privada; el formulario informa si el proveedor de correo todavía no está habilitado."
+      ],
+      "stack": [
+        "Angular",
+        "C# / .NET",
+        "Gmail",
+        "MailKit",
+        "SMTP",
+        "HTML / CSS"
+      ],
+      "sources": [],
+      "code": [
+        {
+          "label": "Formulario de contacto",
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/contact-form.ts"
+        }
+      ]
+    }
+  ]
+}

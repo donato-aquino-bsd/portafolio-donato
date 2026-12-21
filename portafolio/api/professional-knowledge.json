@@ -1,0 +1,108 @@
+{
+  "name": "Donato Aquino Barrios",
+  "headline": "Desarrollador Full Stack | Angular, SQL y .NET / MVC | Teradata, Data Warehouse, Azure e IA",
+  "experience": [
+    {
+      "organization": "BSD Enterprise",
+      "period": "2019 a Actualidad",
+      "role": "Analista SQL / Full Stack Developer",
+      "work": "Trabajo remoto. Sistemas empresariales Angular y .NET, APIs REST, ETL con SSIS/DTSX, Data Warehouse, Teradata, SQL Server, T-SQL, optimización de consultas, SQL Server Agent, análisis de incidencias y participación en despliegues DEV/QA/PROD."
+    },
+    {
+      "role": "Desarrollador independiente",
+      "period": "Actualidad",
+      "work": "Comercio electrónico, portales con usuarios y roles, catálogos, pedidos, capacitación, reportes, importación y exportación, tareas programadas, reintentos y prevención de duplicados. Integración de asistentes de IA para texto, imágenes y audio, documentación, respaldos y recuperación. No se publican nombres ni datos de aplicaciones privadas."
+    },
+    {
+      "organization": "Xalapa Systems",
+      "period": "2016 a 2019",
+      "role": "Desarrollo de software",
+      "work": "Aplicaciones web y móviles híbridas, backend e integración de datos."
+    }
+  ],
+  "skills": {
+    "frontend": [
+      "Angular",
+      "TypeScript",
+      "RxJS",
+      "Angular Material",
+      "PrimeNG",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "SCSS"
+    ],
+    "backend": [
+      "C#",
+      ".NET",
+      "ASP.NET MVC",
+      "Entity Framework Core",
+      "APIs REST",
+      "Node.js",
+      "PHP"
+    ],
+    "data": [
+      "SQL Server",
+      "Teradata",
+      "T-SQL",
+      "PostgreSQL",
+      "MySQL",
+      "SSIS/DTSX",
+      "SQL Server Agent",
+      "Data Warehouse"
+    ],
+    "delivery": [
+      "Azure",
+      "máquinas virtuales",
+      "Docker",
+      "Git",
+      "GitHub",
+      "Windows",
+      "Linux",
+      "Postman",
+      "Visual Studio",
+      "VS Code"
+    ],
+    "ai": [
+      "OpenAI API",
+      "Codex",
+      "incorporación de Claude",
+      "Python",
+      "PowerShell",
+      "contexto y bases de conocimiento"
+    ],
+    "collaboration": [
+      "Slack",
+      "Linear",
+      "documentación",
+      "Excel",
+      "respaldos y recuperación"
+    ]
+  },
+  "levels": "Más de cinco años en Angular y SQL. Aproximadamente dos años de IA aplicada, nivel intermedio. No se afirma entrenamiento de modelos fundacionales ni certificaciones no verificadas.",
+  "languages": "Español nativo. Inglés de lectura intermedia, sin dominio conversacional.",
+  "workPreference": "Trabajo remoto / home office, desde México.",
+  "education": "Ingeniería en Sistemas Computacionales, titulado, Instituto Tecnológico Superior de Xalapa.",
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/donato-aquino-barrios-82096a58/",
+    "github": "https://github.com/donato-aquino-bsd",
+    "torre": "https://torre.ai/donatoaquinobarrios",
+    "workana": "https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef"
+  },
+  "availability": "Conversar sobre oportunidades remotas. Fechas de inicio, contratos y presupuestos se confirman directamente con Donato. El asistente no puede asumir compromisos.",
+  "professionalValues": {
+    "description": "Principios de trabajo expresados por Donato; no son certificaciones ni evaluaciones de terceros.",
+    "values": [
+      "Disciplina y constancia: orden, seguimiento y continuidad hasta cerrar las entregas.",
+      "Compromiso y mejora continua: revisar resultados, aprender de errores y buscar soluciones mantenibles.",
+      "Respeto y colaboración: escuchar necesidades, comunicar avances y limitaciones y trabajar en equipo."
+    ],
+    "codeOfConduct": "Respetar a las personas, proteger información confidencial y autoría, comunicar con honestidad lo verificado y lo pendiente, y revisar los resultados de IA asumiendo responsabilidad sobre las entregas."
+  },
+  "compensation": "Disponible para oportunidades remotas. Compensación a conversar según las responsabilidades y el alcance del puesto. No se publica una cifra salarial en el portafolio.",
+  "technologyHistory": {
+    "source": "Confirmado por el titular",
+    "angular": "AngularJS y Angular desde 11; Angular 22 en proyectos recientes.",
+    "dotnet": ".NET desde 2.0, .NET Framework desde 4, .NET Core y .NET 10 en proyectos recientes."
+  }
+}

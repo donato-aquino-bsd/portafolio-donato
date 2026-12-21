@@ -1,0 +1,6 @@
+{
+  "/api": {
+    "target": "API_BASE_URL",
+    "secure": true
+  }
+}
