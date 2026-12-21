@@ -704,3 +704,29 @@
   .contact-steps { margin-bottom: 14px; }
   .contact-form .message-tools button { font-size: 12px; }
 }
+
+.contact-form .message-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #49868f;
+  border-inline-start: 4px solid #65f5e2;
+  border-radius: 12px;
+  background: #103044;
+}
+.contact-form .message-reminder p {
+  flex: 1 1 300px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #e0f6ff;
+}
+.contact-form .message-reminder button {
+  border-color: #72d9ce;
+  color: #99fff2;
+  background: #0a1e30;
+  font-size: 14px;
+}

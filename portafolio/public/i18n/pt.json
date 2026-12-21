@@ -495,5 +495,7 @@
   "El visor tardó demasiado o no es compatible con este navegador.": "O visualizador demorou demais ou não é compatível com este navegador.",
   "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "As preferências ficam neste navegador. O áudio gerado fica nesta aba por 30 minutos após o último uso. Recarregar apaga a conversa.",
   "Ayuda para redactar": "Ajuda para escrever",
-  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Descreva o que precisa, o prazo e o resultado esperado. Revise os detalhes e não inclua senhas."
+  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Descreva o que precisa, o prazo e o resultado esperado. Revise os detalhes e não inclua senhas.",
+  "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "Você pode preencher seus dados agora. Antes de enviar a consulta, escreva uma mensagem de pelo menos 20 caracteres.",
+  "Ir al mensaje": "Ir para a mensagem"
 }

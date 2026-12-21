@@ -35,11 +35,11 @@ import { PortfolioI18n } from "./i18n";
             type="button"
             [attr.aria-current]="step() === index ? 'step' : null"
             [class.selected]="step() === index"
-            [class.complete]="step() > index"
+            [class.complete]="completed(index)"
             (click)="go(index)"
           >
             <span aria-hidden="true">{{
-              step() > index ? "✓" : index + 1
+              completed(index) ? "✓" : index + 1
             }}</span
             >{{ t(label) }}
           </button>
@@ -139,7 +139,7 @@ import { PortfolioI18n } from "./i18n";
             maxlength="6000"
             rows="7"
             required
-            [attr.aria-invalid]="attempted() && message.trim().length < 20"
+            [attr.aria-invalid]="needsMessage() && !!error()"
           ></textarea>
         <p class="contact-hint" id="message-hint">
           {{
@@ -189,6 +189,12 @@ import { PortfolioI18n } from "./i18n";
         </div>
       }
       @if (step() === 2) {
+        @if (needsMessage()) {
+          <div class="message-reminder">
+            <p id="pending-message" role="status">{{ t("Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.") }}</p>
+            <button type="button" aria-describedby="pending-message" (click)="go(1)">{{ t("Ir al mensaje") }}</button>
+          </div>
+        }
         <p class="required-note">
           {{ t("Los campos con * son obligatorios. La empresa es opcional.") }}
         </p>
@@ -454,7 +460,7 @@ export class ContactForm {
     this.changeDetector.detectChanges();
     const root: HTMLElement = this.host.nativeElement;
     const nav = root.querySelector<HTMLElement>(".contact-steps")!;
-    const target = root.querySelector<HTMLElement>([
+    const target = root.querySelector<HTMLElement>(".message-reminder button") ?? root.querySelector<HTMLElement>([
       ".contact-topics button.selected", "textarea[name=message]", "input[name=name]",
     ][step])!;
     target.focus({ preventScroll: true });
@@ -481,15 +487,15 @@ export class ContactForm {
       window.setTimeout(cleanup, 850);
     }
   }
+  needsMessage() {
+    return this.message.trim().length < 20;
+  }
+  completed(index: number) {
+    return this.step() > index && (index !== 1 || !this.needsMessage());
+  }
   go(step: number) {
     if (this.sending()) return;
     this.error.set("");
-    if (step === 2 && this.message.trim().length < 20) {
-      this.attempted.set(true);
-      this.error.set("Escribe un mensaje de al menos 20 caracteres.");
-      this.showStep(1);
-      return;
-    }
     this.showStep(step);
   }
   chooseFiles(event: Event) {
@@ -520,13 +526,13 @@ export class ContactForm {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim());
   }
   validate() {
-    this.attempted.set(true);
     this.error.set("");
     if (this.message.trim().length < 20) {
       this.error.set("Escribe un mensaje de al menos 20 caracteres.");
       this.showStep(1);
       return false;
     }
+    this.attempted.set(true);
     if (!this.validName() || !this.validEmail() || !this.consent) {
       this.error.set(
         "Revisa tu nombre, correo, mensaje y autorización de contacto.",

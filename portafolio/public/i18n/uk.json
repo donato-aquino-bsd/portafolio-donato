@@ -495,5 +495,7 @@
   "El visor tardó demasiado o no es compatible con este navegador.": "Час очікування минув або браузер не підтримує перегляд.",
   "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Налаштування зберігаються у браузері, створене аудіо — у цій вкладці 30 хвилин після останнього використання. Оновлення очищає чат.",
   "Ayuda para redactar": "Допомога з текстом",
-  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Опишіть потребу, термін і очікуваний результат. Перевірте деталі та не додавайте паролів."
+  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Опишіть потребу, термін і очікуваний результат. Перевірте деталі та не додавайте паролів.",
+  "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "Ви можете заповнити свої дані зараз. Перед надсиланням запиту напишіть повідомлення щонайменше з 20 символів.",
+  "Ir al mensaje": "Перейти до повідомлення"
 }

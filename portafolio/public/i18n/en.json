@@ -371,7 +371,7 @@
   "WhatsApp profesional": "Professional WhatsApp",
   "Interés": "Interest",
   "Mensaje": "Message",
-  "Tus datos": "Your data",
+  "Tus datos": "Your details",
   "Consulta": "Inquiry",
   "Propuesta de proyecto": "Project proposal",
   "Oportunidad profesional": "Professional opportunity",
@@ -495,5 +495,7 @@
   "El visor tardó demasiado o no es compatible con este navegador.": "The viewer timed out or is not supported by this browser.",
   "Las preferencias se guardan en este navegador. El audio generado se conserva en esta pestaña durante 30 minutos desde su último uso. No se guarda el chat al recargar.": "Preferences stay in this browser. Generated audio stays in this tab for 30 minutes after last use. Reloading clears the chat.",
   "Ayuda para redactar": "Writing help",
-  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Describe what you need, your deadline and the expected outcome. Review the details and leave out passwords."
+  "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Describe what you need, your deadline and the expected outcome. Review the details and leave out passwords.",
+  "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "You can fill in your details now. Before sending your inquiry, write a message of at least 20 characters.",
+  "Ir al mensaje": "Go to message"
 }
