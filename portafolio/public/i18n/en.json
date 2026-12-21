@@ -50,7 +50,6 @@
   "Condiciones": "Terms",
   "Conectar en LinkedIn ↗": "Connect on LinkedIn ↗",
   "Conectar.": "Connect.",
-  "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.": "Ask about my experience, tools and services with the portfolio assistant, based on approved professional information.",
   "Consultando…": "Querying…",
   "Consultar experiencia": "Check experience",
   "Contexto": "Context",
@@ -85,7 +84,6 @@
   "Donato Aquino Barrios": "Donato Aquino Barrios",
   "Donato Aquino Barrios · Foto profesional": "Donato Aquino Barrios · Professional photo",
   "Donato Aquino, inicio": "Donato Aquino, start",
-  "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato is an AI assistant, not the person. His voice is AI-generated and answers based on approved professional information.",
   "Donato · Asistente de IA": "Donato · AI Assistant",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "The AI provider could not complete the request. CV information is still available.",
   "Enviar ↗": "Send ↗",
@@ -497,5 +495,9 @@
   "Ayuda para redactar": "Writing help",
   "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Describe what you need, your deadline and the expected outcome. Review the details and leave out passwords.",
   "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "You can fill in your details now. Before sending your inquiry, write a message of at least 20 characters.",
-  "Ir al mensaje": "Go to message"
+  "Ir al mensaje": "Go to message",
+  "Programación · IA": "Programming · AI",
+  "Documentación técnica": "Technical documentation",
+  "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.": "Ask about my experience or programming. The assistant can check technical documentation online.",
+  "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet.": "I’m an AI assistant with a synthetic voice. I only use the approved profile for facts about Donato. For programming questions I can look up technical terms online."
 }

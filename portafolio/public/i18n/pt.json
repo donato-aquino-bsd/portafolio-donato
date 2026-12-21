@@ -50,7 +50,6 @@
   "Condiciones": "Condições",
   "Conectar en LinkedIn ↗": "Conectar no LinkedIn ↗",
   "Conectar.": "Conectar.",
-  "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.": "Consulte minha experiência, ferramentas e serviços com o assistente do portfólio, baseado em informações profissionais aprovadas.",
   "Consultando…": "Consultando…",
   "Consultar experiencia": "Consultar experiência",
   "Contexto": "Contexto",
@@ -85,7 +84,6 @@
   "Donato Aquino Barrios": "Donato Aquino Barrios",
   "Donato Aquino Barrios · Foto profesional": "Donato Aquino Barrios · Foto profissional",
   "Donato Aquino, inicio": "Donato Aquino, início",
-  "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato é um assistente de IA, não a pessoa. Sua voz é gerada por IA e responde com base em informações profissionais aprovadas.",
   "Donato · Asistente de IA": "Donato · Assistente de IA",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "O provedor de IA não pôde completar a solicitação. As informações do CV continuam disponíveis.",
   "Enviar ↗": "Enviar ↗",
@@ -497,5 +495,9 @@
   "Ayuda para redactar": "Ajuda para escrever",
   "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Descreva o que precisa, o prazo e o resultado esperado. Revise os detalhes e não inclua senhas.",
   "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "Você pode preencher seus dados agora. Antes de enviar a consulta, escreva uma mensagem de pelo menos 20 caracteres.",
-  "Ir al mensaje": "Ir para a mensagem"
+  "Ir al mensaje": "Ir para a mensagem",
+  "Programación · IA": "Programação · IA",
+  "Documentación técnica": "Documentação técnica",
+  "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.": "Pergunte sobre minha experiência ou programação. O assistente pode consultar a documentação técnica online.",
+  "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet.": "Sou um assistente de IA com voz sintética. Para falar de Donato, uso apenas o perfil aprovado. Para perguntas sobre programação, posso pesquisar termos técnicos na internet."
 }

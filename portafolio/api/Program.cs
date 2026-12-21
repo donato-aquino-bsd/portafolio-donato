@@ -100,6 +100,6 @@ app.MapPost("/api/assistant/speech", async (SpeechRequest input, PortfolioAssist
     catch (ProviderUnavailable ex) { return Results.Json(new { error = ex.Message }, statusCode: ex.Status); }
 }).RequireRateLimiting("speech");
 app.Run();
-record ChatRequest(string? Question, ChatTurn[]? History, string Locale = "es-MX");
+record ChatRequest(string? Question, ChatTurn[]? History, string Locale = "es-MX", string? Section = null);
 record ChatTurn(string Role, string Text);
 record SpeechRequest(string? AnswerId, string Locale = "es-MX", string? Voice = null, double Rate = 1);

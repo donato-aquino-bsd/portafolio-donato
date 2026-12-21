@@ -50,7 +50,6 @@
   "Condiciones": "Условия",
   "Conectar en LinkedIn ↗": "Подключиться в LinkedIn ↗",
   "Conectar.": "Подключиться.",
-  "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.": "Узнайте мой опыт, инструменты и услуги с помощью ассистента портфолио, основанного на утверждённой профессиональной информации.",
   "Consultando…": "Запрос…",
   "Consultar experiencia": "Посмотреть опыт",
   "Contexto": "Контекст",
@@ -85,7 +84,6 @@
   "Donato Aquino Barrios": "Donato Aquino Barrios",
   "Donato Aquino Barrios · Foto profesional": "Donato Aquino Barrios · Профессиональное фото",
   "Donato Aquino, inicio": "Donato Aquino, начало",
-  "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato — ассистент ИИ, не человек. Его голос сгенерирован ИИ и отвечает на основе утверждённой профессиональной информации.",
   "Donato · Asistente de IA": "Donato · Ассистент ИИ",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "Поставщик ИИ не смог выполнить запрос. Информация из резюме доступна.",
   "Enviar ↗": "Отправить ↗",
@@ -497,5 +495,9 @@
   "Ayuda para redactar": "Помощь с текстом",
   "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Опишите задачу, срок и ожидаемый результат. Проверьте детали и не указывайте пароли.",
   "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "Вы можете заполнить свои данные сейчас. Перед отправкой запроса напишите сообщение длиной не менее 20 символов.",
-  "Ir al mensaje": "Перейти к сообщению"
+  "Ir al mensaje": "Перейти к сообщению",
+  "Programación · IA": "Программирование · ИИ",
+  "Documentación técnica": "Техническая документация",
+  "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.": "Спросите о моём опыте или программировании. Ассистент может свериться с технической документацией в интернете.",
+  "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet.": "Я ИИ-ассистент с синтезированным голосом. Информацию о Donato беру только из утверждённого профиля. Для вопросов по программированию могу искать технические термины в интернете."
 }

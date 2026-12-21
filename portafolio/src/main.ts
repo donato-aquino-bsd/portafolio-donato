@@ -284,7 +284,7 @@ const mediaAssets: Record<string, MediaAsset> = {
         </div>
         <picture class="stack-design">
           <source media="(prefers-reduced-motion: reduce)" srcset="/arquitectura-estatica.svg" />
-          <img [src]="'/arquitectura.svg?v=9#' + i18n.language()" alt="Angular · .NET · SQL" width="478" height="470" />
+          <img [src]="'/arquitectura.svg?v=10#' + i18n.language()" alt="Angular · .NET · SQL" width="478" height="470" />
         </picture>
       </section>
       <div class="stack-strip">
@@ -450,7 +450,7 @@ const mediaAssets: Record<string, MediaAsset> = {
                 <p>
                   {{
                     t(
-                      "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada."
+                      "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet."
                     )
                   }}
                 </p>
@@ -1127,7 +1127,13 @@ const mediaAssets: Record<string, MediaAsset> = {
                       ? t("TU CONSULTA")
                       : t("DONATO · ASISTENTE DE IA")
                   }}</small>
-                  <p>{{ message.text }}</p>
+                  <p>@if (message.parts?.length) {
+                    @for (part of message.parts; track $index) {
+                      @if (part.url) {
+                        <a [href]="part.url" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit;font-weight:bold">{{ part.text }}</a>
+                      } @else {<ng-container>{{ part.text }}</ng-container>}
+                    }
+                  } @else { {{ message.text }} }</p>
                   @if (message.source) {
                     <span class="source-line"
                       >{{ t("Fuente:") }} {{ t(message.source) }}</span
@@ -1224,7 +1230,7 @@ const mediaAssets: Record<string, MediaAsset> = {
                 <p>
                   {{
                     t(
-                      "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada."
+                      "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet."
                     )
                   }}
                 </p>
@@ -1591,7 +1597,7 @@ class App {
   readonly questionHints = signal(false);
   question = "";
   readonly conversation = signal<
-    { role: string; text: string; source?: string; answerId?: string }[]
+    { role: string; text: string; source?: string; answerId?: string; parts?: { text: string; url?: string }[] }[]
   >([
     {
       role: "assistant",
@@ -1829,7 +1835,21 @@ class App {
       );
     }
   }
+  private assistantContext = "";
+  private visibleTopic() {
+    const center = window.innerHeight * 0.45;
+    const section = Array.from(document.querySelectorAll("main > section[id]"))
+      .find((element) => {
+        const box = element.getBoundingClientRect();
+        return box.top <= center && box.bottom >= center;
+      });
+    if (section?.id === "proyectos" && this.topic() !== "Todos")
+      return this.topic();
+    return section?.id ?? "";
+  }
   openDemo(name: string) {
+    this.assistantContext = (document.activeElement as HTMLElement)?.closest(".project-card")
+      ? "IA" : this.visibleTopic();
     this.lastTrigger = document.activeElement as HTMLElement;
     this.assistantPanel.set(null);
     this.demo.set(name);
@@ -2217,6 +2237,7 @@ class App {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question: text,
+          section: this.assistantContext,
           history,
           locale: this.locale(),
         }),
@@ -2234,6 +2255,7 @@ class App {
           role: "assistant",
           text: answer.answer,
           source: answer.source,
+          parts: answer.parts,
           answerId: answer.answerId,
         },
       ]);

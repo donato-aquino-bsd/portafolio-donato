@@ -50,7 +50,6 @@
   "Condiciones": "Condiciones",
   "Conectar en LinkedIn ↗": "Conectar en LinkedIn ↗",
   "Conectar.": "Conectar.",
-  "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.": "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.",
   "Consultando…": "Consultando…",
   "Consultar experiencia": "Consultar experiencia",
   "Contexto": "Contexto",
@@ -85,7 +84,6 @@
   "Donato Aquino Barrios": "Donato Aquino Barrios",
   "Donato Aquino Barrios · Foto profesional": "Donato Aquino Barrios · Foto profesional",
   "Donato Aquino, inicio": "Donato Aquino, inicio",
-  "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.",
   "Donato · Asistente de IA": "Donato · Asistente de IA",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.",
   "Enviar ↗": "Enviar ↗",
@@ -497,5 +495,9 @@
   "Ayuda para redactar": "Ayuda para redactar",
   "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.",
   "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.",
-  "Ir al mensaje": "Ir al mensaje"
+  "Ir al mensaje": "Ir al mensaje",
+  "Programación · IA": "Programación · IA",
+  "Documentación técnica": "Documentación técnica",
+  "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.": "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.",
+  "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet.": "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet."
 }

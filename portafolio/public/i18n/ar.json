@@ -50,7 +50,6 @@
   "Condiciones": "الشروط",
   "Conectar en LinkedIn ↗": "الاتصال على LinkedIn ↗",
   "Conectar.": "الاتصال.",
-  "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.": "اطلع على خبرتي وأدواتي وخدماتي من خلال مساعد المحفظة، استنادًا إلى المعلومات المهنية المعتمدة.",
   "Consultando…": "جاري الاستعلام…",
   "Consultar experiencia": "استعلام عن الخبرة",
   "Contexto": "السياق",
@@ -85,7 +84,6 @@
   "Donato Aquino Barrios": "Donato Aquino Barrios",
   "Donato Aquino Barrios · Foto profesional": "Donato Aquino Barrios · صورة مهنية",
   "Donato Aquino, inicio": "Donato Aquino، البداية",
-  "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato هو مساعد ذكاء اصطناعي، ليس شخصًا. صوته مولد بالذكاء الاصطناعي ويجيب على المعلومات المهنية المعتمدة.",
   "Donato · Asistente de IA": "Donato · مساعد الذكاء الاصطناعي",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "مزود الذكاء الاصطناعي لم يتمكن من إكمال الطلب. معلومات السيرة الذاتية ما زالت متاحة.",
   "Enviar ↗": "إرسال ↗",
@@ -497,5 +495,9 @@
   "Ayuda para redactar": "مساعدة في الكتابة",
   "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "اشرح ما تحتاج إليه والموعد والنتيجة المتوقعة. راجع التفاصيل ولا تدرج كلمات المرور.",
   "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "يمكنك إدخال بياناتك الآن. قبل إرسال الاستفسار، اكتب رسالة لا تقل عن 20 حرفًا.",
-  "Ir al mensaje": "الانتقال إلى الرسالة"
+  "Ir al mensaje": "الانتقال إلى الرسالة",
+  "Programación · IA": "البرمجة · الذكاء الاصطناعي",
+  "Documentación técnica": "الوثائق التقنية",
+  "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.": "اسأل عن خبرتي أو عن البرمجة. يمكن للمساعد مراجعة الوثائق التقنية عبر الإنترنت.",
+  "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet.": "أنا مساعد ذكاء اصطناعي بصوت اصطناعي. أستخدم فقط الملف المعتمد للحديث عن Donato. ويمكنني البحث عبر الإنترنت عن مصطلحات تقنية لأسئلة البرمجة."
 }

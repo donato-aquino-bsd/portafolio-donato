@@ -50,7 +50,6 @@
   "Condiciones": "Умови",
   "Conectar en LinkedIn ↗": "Підключитися в LinkedIn ↗",
   "Conectar.": "Підключитись.",
-  "Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.": "Запитуйте про мій досвід, інструменти та послуги у помічника портфоліо, базованого на затвердженій професійній інформації.",
   "Consultando…": "Запит…",
   "Consultar experiencia": "Дізнатись досвід",
   "Contexto": "Контекст",
@@ -85,7 +84,6 @@
   "Donato Aquino Barrios": "Donato Aquino Barrios",
   "Donato Aquino Barrios · Foto profesional": "Donato Aquino Barrios · Професійне фото",
   "Donato Aquino, inicio": "Donato Aquino, початок",
-  "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato — це помічник зі штучного інтелекту, а не людина. Його голос створений ШІ і відповідає на основі затвердженої професійної інформації.",
   "Donato · Asistente de IA": "Donato · Помічник ШІ",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "Провайдер ШІ не зміг виконати запит. Інформація резюме доступна.",
   "Enviar ↗": "Відправити ↗",
@@ -497,5 +495,9 @@
   "Ayuda para redactar": "Допомога з текстом",
   "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas.": "Опишіть потребу, термін і очікуваний результат. Перевірте деталі та не додавайте паролів.",
   "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres.": "Ви можете заповнити свої дані зараз. Перед надсиланням запиту напишіть повідомлення щонайменше з 20 символів.",
-  "Ir al mensaje": "Перейти до повідомлення"
+  "Ir al mensaje": "Перейти до повідомлення",
+  "Programación · IA": "Програмування · ШІ",
+  "Documentación técnica": "Технічна документація",
+  "Pregunta por mi experiencia o por programación. El asistente puede consultar documentación técnica en internet.": "Запитайте про мій досвід чи програмування. Асистент може переглянути технічну документацію онлайн.",
+  "Soy un asistente de IA con voz sintética. Para hablar de Donato solo uso su perfil aprobado. Para preguntas de programación puedo buscar términos técnicos en internet.": "Я ШІ-асистент із синтезованим голосом. Інформацію про Donato беру лише із затвердженого профілю. Для питань із програмування можу шукати технічні терміни в інтернеті."
 }
