@@ -9,6 +9,7 @@
     .data { animation-name: liftSQL }
     .packet { opacity:1 }
     .trail { animation-delay: .11s }
+    .window-ui { animation-name: screen }
     .pulse { animation-name: illuminate }
     .mini { animation-name: project }
     .api .pulse, .window-api { animation-delay: -7s }
@@ -21,33 +22,38 @@
   /* The point and the three planes share the same timeline. */
   @keyframes liftUI {
     0%,100% { transform:translateY(0) }
-    7%,57% { transform:translateY(-24px) }
-    67%,90% { transform:translateY(51px) }
+    7%,59% { transform:translateY(-38px) }
+    67%,90% { transform:translateY(-46px) }
   }
   @keyframes liftAPI {
     0%,100% { transform:translateY(0) }
-    7%,27% { transform:translateY(-39px) }
-    37%,57% { transform:translateY(36px) }
-    67%,90% { transform:translateY(38px) }
+    7%,29% { transform:translateY(-57px) }
+    37%,59% { transform:translateY(57px) }
+    67%,90% { transform:translateY(51px) }
   }
   @keyframes liftSQL {
     0%,100% { transform:translateY(0) }
-    7%,90% { transform:translateY(26px) }
+    7%,90% { transform:translateY(38px) }
   }
   @keyframes illuminate {
     0%,30%,100% { opacity:0 }
     7%,24% { opacity:.88 }
   }
   @keyframes project {
-    0%,4%,30%,100% { opacity:0; transform:translateY(51px) scale(.65) }
-    10%,24% { opacity:1; transform:translateY(0) scale(1.12) }
-    17% { opacity:1; transform:translateY(-5px) scale(1.12) }
+    0%,7%,29%,100% { opacity:0; transform:translateY(4px) scale(.8) }
+    11%,25% { opacity:1; transform:translateY(0) scale(1.12) }
+    17% { opacity:1; transform:translateY(-3px) scale(1.12) }
+  }
+  @keyframes screen {
+    0%,7%,29%,100% { opacity:0; transform:translateY(-4px) scale(.8) }
+    11%,25% { opacity:1; transform:translateY(0) scale(1.12) }
+    17% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes transfer {
     0%,100% { transform:translate(29px,350px);color:#b79aff }
-    7%,26% { transform:translate(29px,376px);color:#b79aff }
-    37%,56% { transform:translate(29px,264px);color:#78b9ff }
-    67%,90% { transform:translate(29px,157px);color:#65f5e2 }
+    7%,26% { transform:translate(29px,388px);color:#b79aff }
+    37%,56% { transform:translate(29px,285px);color:#78b9ff }
+    67%,90% { transform:translate(29px,60px);color:#65f5e2 }
   }
   @keyframes trace { to { stroke-dashoffset:-56 } }
   @keyframes progress { 0%,67% { transform:scaleX(.05) } 82%,100% { transform:scaleX(1) } }
@@ -58,38 +64,70 @@
 <filter id="light" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
 <linearGradient id="plate0" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#1d777b"/></linearGradient><linearGradient id="plate1" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#285393"/></linearGradient><linearGradient id="plate2" x2=".8" y2="1"><stop stop-color="#10213b"/><stop offset=".58" stop-color="#10213b"/><stop offset="1" stop-color="#56448e"/></linearGradient>
 </defs>
-<g fill="none" stroke="#83bfff" opacity=".5" stroke-dasharray="4 6"><path d="M29 105V355M321 105V355M175 106V422M99 145V389M251 145V389"/></g>
+<g fill="none" stroke="#83bfff" opacity=".5" stroke-dasharray="4 6"><path d="M29 68V388M321 68V388M99 94V410M251 94V410"/></g>
 <g transform="translate(175 350)"><g class="level data" stroke="#b79aff">
+<g transform="scale(1 .61)">
 <path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
 <path d="M-146 8L0 80L146 8" opacity=".7" filter="url(#light)" stroke-width="6"/>
 <path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" fill="url(#plate2)" stroke-width="2"/>
 <g class="pulse" fill="none"><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="13" filter="url(#light)"/><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="3" stroke="#efffff"/></g>
 <path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" class="dash" stroke-dasharray="3 4"/>
-<g class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><ellipse cy="-15" rx="31" ry="11"/><path d="M-31 -15V14C-31 29 31 29 31 14V-15 M-31 0C-31 15 31 15 31 0"/></g>
+</g>
+<g transform="scale(.86)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><ellipse cy="-15" rx="31" ry="11"/><path d="M-31 -15V14C-31 29 31 29 31 14V-15 M-31 0C-31 15 31 15 31 0"/></g>
 <path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#b79aff"/>
 <text x="184" y="-6" stroke="none" fill="#b79aff" font-family="monospace" font-size="12" letter-spacing="2">03 / DATA</text>
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">SQL</text>
 <text class="sample request" x="184" y="49" fill="#b79aff">SELECT</text>
 </g></g>
+<g transform="translate(175 270)"><g class="mini window-data">
+<rect x="-82" y="-43" width="164" height="79" rx="9" fill="#08172b" stroke="#b79aff" stroke-width="2"/>
+<rect x="-78" y="-39" width="156" height="22" rx="5" fill="#483879"/>
+<rect class="selected" x="-78" y="-16" width="156" height="22" fill="#403867"/>
+<path d="M-21 -39V32M-78 6H78" stroke="#a699ff" opacity=".55"/>
+<text x="-61" y="-23">CV</text><text x="1" y="-23">Bytes</text>
+<text x="-61" y="0">ES</text><text x="0" y="0">103236</text>
+<text x="-61" y="23">EN</text><text x="0" y="23">101729</text>
+</g></g>
 <g transform="translate(175 228)"><g class="level api" stroke="#78b9ff">
+<g transform="scale(1 .61)">
 <path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
 <path d="M-146 8L0 80L146 8" opacity=".7" filter="url(#light)" stroke-width="6"/>
 <path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" fill="url(#plate1)" stroke-width="2"/>
 <g class="pulse" fill="none"><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="13" filter="url(#light)"/><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="3" stroke="#efffff"/></g>
 <path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" class="dash" stroke-dasharray="3 4"/>
-<g class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-31 0L0 -17L32 0L0 17Z"/><circle cx="-31" r="8"/><circle cy="-17" r="8"/><circle cx="32" r="8"/><circle cy="17" r="8"/></g>
+</g>
+<g transform="scale(.86)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-31 0L0 -17L32 0L0 17Z"/><circle cx="-31" r="8"/><circle cy="-17" r="8"/><circle cx="32" r="8"/><circle cy="17" r="8"/></g>
 <path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#78b9ff"/>
 <text x="184" y="-6" stroke="none" fill="#78b9ff" font-family="monospace" font-size="12" letter-spacing="2">02 / API</text>
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">.NET</text>
 <text class="sample request" x="184" y="49" fill="#78b9ff">C#</text>
 </g></g>
+<g transform="translate(175 167)"><g class="mini window-api">
+<rect x="-82" y="-43" width="164" height="79" rx="9" fill="#08172b" stroke="#78b9ff" stroke-width="2"/>
+<text x="-71" y="-18"><tspan fill="#c5a2ff">var</tspan> kb =</text>
+<text x="-58" y="3">bytes / <tspan fill="#6bedd8">1000d</tspan>;</text>
+<text x="-71" y="24"><tspan fill="#8cbbff">return</tspan> kb;</text>
+<rect class="cursor" x="23" y="11" width="3" height="15" fill="#7ff6ff"/>
+</g></g>
+<g transform="translate(175 158)"><g class="mini window-ui">
+<rect x="-82" y="-43" width="164" height="79" rx="9" fill="#08172b" stroke="#65f5e2" stroke-width="2"/>
+<path d="M-80 -21H80" stroke="#50e2db" opacity=".65"/>
+<g fill="#70eedb"><circle cx="-66" cy="-31" r="3"/><circle cx="-55" cy="-31" r="3"/><circle cx="-44" cy="-31" r="3"/></g>
+<path d="M-66 -10H-45L-35 0V24H-66Z M-45 -10V0H-35M-60 7H-42M-60 14H-47" fill="#214b57" stroke="#65f5e2" stroke-width="2"/>
+<text x="-24" y="-3" fill="#76f2dc">CV · ES</text>
+<text x="-24" y="16">103.24 kB</text>
+<rect x="-24" y="23" width="87" height="4" rx="2" fill="#214b57"/>
+<rect class="load" x="-24" y="23" width="87" height="4" rx="2" fill="#5cf6e2"/>
+</g></g>
 <g transform="translate(175 106)"><g class="level ui" stroke="#65f5e2">
+<g transform="scale(1 .61)">
 <path d="M-146 0L-146 12Q-146 19 -134 24L-14 83Q0 90 14 83L134 24Q146 19 146 12V0Z" fill="#0c223e"/>
 <path d="M-146 8L0 80L146 8" opacity=".7" filter="url(#light)" stroke-width="6"/>
 <path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" fill="url(#plate0)" stroke-width="2"/>
 <g class="pulse" fill="none"><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="13" filter="url(#light)"/><path d="M-134 -10L-14 -69Q0 -76 14 -69L134 -10Q157 0 134 10L14 69Q0 76 -14 69L-134 10Q-157 0 -134 -10Z" stroke-width="3" stroke="#efffff"/></g>
 <path d="M-115 0L0 -56L115 0L0 56Z" fill="none" opacity=".4" class="dash" stroke-dasharray="3 4"/>
-<g class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-23 -13L-43 0L-23 13 M23 -13L43 0L23 13 M10 -20L-10 20"/></g>
+</g>
+<g transform="scale(.86)" class="symbol" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#10243a"><path d="M-23 -13L-43 0L-23 13 M23 -13L43 0L23 13 M10 -20L-10 20"/></g>
 <path d="M100 0H170" stroke-width="1.3"/><circle cx="100" r="4" fill="#65f5e2"/>
 <text x="184" y="-6" stroke="none" fill="#65f5e2" font-family="monospace" font-size="12" letter-spacing="2">01 / UI</text>
 <text x="184" y="24" stroke="none" fill="#eef6ff" font-family="Manrope, sans-serif" font-weight="600" font-size="23">Angular</text>
@@ -101,30 +139,4 @@
   <circle r="10" fill="currentColor" filter="url(#light)"/>
   <circle r="7" fill="#fff" stroke="currentColor" stroke-width="3"/>
 </g>
-<g transform="translate(175 309)"><g class="mini window-data">
-<rect x="-82" y="-43" width="164" height="79" rx="9" fill="#08172b" stroke="#b79aff" stroke-width="2"/>
-<rect x="-78" y="-39" width="156" height="22" rx="5" fill="#483879"/>
-<rect class="selected" x="-78" y="-16" width="156" height="22" fill="#403867"/>
-<path d="M-21 -39V32M-78 6H78" stroke="#a699ff" opacity=".55"/>
-<text x="-61" y="-23">CV</text><text x="1" y="-23">Bytes</text>
-<text x="-61" y="0">ES</text><text x="0" y="0">103236</text>
-<text x="-61" y="23">EN</text><text x="0" y="23">101729</text>
-</g></g>
-<g transform="translate(175 198)"><g class="mini window-api">
-<rect x="-82" y="-43" width="164" height="79" rx="9" fill="#08172b" stroke="#78b9ff" stroke-width="2"/>
-<text x="-71" y="-18"><tspan fill="#c5a2ff">var</tspan> kb =</text>
-<text x="-58" y="3">bytes / <tspan fill="#6bedd8">1000d</tspan>;</text>
-<text x="-71" y="24"><tspan fill="#8cbbff">return</tspan> kb;</text>
-<rect class="cursor" x="23" y="11" width="3" height="15" fill="#7ff6ff"/>
-</g></g>
-<g transform="translate(175 76)"><g class="mini window-ui">
-<rect x="-82" y="-43" width="164" height="79" rx="9" fill="#08172b" stroke="#65f5e2" stroke-width="2"/>
-<path d="M-80 -21H80" stroke="#50e2db" opacity=".65"/>
-<g fill="#70eedb"><circle cx="-66" cy="-31" r="3"/><circle cx="-55" cy="-31" r="3"/><circle cx="-44" cy="-31" r="3"/></g>
-<path d="M-66 -10H-45L-35 0V24H-66Z M-45 -10V0H-35M-60 7H-42M-60 14H-47" fill="#214b57" stroke="#65f5e2" stroke-width="2"/>
-<text x="-24" y="-3" fill="#76f2dc">CV · ES</text>
-<text x="-24" y="16">103.24 kB</text>
-<rect x="-24" y="23" width="87" height="4" rx="2" fill="#214b57"/>
-<rect class="load" x="-24" y="23" width="87" height="4" rx="2" fill="#5cf6e2"/>
-</g></g>
 </svg>
