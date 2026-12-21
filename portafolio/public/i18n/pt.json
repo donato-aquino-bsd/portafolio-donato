@@ -482,5 +482,13 @@
   "Preguntas sugeridas": "Perguntas sugeridas",
   "¿Cómo contactar a Donato?": "Como entrar em contato com Donato?",
   "¿Qué experiencia tienes con…?": "Qual é sua experiência com…?",
-  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "A gravação é enviada à OpenAI ao concluir para convertê-la em texto. Você pode cancelar antes. O áudio não é salvo no portfólio."
+  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "A gravação é enviada à OpenAI ao concluir para convertê-la em texto. Você pode cancelar antes. O áudio não é salvo no portfólio.",
+  "¿Cuál es tu experiencia profesional?": "Qual é sua experiência profissional?",
+  "¿Qué has desarrollado con Angular?": "O que você desenvolveu com Angular?",
+  "¿Cómo has trabajado con .NET y MVC?": "Como você trabalhou com .NET e MVC?",
+  "¿Qué experiencia tienes con SQL y Teradata?": "Qual é sua experiência com SQL e Teradata?",
+  "¿Cómo has utilizado Azure?": "Como você utilizou o Azure?",
+  "¿Cómo integras inteligencia artificial?": "Como você integra inteligência artificial?",
+  "¿Dónde puedo consultar tu CV?": "Onde posso consultar seu currículo?",
+  "Cerrar": "Fechar"
 }

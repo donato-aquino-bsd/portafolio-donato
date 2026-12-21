@@ -1,5 +1,6 @@
 import {
   Component,
+  HostListener,
   computed,
   effect,
   inject,
@@ -1196,8 +1197,10 @@ const mediaAssets: Record<string, MediaAsset> = {
                 class="assistant-options"
                 [attr.aria-label]="t('Preferencias del asistente')"
               >
-                <div class="options-title">
-                  <strong>{{ t("Preferencias") }}</strong
+                <div class="options-title preferences-header">
+                  <strong
+                    ><span class="preferences-symbol" aria-hidden="true">⚙</span
+                    >{{ t("Preferencias") }}</strong
                   ><button
                     type="button"
                     (click)="assistantPanel.set(null)"
@@ -1206,40 +1209,44 @@ const mediaAssets: Record<string, MediaAsset> = {
                     ×
                   </button>
                 </div>
-                <div class="preference-field">
-                  <span>{{ t("Idioma de página y asistente") }}</span
-                  ><portfolio-select
-                    [label]="t('Idioma de página y asistente')"
-                    [options]="languageOptions()"
-                    [value]="i18n.preference()"
-                    (valueChange)="setLanguage($event)"
-                  />
+                <div class="preferences-body">
+                  <div class="preference-field">
+                    <span>{{ t("Idioma de página y asistente") }}</span
+                    ><portfolio-select
+                      [label]="t('Idioma de página y asistente')"
+                      [options]="languageOptions()"
+                      [value]="i18n.preference()"
+                      (valueChange)="setLanguage($event)"
+                    />
+                  </div>
+                  <div class="preference-field">
+                    <span>{{ t("Voz") }}</span
+                    ><portfolio-select
+                      [label]="t('Voz')"
+                      [options]="voiceOptions()"
+                      [value]="voice()"
+                      (valueChange)="setVoice($event)"
+                    />
+                  </div>
+                  <div class="preference-field">
+                    <span>{{ t("Velocidad") }}</span
+                    ><portfolio-select
+                      [label]="t('Velocidad')"
+                      [options]="rateOptions()"
+                      [value]="'' + speechRate()"
+                      (valueChange)="setSpeechRate(+$event)"
+                    />
+                  </div>
                 </div>
-                <div class="preference-field">
-                  <span>{{ t("Voz") }}</span
-                  ><portfolio-select
-                    [label]="t('Voz')"
-                    [options]="voiceOptions()"
-                    [value]="voice()"
-                    (valueChange)="setVoice($event)"
-                  />
+                <div class="preferences-actions">
+                  <button
+                    type="button"
+                    class="reset-preferences"
+                    (click)="resetPreferences()"
+                  >
+                    {{ t("Restablecer valores iniciales") }}
+                  </button>
                 </div>
-                <div class="preference-field">
-                  <span>{{ t("Velocidad") }}</span
-                  ><portfolio-select
-                    [label]="t('Velocidad')"
-                    [options]="rateOptions()"
-                    [value]="'' + speechRate()"
-                    (valueChange)="setSpeechRate(+$event)"
-                  />
-                </div>
-                <button
-                  type="button"
-                  class="reset-preferences"
-                  (click)="resetPreferences()"
-                >
-                  {{ t("Restablecer valores iniciales") }}
-                </button>
               </section>
             }
             @if (assistantPanel() === "terms") {
@@ -1272,8 +1279,20 @@ const mediaAssets: Record<string, MediaAsset> = {
                     )
                   }}
                 </p>
-                <p>{{ t("La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.") }}</p>
-                <p>{{ t("La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.") }}</p>
+                <p>
+                  {{
+                    t(
+                      "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio."
+                    )
+                  }}
+                </p>
+                <p>
+                  {{
+                    t(
+                      "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio."
+                    )
+                  }}
+                </p>
                 <p>
                   {{
                     t(
@@ -1290,89 +1309,156 @@ const mediaAssets: Record<string, MediaAsset> = {
                 </p>
               </section>
             }
-            @if (audioUrl()) {
-              <div class="ai-audio-card">
-                <span class="audio-emblem" aria-hidden="true">◈</span>
-                <div>
-                  <span class="audio-caption">{{
-                    t("VOZ GENERADA CON IA")
-                  }}</span
-                  ><audio
-                    id="assistant-audio"
-                    [src]="audioUrl()"
-                    preload="metadata"
-                    [muted]="audioMuted()"
-                    (loadedmetadata)="updateAudioState($event)"
-                    (timeupdate)="updateAudioState($event)"
-                    (play)="updateAudioState($event)"
-                    (pause)="updateAudioState($event)"
-                    (ended)="updateAudioState($event)"
-                  ></audio>
-                  <div
-                    class="blue-audio-player"
-                    role="group"
-                    [attr.aria-label]="t('Reproductor de voz de Donato')"
-                  >
-                    <button
-                      type="button"
-                      class="audio-play"
-                      (click)="togglePlayback()"
-                      [attr.aria-label]="
-                        audioPlaying() ? t('Pausar voz') : t('Reproducir voz')
-                      "
+            <div class="assistant-media-controls">
+              <portfolio-voice-input
+                [disabled]="busy()"
+                (active)="voiceInputActive.set($event); stopAudio()"
+                (transcript)="receiveTranscript($event)"
+              />
+              @if (audioUrl()) {
+                <div class="ai-audio-card">
+                  <span class="audio-emblem" aria-hidden="true">◈</span>
+                  <div>
+                    <span class="audio-caption">{{
+                      t("VOZ GENERADA CON IA")
+                    }}</span
+                    ><audio
+                      id="assistant-audio"
+                      [src]="audioUrl()"
+                      preload="metadata"
+                      [muted]="audioMuted()"
+                      (loadedmetadata)="updateAudioState($event)"
+                      (timeupdate)="updateAudioState($event)"
+                      (play)="updateAudioState($event)"
+                      (pause)="updateAudioState($event)"
+                      (ended)="updateAudioState($event)"
+                    ></audio>
+                    <div
+                      class="blue-audio-player"
+                      role="group"
+                      [attr.aria-label]="t('Reproductor de voz de Donato')"
                     >
-                      {{ audioPlaying() ? "Ⅱ" : "▶" }}
-                    </button>
-                    <span class="audio-time"
-                      >{{ audioTime(audioCurrent()) }} /
-                      {{ audioTime(audioDuration()) }}</span
-                    >
-                    <canvas
-                      class="audio-sound-wave"
-                      role="img"
-                      [attr.aria-label]="t('Forma de onda del sonido')"
-                    ></canvas>
-                    <button
-                      type="button"
-                      class="audio-mute"
-                      (click)="toggleMute()"
-                      [attr.aria-pressed]="audioMuted()"
-                      [attr.aria-label]="
-                        audioMuted() ? t('Activar sonido') : t('Silenciar voz')
-                      "
-                    >
-                      {{ audioMuted() ? "◌" : "♫" }}
-                    </button>
+                      <button
+                        type="button"
+                        class="audio-play"
+                        (click)="togglePlayback()"
+                        [attr.aria-label]="
+                          audioPlaying() ? t('Pausar voz') : t('Reproducir voz')
+                        "
+                      >
+                        {{ audioPlaying() ? "Ⅱ" : "▶" }}
+                      </button>
+                      <span class="audio-time"
+                        >{{ audioTime(audioCurrent()) }} /
+                        {{ audioTime(audioDuration()) }}</span
+                      >
+                      <canvas
+                        class="audio-sound-wave"
+                        role="img"
+                        [attr.aria-label]="t('Forma de onda del sonido')"
+                      ></canvas>
+                      <button
+                        type="button"
+                        class="audio-mute"
+                        (click)="toggleMute()"
+                        [attr.aria-pressed]="audioMuted()"
+                        [attr.aria-label]="
+                          audioMuted()
+                            ? t('Activar sonido')
+                            : t('Silenciar voz')
+                        "
+                      >
+                        {{ audioMuted() ? "◌" : "♫" }}
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            }
+              }
+            </div>
             @if (audioNotice()) {
               <p class="source-line" role="status">{{ t(audioNotice()) }}</p>
             }
-            <div class="question-suggestions" [attr.aria-label]="t('Preguntas sugeridas')">
-              <button type="button" (click)="suggestQuestion('¿Cómo contactar a Donato?')" [disabled]="busy() || voiceInputActive()">{{ t('¿Cómo contactar a Donato?') }}</button>
-              <button type="button" (click)="suggestQuestion('¿Qué experiencia tienes con…?')" [disabled]="busy() || voiceInputActive()">{{ t('¿Qué experiencia tienes con…?') }}</button>
-            </div>
-            <portfolio-voice-input [disabled]="busy()" (active)="voiceInputActive.set($event); stopAudio()"
-              (transcript)="receiveTranscript($event)" />
             <form class="assistant-form" (ngSubmit)="askAssistant()">
               <label for="question">{{
                 t("¿Qué te gustaría conocer sobre mi experiencia?")
               }}</label>
               <div>
-                <input
-                  id="question"
-                  name="question"
-                  maxlength="500"
-                  [(ngModel)]="question"
-                  [disabled]="voiceInputActive()"
-                  [placeholder]="t('Escribe tu pregunta sobre mi experiencia…')"
-                  required
-                /><button
+                <div
+                  class="question-input-wrap"
+                  (focusout)="onQuestionFocusOut($event)"
+                >
+                  <input
+                    id="question"
+                    role="combobox"
+                    autocomplete="off"
+                    aria-autocomplete="list"
+                    aria-controls="question-suggestions"
+                    [attr.aria-expanded]="
+                      questionHints() && questionSuggestions().length > 0
+                    "
+                    (focus)="questionHints.set(true)"
+                    (click)="questionHints.set(true)"
+                    (input)="questionHints.set(true)"
+                    (keydown)="onQuestionKeydown($event)"
+                    name="question"
+                    maxlength="500"
+                    [(ngModel)]="question"
+                    [disabled]="voiceInputActive()"
+                    [placeholder]="
+                      t('Escribe tu pregunta sobre mi experiencia…')
+                    "
+                    required
+                  />
+                  @if (questionHints() && questionSuggestions().length) {
+                    <div
+                      class="question-menu"
+                      (keydown.escape)="
+                        questionHints.set(false); $event.stopPropagation()
+                      "
+                    >
+                      <div class="question-menu-heading">
+                        <span>{{ t("Preguntas sugeridas") }}</span
+                        ><button
+                          type="button"
+                          (click)="questionHints.set(false)"
+                          [attr.aria-label]="t('Cerrar')"
+                        >
+                          ×
+                        </button>
+                      </div>
+                      <div
+                        id="question-suggestions"
+                        role="listbox"
+                        [attr.aria-label]="t('Preguntas sugeridas')"
+                      >
+                        @for (
+                          suggestion of questionSuggestions();
+                          track suggestion;
+                          let index = $index
+                        ) {
+                          <button
+                            type="button"
+                            class="question-option"
+                            role="option"
+                            aria-selected="false"
+                            tabindex="-1"
+                            (click)="suggestQuestion(suggestion)"
+                            (keydown)="onSuggestionKeydown($event, index)"
+                          >
+                            {{ t(suggestion) }}
+                            <span aria-hidden="true">↗</span>
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+                <button
                   class="button primary"
                   type="submit"
-                  [disabled]="busy() || voiceInputActive() || question.trim().length > 500"
+                  [disabled]="
+                    busy() || voiceInputActive() || question.trim().length > 500
+                  "
                 >
                   {{ busy() ? t("Consultando…") : t("Enviar ↗") }}
                 </button>
@@ -1537,6 +1623,7 @@ class App {
   private readonly audioCache = new Map<string, string>();
   readonly busy = signal(false);
   readonly voiceInputActive = signal(false);
+  readonly questionHints = signal(false);
   question = "";
   readonly conversation = signal<
     { role: string; text: string; source?: string; answerId?: string }[]
@@ -1789,6 +1876,7 @@ class App {
     );
   }
   closeDemo() {
+    this.questionHints.set(false);
     this.stopAudio();
     this.assistantPanel.set(null);
     this.chatRequest?.abort();
@@ -2089,28 +2177,98 @@ class App {
       if (this.speechRequest === controller) this.speechBusy.set(false);
     }
   }
+  questionSuggestions() {
+    const normalize = (text: string) =>
+      text
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+    const query = normalize(this.question);
+    return [
+      "¿Cómo contactar a Donato?",
+      "¿Qué experiencia tienes con…?",
+      "¿Cuál es tu experiencia profesional?",
+      "¿Qué has desarrollado con Angular?",
+      "¿Cómo has trabajado con .NET y MVC?",
+      "¿Qué experiencia tienes con SQL y Teradata?",
+      "¿Cómo has utilizado Azure?",
+      "¿Cómo integras inteligencia artificial?",
+      "¿Dónde puedo consultar tu CV?",
+    ].filter((text) => !query || normalize(this.t(text)).includes(query));
+  }
+  onQuestionFocusOut(event: FocusEvent) {
+    if (
+      !(event.currentTarget as HTMLElement).contains(
+        event.relatedTarget as Node | null,
+      )
+    )
+      this.questionHints.set(false);
+  }
+  @HostListener("document:pointerdown", ["$event"])
+  closeQuestionHintsOutside(event: Event) {
+    if (
+      !(event.target instanceof Element) ||
+      !event.target.closest(".question-input-wrap")
+    )
+      this.questionHints.set(false);
+  }
+  onQuestionKeydown(event: KeyboardEvent) {
+    if (event.key === "Escape" && this.questionHints()) {
+      event.stopPropagation();
+      this.questionHints.set(false);
+    }
+    if (
+      (event.key === "ArrowDown" || event.key === "ArrowUp") &&
+      this.questionSuggestions().length
+    ) {
+      event.preventDefault();
+      this.questionHints.set(true);
+      setTimeout(() => {
+        const options =
+          document.querySelectorAll<HTMLButtonElement>(".question-option");
+        options[event.key === "ArrowUp" ? options.length - 1 : 0]?.focus();
+      });
+    }
+  }
+  onSuggestionKeydown(event: KeyboardEvent, index: number) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const options =
+      document.querySelectorAll<HTMLButtonElement>(".question-option");
+    options[
+      (index + (event.key === "ArrowDown" ? 1 : options.length - 1)) %
+        options.length
+    ]?.focus();
+  }
   suggestQuestion(text: string) {
     this.question = this.t(text);
     setTimeout(() => {
-      const input = document.querySelector<HTMLInputElement>('#question');
+      const input = document.querySelector<HTMLInputElement>("#question");
       input?.focus();
-      const index = this.question.indexOf('…');
+      const index = this.question.indexOf("…");
       if (index >= 0) input?.setSelectionRange(index, index + 1);
+      this.questionHints.set(false);
     });
   }
   receiveTranscript(text: string) {
-    this.question = [this.question.trim(), text].filter(Boolean).join(' ');
-    setTimeout(() => document.querySelector<HTMLInputElement>('#question')?.focus());
+    this.question = [this.question.trim(), text].filter(Boolean).join(" ");
+    setTimeout(() =>
+      document.querySelector<HTMLInputElement>("#question")?.focus(),
+    );
   }
   async askAssistant() {
     const text = this.question.trim();
-    if (!text || text.length > 500 || this.busy() || this.voiceInputActive()) return;
+    if (!text || text.length > 500 || this.busy() || this.voiceInputActive())
+      return;
     const history = this.conversation()
       .filter((row) => row.answerId !== "portfolio-greeting")
       .slice(-6)
       .map(({ role, text }) => ({ role, text }));
     this.question = "";
     this.busy.set(true);
+    this.questionHints.set(false);
     const controller = new AbortController();
     this.chatRequest = controller;
     this.conversation.update((rows) => [

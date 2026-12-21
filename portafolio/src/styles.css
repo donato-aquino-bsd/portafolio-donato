@@ -4178,4 +4178,204 @@ input:is(
     margin-inline-start: 12px;
   }
 }
-.question-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}.question-suggestions button{min-height:36px;max-width:100%;padding:7px 10px;border:1px solid #4d7399;border-radius:16px;background:#142b42;color:#d7eeff;font:inherit;font-size:.78rem;text-align:start;cursor:pointer}.question-suggestions button:focus-visible{outline:2px solid #87deff;outline-offset:2px}.question-suggestions button:disabled{opacity:.5}@media(max-height:700px){.assistant-footer portfolio-voice-input small{display:none}.question-suggestions{margin-block:4px}.question-suggestions button{min-height:32px}}
+/* Captura de voz junto al reproductor, sin añadir filas de controles. */
+.assistant-media-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 10px;
+  min-width: 0;
+}
+.assistant-footer .assistant-media-controls .ai-audio-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 6px;
+}
+.assistant-media-controls .ai-audio-card > div {
+  min-width: 0;
+  width: 100%;
+}
+.assistant-media-controls .blue-audio-player {
+  min-width: 0;
+}
+.assistant-media-controls .audio-sound-wave {
+  min-width: 20px;
+}
+/* Las sugerencias flotan sobre el campo y no reducen la conversación visible. */
+.assistant-dialog .assistant-form .question-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+.question-menu {
+  position: absolute;
+  z-index: 21;
+  inset-inline-start: 0;
+  bottom: calc(100% + 8px);
+  width: min(330px, calc(100vw - 48px));
+  max-height: min(230px, 40dvh);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid #6389b4;
+  border-radius: 12px;
+  background: #142940;
+  box-shadow: 0 8px 24px #050d20aa;
+  color: #e0f3ff;
+}
+.question-menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline-start: 7px;
+  font-size: 0.74rem;
+  color: #bdd6ec;
+}
+.assistant-dialog .assistant-form .question-menu button {
+  min-width: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.assistant-dialog .assistant-form .question-menu-heading button {
+  flex: 0 0 36px;
+  min-height: 36px;
+  padding: 4px;
+  font-size: 1.25rem;
+}
+.assistant-dialog .assistant-form .question-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  text-align: start;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.assistant-dialog .assistant-form .question-option:hover,
+.assistant-dialog .assistant-form .question-menu button:focus-visible {
+  background: #284967;
+  outline: 1px solid #8fd5eb;
+  outline-offset: -1px;
+}
+@media (max-width: 380px) {
+  .assistant-media-controls {
+    gap: 6px;
+  }
+  .assistant-media-controls .blue-audio-player {
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  .assistant-media-controls .audio-time {
+    font-size: 9px;
+  }
+}
+/* Preferencias: encabezado y acciones contenidos, con desplazamiento sólo en los campos. */
+.assistant-options {
+  max-height: min(430px, max(120px, calc(var(--assistant-vh, 100dvh) - 310px)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #477c91 #11253a;
+}
+#assistant-settings {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #162a42, #101e33);
+  border: 1px solid #587d9f;
+  box-shadow:
+    0 14px 42px #040d20aa,
+    inset 0 1px #c7eaff12;
+}
+#assistant-settings .preferences-header {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid #53729655;
+}
+.preferences-header strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.preferences-symbol {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #6ca8b955;
+  border-radius: 8px;
+  background: #21495c66;
+  color: #b5f5ef;
+  font-size: 16px;
+}
+.preferences-header button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+}
+.preferences-header button:hover {
+  background: #8dcbe21a;
+}
+.preferences-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #477c91 #11253a;
+  overscroll-behavior: contain;
+}
+#assistant-settings .preference-field {
+  margin: 0;
+  gap: 5px;
+}
+#assistant-settings .preference-field > span {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.preferences-actions {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-top: 1px solid #53729655;
+  background: #0e1c2e88;
+}
+.preferences-actions .reset-preferences {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font:
+    500 12px/1.5 "DM Sans",
+    system-ui,
+    sans-serif;
+}
+.preferences-actions .reset-preferences:hover {
+  background: #224b65;
+  border-color: #86c0ce;
+}
+/* El desplegable mantiene el mismo ritmo tipográfico y desplazamiento discreto. */
+.question-menu {
+  scrollbar-width: thin;
+  scrollbar-color: #477c91 #11253a;
+}
+.assistant-dialog .assistant-form .question-menu .question-option {
+  font-size: 12px;
+  line-height: 1.6;
+}

@@ -482,5 +482,13 @@
   "Preguntas sugeridas": "Suggested questions",
   "¿Cómo contactar a Donato?": "How can I contact Donato?",
   "¿Qué experiencia tienes con…?": "What experience do you have with…?",
-  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "The recording is sent to OpenAI when finished to convert it to text. You can cancel beforehand. Audio is not stored in the portfolio."
+  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "The recording is sent to OpenAI when finished to convert it to text. You can cancel beforehand. Audio is not stored in the portfolio.",
+  "¿Cuál es tu experiencia profesional?": "What is your professional experience?",
+  "¿Qué has desarrollado con Angular?": "What have you built with Angular?",
+  "¿Cómo has trabajado con .NET y MVC?": "How have you worked with .NET and MVC?",
+  "¿Qué experiencia tienes con SQL y Teradata?": "What experience do you have with SQL and Teradata?",
+  "¿Cómo has utilizado Azure?": "How have you used Azure?",
+  "¿Cómo integras inteligencia artificial?": "How do you integrate artificial intelligence?",
+  "¿Dónde puedo consultar tu CV?": "Where can I view your CV?",
+  "Cerrar": "Close"
 }

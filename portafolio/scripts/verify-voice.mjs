@@ -4,7 +4,7 @@ import ts from 'typescript';
 
 // Prueba el ciclo de captura sin activar un dispositivo ni llamar a un proveedor.
 const source = fs.readFileSync(new URL('../src/voice-input.ts', import.meta.url), 'utf8')
-  .replace(/^import .*;$/gm, '');
+  .replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\r?\n/gm, '');
 const prelude = `
 class PortfolioI18n {}
 const Component = () => target => target;

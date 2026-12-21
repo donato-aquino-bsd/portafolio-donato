@@ -482,5 +482,13 @@
   "Preguntas sugeridas": "Пропоновані запитання",
   "¿Cómo contactar a Donato?": "Як зв’язатися з Donato?",
   "¿Qué experiencia tienes con…?": "Який у вас досвід роботи з…?",
-  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "Запис надсилається до OpenAI після завершення для перетворення на текст. До цього можна скасувати. Аудіо не зберігається в портфоліо."
+  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "Запис надсилається до OpenAI після завершення для перетворення на текст. До цього можна скасувати. Аудіо не зберігається в портфоліо.",
+  "¿Cuál es tu experiencia profesional?": "Який у вас професійний досвід?",
+  "¿Qué has desarrollado con Angular?": "Що ви розробили за допомогою Angular?",
+  "¿Cómo has trabajado con .NET y MVC?": "Як ви працювали з .NET та MVC?",
+  "¿Qué experiencia tienes con SQL y Teradata?": "Який у вас досвід роботи з SQL і Teradata?",
+  "¿Cómo has utilizado Azure?": "Як ви використовували Azure?",
+  "¿Cómo integras inteligencia artificial?": "Як ви інтегруєте штучний інтелект?",
+  "¿Dónde puedo consultar tu CV?": "Де можна переглянути ваше резюме?",
+  "Cerrar": "Закрити"
 }
