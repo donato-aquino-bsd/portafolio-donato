@@ -16,6 +16,7 @@ import experienceData from "../api/professional-experience.json";
 import { technologyLinks } from "./technology-links";
 import { ContactForm } from "./contact-form";
 import { TechSelect } from "./tech-select";
+import { VoiceInput } from "./voice-input";
 
 type ExperienceReference = {
   id: string;
@@ -65,6 +66,7 @@ const mediaAssets: Record<string, MediaAsset> = {
     DraggableFab,
     ContactForm,
     TechSelect,
+    VoiceInput,
   ],
   template: `
     <a class="skip" href="#contenido">{{ t("Saltar al contenido") }}</a>
@@ -1270,6 +1272,8 @@ const mediaAssets: Record<string, MediaAsset> = {
                     )
                   }}
                 </p>
+                <p>{{ t("La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.") }}</p>
+                <p>{{ t("La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.") }}</p>
                 <p>
                   {{
                     t(
@@ -1346,6 +1350,12 @@ const mediaAssets: Record<string, MediaAsset> = {
             @if (audioNotice()) {
               <p class="source-line" role="status">{{ t(audioNotice()) }}</p>
             }
+            <div class="question-suggestions" [attr.aria-label]="t('Preguntas sugeridas')">
+              <button type="button" (click)="suggestQuestion('¿Cómo contactar a Donato?')" [disabled]="busy() || voiceInputActive()">{{ t('¿Cómo contactar a Donato?') }}</button>
+              <button type="button" (click)="suggestQuestion('¿Qué experiencia tienes con…?')" [disabled]="busy() || voiceInputActive()">{{ t('¿Qué experiencia tienes con…?') }}</button>
+            </div>
+            <portfolio-voice-input [disabled]="busy()" (active)="voiceInputActive.set($event); stopAudio()"
+              (transcript)="receiveTranscript($event)" />
             <form class="assistant-form" (ngSubmit)="askAssistant()">
               <label for="question">{{
                 t("¿Qué te gustaría conocer sobre mi experiencia?")
@@ -1356,12 +1366,13 @@ const mediaAssets: Record<string, MediaAsset> = {
                   name="question"
                   maxlength="500"
                   [(ngModel)]="question"
+                  [disabled]="voiceInputActive()"
                   [placeholder]="t('Escribe tu pregunta sobre mi experiencia…')"
                   required
                 /><button
                   class="button primary"
                   type="submit"
-                  [disabled]="busy()"
+                  [disabled]="busy() || voiceInputActive() || question.trim().length > 500"
                 >
                   {{ busy() ? t("Consultando…") : t("Enviar ↗") }}
                 </button>
@@ -1525,6 +1536,7 @@ class App {
   private chatRequest?: AbortController;
   private readonly audioCache = new Map<string, string>();
   readonly busy = signal(false);
+  readonly voiceInputActive = signal(false);
   question = "";
   readonly conversation = signal<
     { role: string; text: string; source?: string; answerId?: string }[]
@@ -2077,9 +2089,22 @@ class App {
       if (this.speechRequest === controller) this.speechBusy.set(false);
     }
   }
+  suggestQuestion(text: string) {
+    this.question = this.t(text);
+    setTimeout(() => {
+      const input = document.querySelector<HTMLInputElement>('#question');
+      input?.focus();
+      const index = this.question.indexOf('…');
+      if (index >= 0) input?.setSelectionRange(index, index + 1);
+    });
+  }
+  receiveTranscript(text: string) {
+    this.question = [this.question.trim(), text].filter(Boolean).join(' ');
+    setTimeout(() => document.querySelector<HTMLInputElement>('#question')?.focus());
+  }
   async askAssistant() {
     const text = this.question.trim();
-    if (!text || this.busy()) return;
+    if (!text || text.length > 500 || this.busy() || this.voiceInputActive()) return;
     const history = this.conversation()
       .filter((row) => row.answerId !== "portfolio-greeting")
       .slice(-6)

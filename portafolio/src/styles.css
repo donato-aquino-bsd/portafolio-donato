@@ -4178,3 +4178,4 @@ input:is(
     margin-inline-start: 12px;
   }
 }
+.question-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}.question-suggestions button{min-height:36px;max-width:100%;padding:7px 10px;border:1px solid #4d7399;border-radius:16px;background:#142b42;color:#d7eeff;font:inherit;font-size:.78rem;text-align:start;cursor:pointer}.question-suggestions button:focus-visible{outline:2px solid #87deff;outline-offset:2px}.question-suggestions button:disabled{opacity:.5}@media(max-height:700px){.assistant-footer portfolio-voice-input small{display:none}.question-suggestions{margin-block:4px}.question-suggestions button{min-height:32px}}

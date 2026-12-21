@@ -467,5 +467,20 @@
   "CV · Español ↗": "CV · Español ↗",
   "PORTAFOLIO": "PORTAFOLIO",
   "Herramientas": "Herramientas",
-  "Puedes usar Abrir aparte o Descargar.": "Puedes usar Abrir aparte o Descargar."
+  "Puedes usar Abrir aparte o Descargar.": "Puedes usar Abrir aparte o Descargar.",
+  "Terminar y transcribir": "Terminar y transcribir",
+  "Hablar mi consulta": "Hablar mi consulta",
+  "Cerrar aviso y cancelar grabación": "Cerrar aviso y cancelar grabación",
+  "Pulsa el micrófono, habla y revisa el texto antes de enviarlo.": "Pulsa el micrófono, habla y revisa el texto antes de enviarlo.",
+  "Esperando permiso del micrófono…": "Esperando permiso del micrófono…",
+  "Escuchando…": "Escuchando…",
+  "Transcribiendo…": "Transcribiendo…",
+  "Este navegador no permite grabar. Puedes escribir tu consulta.": "Este navegador no permite grabar. Puedes escribir tu consulta.",
+  "No se pudo grabar. Revisa el micrófono o escribe tu consulta.": "No se pudo grabar. Revisa el micrófono o escribe tu consulta.",
+  "Listo para enviar. Revisa o edita tu consulta.": "Listo para enviar. Revisa o edita tu consulta.",
+  "No se pudo transcribir. Intenta de nuevo o escribe tu consulta.": "No se pudo transcribir. Intenta de nuevo o escribe tu consulta.",
+  "Preguntas sugeridas": "Preguntas sugeridas",
+  "¿Cómo contactar a Donato?": "¿Cómo contactar a Donato?",
+  "¿Qué experiencia tienes con…?": "¿Qué experiencia tienes con…?",
+  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio."
 }

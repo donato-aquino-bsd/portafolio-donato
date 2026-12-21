@@ -137,6 +137,31 @@ sealed class PortfolioAssistant
         }
         finally { speechLock.Release(); }
     }
+    // El audio se procesa en memoria; no se escribe a disco ni se incorpora al historial.
+    public async Task<string> Transcribe(IFormFile audio, CancellationToken ct)
+    {
+        RequireKey();
+        using var request = NewRequest("audio/transcriptions");
+        using var form = new MultipartFormDataContent();
+        form.Add(new StringContent(config["PortfolioAi:TranscriptionModel"] ?? "gpt-transcribe"), "model");
+        await using var stream = audio.OpenReadStream();
+        var content = new StreamContent(stream);
+        content.Headers.ContentType = new MediaTypeHeaderValue(audio.ContentType.Split(';')[0]);
+        var extension = audio.ContentType.StartsWith("audio/mp4") ? "mp4" : audio.ContentType.StartsWith("audio/ogg") ? "ogg" : audio.ContentType.StartsWith("audio/mpeg") ? "mp3" : "webm";
+        form.Add(content, "file", "consulta." + extension);
+        request.Content = form;
+        try {
+            using var response = await clients.CreateClient("openai").SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+            if (!response.IsSuccessStatusCode) throw Failure((int)response.StatusCode);
+            await response.Content.LoadIntoBufferAsync(64 * 1024, ct);
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            var text = json.RootElement.TryGetProperty("text", out var value) ? value.GetString()?.Trim() : null;
+            if (string.IsNullOrWhiteSpace(text) || text.Length > 500) throw new ProviderUnavailable("No se pudo obtener una consulta breve. Graba una pregunta de hasta 500 caracteres.", 422);
+            return text;
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new ProviderUnavailable("La transcripción tardó demasiado.", 504); }
+        catch (HttpRequestException) { throw new ProviderUnavailable("La transcripción no está disponible.", 503); }
+    }
     private HttpRequestMessage NewRequest(string endpoint)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, "https://api.openai.com/v1/" + endpoint);

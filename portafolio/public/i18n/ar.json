@@ -467,5 +467,20 @@
   "CV · Español ↗": "السيرة الذاتية · الإسبانية ↗",
   "PORTAFOLIO": "محفظة",
   "Herramientas": "أدوات",
-  "Puedes usar Abrir aparte o Descargar.": "يمكنك استخدام 'فتح في نافذة جديدة' أو 'تنزيل'."
+  "Puedes usar Abrir aparte o Descargar.": "يمكنك استخدام 'فتح في نافذة جديدة' أو 'تنزيل'.",
+  "Terminar y transcribir": "إنهاء ونسخ",
+  "Hablar mi consulta": "السؤال بالصوت",
+  "Cerrar aviso y cancelar grabación": "إغلاق وإلغاء التسجيل",
+  "Pulsa el micrófono, habla y revisa el texto antes de enviarlo.": "اضغط على الميكروفون وتحدث ثم راجع النص قبل إرساله.",
+  "Esperando permiso del micrófono…": "بانتظار إذن الميكروفون…",
+  "Escuchando…": "جارٍ الاستماع…",
+  "Transcribiendo…": "جارٍ تحويل الصوت إلى نص…",
+  "Este navegador no permite grabar. Puedes escribir tu consulta.": "لا يدعم هذا المتصفح التسجيل. يمكنك كتابة سؤالك.",
+  "No se pudo grabar. Revisa el micrófono o escribe tu consulta.": "تعذر التسجيل. تحقق من الميكروفون أو اكتب سؤالك.",
+  "Listo para enviar. Revisa o edita tu consulta.": "جاهز للإرسال. راجع سؤالك أو عدّله.",
+  "No se pudo transcribir. Intenta de nuevo o escribe tu consulta.": "تعذر تحويل الصوت إلى نص. حاول مجددًا أو اكتب سؤالك.",
+  "Preguntas sugeridas": "أسئلة مقترحة",
+  "¿Cómo contactar a Donato?": "كيف أتواصل مع Donato؟",
+  "¿Qué experiencia tienes con…?": "ما خبرتك في…؟",
+  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "يُرسل التسجيل إلى OpenAI عند الانتهاء لتحويله إلى نص. يمكنك الإلغاء قبل ذلك. لا يُحفظ الصوت في الموقع."
 }

@@ -467,5 +467,20 @@
   "CV · Español ↗": "CV · Spanish ↗",
   "PORTAFOLIO": "PORTFOLIO",
   "Herramientas": "Tools",
-  "Puedes usar Abrir aparte o Descargar.": "You can use Open separately or Download."
+  "Puedes usar Abrir aparte o Descargar.": "You can use Open separately or Download.",
+  "Terminar y transcribir": "Finish and transcribe",
+  "Hablar mi consulta": "Ask by voice",
+  "Cerrar aviso y cancelar grabación": "Dismiss and cancel recording",
+  "Pulsa el micrófono, habla y revisa el texto antes de enviarlo.": "Tap the microphone, speak, and review the text before sending.",
+  "Esperando permiso del micrófono…": "Waiting for microphone permission…",
+  "Escuchando…": "Listening…",
+  "Transcribiendo…": "Transcribing…",
+  "Este navegador no permite grabar. Puedes escribir tu consulta.": "This browser cannot record audio. You can type your question.",
+  "No se pudo grabar. Revisa el micrófono o escribe tu consulta.": "Recording failed. Check your microphone or type your question.",
+  "Listo para enviar. Revisa o edita tu consulta.": "Ready to send. Review or edit your question.",
+  "No se pudo transcribir. Intenta de nuevo o escribe tu consulta.": "Transcription failed. Try again or type your question.",
+  "Preguntas sugeridas": "Suggested questions",
+  "¿Cómo contactar a Donato?": "How can I contact Donato?",
+  "¿Qué experiencia tienes con…?": "What experience do you have with…?",
+  "La grabación se envía a OpenAI al terminar para convertirla en texto. Puedes cancelarla antes. El audio no se guarda en el portafolio.": "The recording is sent to OpenAI when finished to convert it to text. You can cancel beforehand. Audio is not stored in the portfolio."
 }

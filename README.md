@@ -7,7 +7,7 @@ Presentación profesional de desarrollo Full Stack, datos e integración de inte
 - Diseño adaptable a escritorio, tablet y móvil.
 - Interfaz disponible en seis idiomas.
 - Currículum de dos páginas por idioma, con visor integrado.
-- Asistente Donato con respuestas sobre experiencia profesional y reproducción de voz.
+- Asistente Donato con consultas escritas o por micrófono, transcripción editable y reproducción de voz.
 - Contacto por correo o WhatsApp, con validaciones.
 
 ## Requisitos
@@ -44,6 +44,7 @@ Configura el destino del proxy y las variables de entorno del backend para tu in
 ```sh
 npm run build
 npm run verify:locales
+node scripts/verify-voice.mjs
 dotnet build api
 dotnet run --project tests/ContactChecks
 ```

@@ -12,7 +12,7 @@ for(const [input,expected] of [[['es-ES'],'es'],[['en-GB'],'en'],[['pt_PT'],'pt'
 const master=JSON.parse(fs.readFileSync(path.join(root,'public/i18n/es.json'),'utf8'));
 const keys=Object.keys(master).sort();
 for(const {code} of policy.languages){const dictionary=JSON.parse(fs.readFileSync(path.join(root,'public/i18n',code+'.json'),'utf8'));assert.deepEqual(Object.keys(dictionary).sort(),keys);for(const key of keys)assert.ok(typeof dictionary[key]==='string'&&dictionary[key].trim(),code+': '+key);}
-for(const name of ['main.ts','pdf-viewer.ts','i18n.ts','contact-form.ts']){const code=fs.readFileSync(path.join(root,'src',name),'utf8');for(const match of code.matchAll(/\bt\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')\s*,?\s*\)/g)){const key=(match[1]??match[2]).replace(/\s+/g,' ').trim();assert.ok(Object.hasOwn(master,key),'Missing translation key: '+key);}}
+for(const name of ['main.ts','pdf-viewer.ts','i18n.ts','contact-form.ts','voice-input.ts']){const code=fs.readFileSync(path.join(root,'src',name),'utf8');for(const match of code.matchAll(/\bt\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')\s*,?\s*\)/g)){const key=(match[1]??match[2]).replace(/\s+/g,' ').trim();assert.ok(Object.hasOwn(master,key),'Missing translation key: '+key);}}
 const contactSource=fs.readFileSync(path.join(root,'src/contact-form.ts'),'utf8');
 for(const [,key]of contactSource.matchAll(/\.error\.set\('([^']+)'\)/g))assert.ok(Object.hasOwn(master,key),'Missing contact error translation: '+key);
 for(const key of ['Interés','Mensaje','Tus datos','Enviando…','Enviar consulta','Consulta','Propuesta de proyecto','Oportunidad profesional','Automatización','Otro'])assert.ok(Object.hasOwn(master,key),'Missing contact label: '+key);

@@ -62,6 +62,26 @@ app.MapPost("/api/contact",async(HttpRequest request,PortfolioContact contact,IC
     catch(Exception error)when(error is InvalidDataException or BadHttpRequestException){return Results.Json(new{error="file_size"},statusCode:400);}
 }).RequireRateLimiting("contact");
 app.MapGet("/api/assistant/greeting", (PortfolioAssistant assistant) => Results.Ok(assistant.Greeting()));
+app.MapPost("/api/assistant/transcribe", async (HttpRequest request, PortfolioAssistant assistant, IConfiguration config, CancellationToken ct) => {
+    var allowed = config.GetSection("PortfolioContact:AllowedOrigins").Get<string[]>() ?? [];
+    if (!allowed.Contains(request.Headers.Origin.ToString(), StringComparer.OrdinalIgnoreCase)) return Results.StatusCode(403);
+    if (!request.HasFormContentType) return Results.StatusCode(415);
+    var size = request.HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
+    if (size is { IsReadOnly: false }) size.MaxRequestBodySize = 4 * 1024 * 1024 + 65536;
+    try {
+        var form = await request.ReadFormAsync(new Microsoft.AspNetCore.Http.Features.FormOptions {
+            MemoryBufferThreshold = 4 * 1024 * 1024 + 65536,
+            MultipartBodyLengthLimit = 4 * 1024 * 1024,
+            ValueCountLimit = 4, ValueLengthLimit = 1024
+        }, ct);
+        var audio = form.Files.GetFile("audio");
+        if (form.Files.Count != 1 || audio is null || audio.Length < 100 || audio.Length > 4 * 1024 * 1024) return Results.BadRequest();
+        if (audio.ContentType.Split(';')[0] is not ("audio/webm" or "audio/mp4" or "audio/ogg" or "audio/mpeg")) return Results.StatusCode(415);
+        return Results.Ok(new { text = await assistant.Transcribe(audio, ct) });
+    }
+    catch (ProviderUnavailable ex) { return Results.Json(new { error = ex.Message }, statusCode: ex.Status); }
+    catch (Exception ex) when (ex is InvalidDataException or BadHttpRequestException) { return Results.BadRequest(); }
+}).RequireRateLimiting("speech");
 app.MapPost("/api/assistant/chat", async (ChatRequest input, PortfolioAssistant assistant, CancellationToken ct) => {
     if (string.IsNullOrWhiteSpace(input.Question) || input.Question.Length > 500 || input.History?.Length > 6 || !PortfolioAssistant.SupportsLocale(input.Locale)
         || input.History?.Any(x => x is null || x.Role is not ("user" or "assistant") || string.IsNullOrWhiteSpace(x.Text) || x.Text.Length > 1800) == true)
