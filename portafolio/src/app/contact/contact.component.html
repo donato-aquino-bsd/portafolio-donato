@@ -1,0 +1,77 @@
+<div class="contact-heading">
+  <div>
+    <p class="eyebrow">{{ t("04 / SIGUIENTE CONVERSACIÓN") }}</p>
+    <h2>
+      {{ t("¿Construimos") }}<br /><span class="gradient">{{
+        t("algo útil?")
+      }}</span>
+    </h2>
+    <p>
+      {{
+        t(
+          "Desarrollo frontend y backend, integración de APIs, datos y automatización."
+        )
+      }}
+    </p>
+  </div>
+  <aside class="contact-availability">
+    <span class="availability-mark" aria-hidden="true">↗</span
+    ><span class="tiny-label">{{ t("PROYECTOS Y OPORTUNIDADES") }}</span
+    ><strong>{{ t("Una conversación para empezar.") }}</strong>
+    <p>
+      {{
+        t(
+          "Comparte tu idea, una necesidad técnica o una oportunidad de trabajo remoto."
+        )
+      }}
+    </p>
+    <span class="availability-detail"
+      ><i aria-hidden="true"></i>{{ t("Trabajo remoto / home office") }}</span
+    >
+  </aside>
+</div>
+<p class="compensation-note">
+  {{
+    t(
+      "Compensación a conversar según las responsabilidades y el alcance del puesto."
+    )
+  }}
+</p>
+<portfolio-contact />
+<nav
+  class="profile-links"
+  [attr.aria-label]="t('Perfiles profesionales de Donato')"
+>
+  <a
+    href="https://github.com/donato-aquino-bsd"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><i class="profile-emblem" aria-hidden="true">&lt;/&gt;</i
+    ><span>GitHub</span><b class="profile-user">&#64;donato-aquino-bsd</b
+    ><small>{{ t("Código y documentación ↗") }}</small></a
+  >
+  <a
+    href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><i class="profile-emblem" aria-hidden="true">in</i><span>LinkedIn</span
+    ><b class="profile-user">Donato Aquino Barrios</b
+    ><small>{{ t("Trayectoria profesional ↗") }}</small></a
+  >
+  <a
+    href="https://torre.ai/donatoaquinobarrios"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><i class="profile-emblem" aria-hidden="true">AI</i><span>Torre AI</span
+    ><b class="profile-user">&#64;donatoaquinobarrios</b
+    ><small>{{ t("Experiencia y habilidades ↗") }}</small></a
+  >
+  <a
+    href="https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><i class="profile-emblem" aria-hidden="true">W</i><span>Workana</span
+    ><b class="profile-user">Donato Aquino Barrios</b
+    ><small>{{ t("Servicios profesionales ↗") }}</small></a
+  >
+</nav>

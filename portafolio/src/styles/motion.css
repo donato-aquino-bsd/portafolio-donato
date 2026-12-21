@@ -1,0 +1,272 @@
+/* Más recorrido visible, sin destellos bruscos ni mover el contenido legible. */
+.code-drift {
+  animation-duration: 14s;
+  font-weight: 500;
+  text-shadow: 0 0 12px #6acbdf22;
+}
+.ambient-orb {
+  animation-duration: 16s;
+}
+.code-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 10% 24%,
+      #c4f7ff88 0 1px,
+      #7beaff20 3px,
+      transparent 11px
+    ),
+    radial-gradient(
+      circle at 87% 16%,
+      #f8efc080 0 1px,
+      #fff4bb22 4px,
+      transparent 14px
+    ),
+    radial-gradient(
+      circle at 78% 67%,
+      #b8a5ff88 0 1px,
+      #b49bff20 3px,
+      transparent 12px
+    ),
+    radial-gradient(circle at 18% 84%, #7deee080 0 1px, transparent 9px);
+  animation: ambient-sparks 7s ease-in-out infinite alternate;
+  opacity: 0.55;
+}
+@keyframes code-drift {
+  from {
+    transform: translate3d(-8px, -38px, 0);
+    opacity: 0.1;
+  }
+  to {
+    transform: translate3d(24px, 52px, 0);
+    opacity: 0.2;
+  }
+}
+@keyframes ambient-sparks {
+  from {
+    transform: translate3d(0, 12px, 0);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(4px, -18px, 0);
+    opacity: 0.7;
+  }
+}
+@media (max-width: 600px) {
+  .code-drift {
+    font-size: 10px;
+    animation-duration: 17s;
+  }
+  .code-atmosphere::after {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-atmosphere::after {
+    animation: none !important;
+    opacity: 0.3;
+  }
+}
+
+/* Escena decorativa de flujo de datos: nodos, conexiones y pulsos. */
+.data-neural {
+  position: absolute;
+  width: min(900px, 85vw);
+  height: auto;
+  top: 4%;
+  right: -9%;
+  opacity: 0.48;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px #5de4dd16);
+}
+.neural-rings {
+  transform-origin: 400px 400px;
+  animation: data-orbit 38s linear infinite;
+}
+.neural-connections {
+  opacity: 0.3;
+}
+.neural-pulses path {
+  stroke-dasharray: 12 580;
+  stroke-dashoffset: 600;
+  animation: data-pulse 5s linear infinite;
+}
+.neural-pulses path:nth-child(2) {
+  animation-delay: -1.2s;
+}
+.neural-pulses path:nth-child(3) {
+  animation-delay: -2.5s;
+}
+.neural-pulses path:nth-child(4) {
+  animation-delay: -3.8s;
+}
+.neural-nodes circle {
+  animation: data-node 4.5s ease-in-out infinite alternate;
+}
+.neural-nodes circle:nth-child(even) {
+  animation-delay: -2s;
+}
+.neural-core-glow {
+  animation: data-core 5s ease-in-out infinite alternate;
+}
+@keyframes data-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes data-pulse {
+  to {
+    stroke-dashoffset: -600;
+  }
+}
+@keyframes data-node {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@keyframes data-core {
+  from {
+    fill: #4dcaca12;
+  }
+  to {
+    fill: #4dcaca38;
+  }
+}
+@media (max-width: 600px) {
+  .data-neural {
+    width: 650px;
+    right: -230px;
+    top: 130px;
+    opacity: 0.3;
+  }
+  .neural-pulses {
+    stroke-width: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neural-rings,
+  .neural-pulses path,
+  .neural-nodes circle,
+  .neural-core-glow {
+    animation: none !important;
+  }
+}
+
+/* Margen para que el robot y su halo no queden pegados al borde. */
+.assistant-fab {
+  right: max(32px, env(safe-area-inset-right));
+}
+
+/* Luces de contorno: reutilizan la órbita del robot, sin invadir el texto. */
+.assistant-dialog {
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 25px 100px #000a,
+    0 0 28px #6889d51f;
+}
+.assistant-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--robot-orbit),
+    transparent 0deg,
+    transparent 88deg,
+    #6be8df99 103deg,
+    #efffff 112deg,
+    transparent 122deg,
+    transparent 208deg,
+    #b19afa99 223deg,
+    #fff4ff 232deg,
+    transparent 242deg,
+    transparent 328deg,
+    #ffe5a199 343deg,
+    #fffbed 352deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: robot-orbit 8s linear infinite;
+}
+.assistant-dialog .chat-message {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.assistant-dialog .chat-message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0.75;
+  background: conic-gradient(
+    from var(--robot-orbit),
+    transparent 0deg,
+    transparent 110deg,
+    #6edfd16b 138deg,
+    #d8fffa 154deg,
+    transparent 171deg,
+    transparent 290deg,
+    #ab9ce877 318deg,
+    #eee7ff 334deg,
+    transparent 351deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: robot-orbit 11s linear infinite;
+}
+.assistant-dialog .chat-message:nth-child(2n)::before {
+  animation-delay: -3s;
+}
+.assistant-dialog .chat-message:nth-child(3n)::before {
+  animation-delay: -7s;
+}
+.assistant-dialog .chat-message.from-user::before {
+  animation-direction: reverse;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-dialog::before,
+  .assistant-dialog .chat-message::before {
+    animation: none !important;
+  }
+}
+
+.audio-sound-wave {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 36px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+/* Recuadro de audio con el mismo azul verdoso de Explorar especialidades. */
+.assistant-footer .ai-audio-card {
+  background: linear-gradient(135deg, #175069, #216979);
+  border-color: #5de4dd;
+}
+.assistant-footer .blue-audio-player {
+  background: #09283833;
+  border-color: #b4f5ed33;
+  box-shadow: inset 0 1px 0 #e0fffa14;
+}

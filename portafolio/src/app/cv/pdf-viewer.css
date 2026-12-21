@@ -1,0 +1,114 @@
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.pdf-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  flex-shrink: 0;
+  background: #10243b;
+  color: #e7eefc;
+  border-bottom: 1px solid #35536c;
+  font: 13px/1.5 system-ui;
+}
+.pdf-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #5de4dd66;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #175069, #173348);
+  color: #eff6ff;
+  cursor: pointer;
+  box-shadow: inset 0 1px #b5ffff14;
+}
+.pdf-controls button:hover:not(:disabled) {
+  border-color: #76f2e6;
+  box-shadow: 0 0 14px #5de4dd22;
+}
+.pdf-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pdf-controls button:focus-visible,
+.pdf-scroll:focus-visible {
+  outline: 2px solid #9badff;
+  outline-offset: -2px;
+}
+.pdf-controls output {
+  min-width: 40px;
+  text-align: center;
+}
+.separator {
+  width: 8px;
+}
+.pdf-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  background: #08131f;
+}
+canvas {
+  display: block;
+  background: #fff;
+  margin: 0 auto;
+  box-shadow: 0 6px 24px #0006;
+}
+.pdf-status {
+  margin: 0;
+  padding: 8px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  overflow: auto;
+  z-index: 2;
+  font: 600 16px/1.6 system-ui;
+  color: #c2d3ec;
+  background: radial-gradient(ellipse at center, #15364e, #081321 76%);
+}
+.startup__core {
+  flex-shrink: 0;
+  zoom: 0.68;
+}
+.pdf-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-wrap;
+}
+@media (max-width: 420px) {
+  .pdf-controls {
+    gap: 5px;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .pdf-controls button {
+    padding: 5px 8px;
+  }
+  .separator {
+    display: none;
+  }
+  .pdf-scroll {
+    padding: 8px;
+  }
+}

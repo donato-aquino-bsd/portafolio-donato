@@ -1,0 +1,145 @@
+.experience-section {
+  background: #0b1928;
+  border-block: 1px solid var(--line);
+}
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 100px;
+}
+.credentials {
+  margin: 28px 0 0;
+  max-width: 42ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.credentials dt {
+  margin-block: 20px 5px;
+  font-weight: 650;
+  color: var(--acid);
+}
+.credentials dd {
+  margin: 0;
+}
+.credentials dd:first-of-type {
+  color: var(--text);
+  font-weight: 600;
+}
+.timeline {
+  border-left: 1px solid #38536b;
+  padding-left: 34px;
+}
+.timeline article {
+  position: relative;
+  padding-bottom: 35px;
+}
+.timeline article:last-child {
+  padding-bottom: 0;
+}
+.timeline-dot {
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  left: -38px;
+  top: 15px;
+  border: 1px solid var(--cyan);
+  background: #081321;
+  border-radius: 50%;
+}
+.timeline h3 {
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+  margin-top: 12px;
+}
+.timeline h4 {
+  font-size: 11px;
+  color: var(--cyan);
+  font-weight: 400;
+  margin: 8px 0;
+}
+.timeline article > p:last-child {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.skill-group {
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+}
+.skill-icon {
+  display: block;
+  font: 24px monospace;
+  color: var(--cyan);
+  height: 37px;
+}
+.skill-group h3 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  margin: 12px 0;
+}
+.skill-group p {
+  font-size: 11px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+.method-note {
+  border: 1px solid #345365;
+  border-radius: 7px;
+  background: #112a3880;
+  display: flex;
+  gap: 17px;
+  align-items: start;
+  padding: 20px;
+  margin-top: 30px;
+}
+.method-note > span {
+  font-size: 25px;
+  color: var(--cyan);
+}
+.method-note p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+.method-note strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.contact-section {
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.contact-section > .eyebrow {
+  justify-content: center;
+}
+.contact-section h2 {
+  font-size: 64px;
+  letter-spacing: -3px;
+  margin-top: 25px;
+}
+.contact-section p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 25px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  gap: 16px;
+}
+footer a {
+  color: var(--text);
+}

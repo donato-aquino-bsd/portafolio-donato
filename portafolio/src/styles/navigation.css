@@ -1,0 +1,286 @@
+/* Navegación adaptable: accesos completos y un panel compacto en móvil. */
+.topbar {
+  z-index: 60;
+}
+.mobile-nav-caption,
+.nav-index,
+.menu-toggle,
+.site-menu-backdrop {
+  display: none;
+}
+:root body .topbar nav.site-navigation > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 9px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.topbar nav.site-navigation {
+  gap: 12px;
+}
+.site-navigation .nav-arrow {
+  color: #6fe0d8;
+  font-size: 13px;
+}
+:root body .site-navigation .nav-contact {
+  padding: 11px 17px;
+  background: linear-gradient(130deg, #16364d, #174756);
+  border: 1px solid #5de4dd70;
+  color: #d9fff8;
+}
+.site-navigation a:hover {
+  background: #21425477;
+}
+.menu-toggle {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #5de4dd77;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #183e57, #0c2137);
+  color: #9af3e8;
+  box-shadow:
+    inset 0 0 12px #5de4dd0d,
+    0 0 15px #5de4dd0d;
+  cursor: pointer;
+}
+.menu-glyph {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 20px;
+}
+.menu-glyph i {
+  display: block;
+  height: 2px;
+  width: 20px;
+  background: currentColor;
+  border-radius: 2px;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.menu-glyph i:nth-child(2) {
+  width: 14px;
+}
+.menu-toggle.is-open .menu-glyph i:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle.is-open .menu-glyph i:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.is-open .menu-glyph i:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+.contact-section {
+  text-align: start;
+}
+.contact-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 350px);
+  align-items: center;
+  gap: 56px;
+}
+.contact-heading .eyebrow {
+  justify-content: flex-start;
+}
+.contact-heading h2 {
+  margin-top: 20px;
+}
+.contact-heading > div > p:last-child {
+  max-width: 510px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.contact-availability {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 27px;
+  border: 1px solid #3b6479;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #173b4e, #122339);
+  box-shadow: 0 12px 38px #0002;
+}
+.contact-availability .availability-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #5de4dd66;
+  border-radius: 12px;
+  font-size: 26px;
+  color: #8ff0e3;
+  background: #153f54;
+}
+.contact-availability strong {
+  font-size: 21px;
+  line-height: 1.5;
+  color: #e5f5ff;
+}
+.contact-availability p {
+  margin: 0;
+  line-height: 1.8;
+}
+.availability-detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a6e6db;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.availability-detail i {
+  width: 6px;
+  height: 6px;
+  background: #80e8d5;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #80e8d577;
+  flex-shrink: 0;
+}
+.contact-section .compensation-note {
+  margin: 24px 0;
+  color: #9bb2c7;
+}
+@media (max-width: 960px) {
+  .topbar {
+    height: 84px;
+    gap: 12px;
+  }
+  .topbar .wordmark {
+    margin-inline-end: auto;
+  }
+  .topbar .global-language {
+    margin: 0;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .topbar nav.site-navigation {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 10px);
+    margin: 0;
+    padding: 22px;
+    border: 1px solid #5de4dd66;
+    border-radius: 18px;
+    background: linear-gradient(140deg, #143048, #0c1b2f 80%);
+    box-shadow:
+      0 24px 70px #0008,
+      inset 0 1px #b1ffff15;
+    max-height: calc(100dvh - 110px);
+    overflow: auto;
+  }
+  .topbar nav.site-navigation.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    animation: nav-reveal 0.2s ease-out;
+  }
+  .mobile-nav-caption {
+    display: block;
+    color: #85a7c4;
+    font:
+      10px/1.7 ui-monospace,
+      monospace;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  :root body .topbar nav.site-navigation > a {
+    display: flex;
+    padding: 15px 12px;
+    gap: 15px;
+    font-size: 17px;
+    line-height: 1.6;
+    border: 1px solid #47697a44;
+    background: #112d4077;
+  }
+  .site-navigation .nav-index {
+    display: inline;
+    color: #76dcd4;
+    font:
+      11px/1.5 ui-monospace,
+      monospace;
+    margin: 0;
+  }
+  .site-navigation .nav-arrow {
+    margin-inline-start: auto;
+    font-size: 18px;
+  }
+  .site-menu-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 55;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: #020b1cb3;
+    backdrop-filter: blur(6px);
+    cursor: default;
+  }
+  .contact-heading {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .contact-availability {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 17px;
+    padding: 22px;
+  }
+  .contact-availability .availability-mark {
+    grid-row: 1/4;
+  }
+  .contact-availability p,
+  .contact-availability .availability-detail {
+    grid-column: 2;
+  }
+}
+@media (max-width: 400px) {
+  .topbar {
+    gap: 9px;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+  .topbar .global-language {
+    min-width: 44px;
+  }
+  .topbar nav.site-navigation {
+    padding: 18px;
+  }
+  .contact-availability {
+    padding: 18px;
+  }
+  .contact-availability strong {
+    font-size: 18px;
+  }
+}
+@keyframes nav-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-glyph i {
+    transition: none;
+  }
+  .topbar nav.site-navigation.is-open {
+    animation: none;
+  }
+}

@@ -1,0 +1,215 @@
+/* Fichas de experiencia y tecnología: una lectura clara dentro del portal. */
+.experience-examples {
+  padding-top: 38px;
+}
+.experience-examples > h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+.experience-examples > .section-note {
+  max-width: 650px;
+}
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.case-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  min-width: 0;
+  border: 1px solid #35546b;
+  border-radius: 18px;
+  background: var(--tech-surface);
+  color: #edf7ff;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 25px #0002;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.case-button strong {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.case-button > span:last-child {
+  color: #8de7df;
+  font:
+    11px/1.5 ui-monospace,
+    monospace;
+}
+.case-button:hover,
+.case-button:focus-visible {
+  border-color: #7fece2;
+  box-shadow: 0 0 22px #5de4dd22;
+}
+.case-button:focus-visible,
+.technology-actions button:focus-visible,
+.stack-strip button:focus-visible {
+  outline: 2px solid #b2fff6;
+  outline-offset: 4px;
+}
+.stack-strip .shell {
+  justify-content: center;
+  gap: 12px 18px;
+}
+.stack-strip button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #5de4dd3d;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #10293a88;
+  color: #cce9f3;
+  font:
+    500 11px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+.stack-strip button span {
+  color: #78dfd8;
+}
+.stack-strip button:hover {
+  background: #1b4355;
+  border-color: #5de4dd;
+}
+.technology-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.technology-actions button {
+  border: 1px solid #5de4dd66;
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: #16394d;
+  color: #b4f8ed;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  text-align: start;
+}
+.reference-dialog {
+  width: min(850px, 100%);
+  height: auto;
+  max-height: 90dvh;
+}
+.reference-dialog > header {
+  flex-shrink: 0;
+}
+.reference-dialog h2 {
+  font-size: 24px;
+}
+.reference-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 28px 28px;
+  min-height: 0;
+}
+.reference-content > section {
+  margin-top: 24px;
+}
+.reference-content h3 {
+  font-size: 15px;
+  color: #a6f1e8;
+  margin: 0 0 12px;
+}
+.reference-content p,
+.reference-content li {
+  color: #c2cfe0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.reference-content ul {
+  padding-inline-start: 22px;
+  margin: 14px 0;
+}
+.reference-content li + li {
+  margin-top: 10px;
+}
+.reference-content .tags {
+  margin: 22px 0;
+}
+.reference-content .reference-caption {
+  font-size: 12px;
+  color: #9fb4cd;
+}
+.reference-version {
+  border-inline-start: 2px solid #79ddd5;
+  padding-inline-start: 16px;
+}
+.reference-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.reference-links a {
+  color: #b7f8ee;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 10px 12px;
+  border: 1px solid #426b7c;
+  border-radius: 10px;
+  background: #16384b;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.reference-links a:hover {
+  border-color: #8beee1;
+}
+.reference-links a:focus-visible,
+.reference-content:focus-visible {
+  outline: 2px solid #b2fff6;
+  outline-offset: 3px;
+}
+.compensation-note {
+  font-size: 11px;
+  max-width: 640px;
+  margin: 18px auto;
+}
+@media (max-width: 900px) {
+  .case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+  .reference-backdrop {
+    padding: 8px;
+  }
+  .reference-dialog {
+    max-height: calc(var(--assistant-vh, 100dvh) - 16px);
+  }
+  .reference-content {
+    padding: 4px 18px 22px;
+  }
+  .reference-dialog h2 {
+    font-size: 21px;
+  }
+  .stack-strip .shell {
+    gap: 9px;
+  }
+  .stack-strip button {
+    font-size: 10px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-button {
+    transition: none;
+  }
+}

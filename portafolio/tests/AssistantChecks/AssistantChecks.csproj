@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../api/PortfolioAssistant.cs;../../api/TechnicalAnswers.cs" />
+    <Compile Include="../../api/Assistant/PortfolioAssistant.cs;../../api/Assistant/TechnicalAnswers.cs;../../api/Assistant/Contracts.cs" />
     <Content Include="../../api/*.json" Exclude="../../api/appsettings*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

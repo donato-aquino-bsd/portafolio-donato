@@ -1,0 +1,41 @@
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">{{ t("03 / HERRAMIENTAS") }}</p>
+    <h2>
+      {{ t("La tecnología,") }}<br /><span class="muted">{{
+        t("al servicio de la solución.")
+      }}</span>
+    </h2>
+  </div>
+</div>
+<div class="skills-grid">
+  @for (group of skillGroups; track group.name) {
+    <article class="skill-group">
+      <span class="skill-icon">{{ group.icon }}</span>
+      <h3>{{ t(group.name) }}</h3>
+      <p>{{ t(group.text) }}</p>
+      <div class="technology-actions">
+        @for (id of group.references; track id) {
+          <button
+            type="button"
+            (click)="showReference.emit(id)"
+            aria-haspopup="dialog"
+          >
+            {{ t(referenceName(id)) }} ↗
+          </button>
+        }
+      </div>
+    </article>
+  }
+</div>
+<div class="method-note">
+  <span>✦</span>
+  <p>
+    <strong>{{ t("Desarrollo e integración con IA.") }}</strong>
+    {{
+      t(
+        "Análisis, implementación, revisión y documentación con herramientas como Codex e incorporación de Claude. Mi trabajo incluye las decisiones técnicas, la validación y el seguimiento de cada entrega, además de integrar modelos mediante APIs."
+      )
+    }}
+  </p>
+</div>

@@ -1,0 +1,59 @@
+<button
+  #trigger
+  type="button"
+  class="select-trigger"
+  role="combobox"
+  aria-haspopup="listbox"
+  [class.compact]="compact"
+  [attr.aria-label]="label"
+  [attr.aria-expanded]="opened()"
+  [attr.aria-controls]="id"
+  [attr.aria-activedescendant]="opened() ? id + '-' + active() : null"
+  (click)="toggle()"
+  (keydown)="onKey($event)"
+>
+  <span class="select-copy">
+    @if (caption) {
+      <span class="select-caption">{{ caption }}</span>
+    }
+    <span class="select-value">{{
+      displayValue || selectedLabel()
+    }}</span></span
+  >
+  <span
+    class="select-arrow"
+    [class.rotated]="opened()"
+    aria-hidden="true"
+  ></span>
+</button>
+<div
+  #panel
+  popover="manual"
+  class="select-panel"
+  [class.fallback-open]="fallback() && opened()"
+  [id]="id"
+  role="listbox"
+  [attr.aria-label]="label"
+  [style.top.px]="top()"
+  [style.left.px]="left()"
+  [style.width.px]="width()"
+  [style.max-height.px]="height()"
+  [attr.dir]="direction()"
+>
+  @for (option of options; track option.value; let index = $index) {
+    <div
+      role="option"
+      class="select-option"
+      [id]="id + '-' + index"
+      [attr.aria-selected]="value === option.value"
+      [class.active]="active() === index"
+      (pointerdown)="$event.preventDefault()"
+      (click)="choose(index)"
+    >
+      <span>{{ option.label }}</span
+      ><span class="option-check" aria-hidden="true">{{
+        value === option.value ? "✓" : ""
+      }}</span>
+    </div>
+  }
+</div>

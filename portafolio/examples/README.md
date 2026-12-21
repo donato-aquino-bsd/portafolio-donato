@@ -4,7 +4,7 @@ Estos ejemplos consultan las referencias públicas de este portafolio. No contie
 
 ## Angular: filtro interactivo
 
-En cada ficha de tecnología o experiencia se puede filtrar el catálogo público por nombre o experiencia aplicada. El componente utiliza `signal` y `computed`; el resultado se calcula en el navegador sin consumir una API de IA. La implementación está en `src/main.ts`, en `exampleQuery` y `exampleResults`.
+En cada ficha de tecnología o experiencia se puede filtrar el catálogo público por nombre o experiencia aplicada. El componente utiliza `signal` y `computed`; el resultado se calcula en el navegador sin consumir una API de IA. La implementación está en `src/app/app.component.ts`, en `exampleQuery` y `exampleResults`.
 
 ## C# / .NET 10: consulta del mismo catálogo
 

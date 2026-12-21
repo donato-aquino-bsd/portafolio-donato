@@ -10,10 +10,14 @@ export class SpeechCache {
 
   constructor() {
     try {
-      const entries = JSON.parse(sessionStorage.getItem(this.storageKey) || "[]");
+      const entries = JSON.parse(
+        sessionStorage.getItem(this.storageKey) || "[]",
+      );
       for (const [key, clip] of entries)
         if (clip.data.startsWith("data:audio/")) this.clips.set(key, clip);
-    } catch { /* Storage is optional. */ }
+    } catch {
+      /* Storage is optional. */
+    }
     this.prune();
   }
 
@@ -25,7 +29,7 @@ export class SpeechCache {
     while (this.clips.size > 6)
       this.clips.delete(this.clips.keys().next().value!);
     if (this.clips.size) {
-      const next = Math.min(...Array.from(this.clips.values(), c => c.until));
+      const next = Math.min(...Array.from(this.clips.values(), (c) => c.until));
       this.timer = window.setTimeout(() => this.prune(), next - now + 1);
     }
     try {
@@ -35,18 +39,24 @@ export class SpeechCache {
         try {
           sessionStorage.setItem(this.storageKey, JSON.stringify(entries));
           break;
-        } catch { entries.shift(); }
+        } catch {
+          entries.shift();
+        }
       }
-    } catch { /* Memory-only fallback. */ }
+    } catch {
+      /* Memory-only fallback. */
+    }
   }
 
   get(input: Speech): Promise<string> {
     const key = JSON.stringify(input);
     const clip = this.clips.get(key);
-    if (clip && clip.until > Date.now()) return Promise.resolve(this.save(key, clip.data));
+    if (clip && clip.until > Date.now())
+      return Promise.resolve(this.save(key, clip.data));
     const current = this.pending.get(key);
     if (current) return current;
-    const task = this.load(input).then(data => this.save(key, data))
+    const task = this.load(input)
+      .then((data) => this.save(key, data))
       .finally(() => this.pending.delete(key));
     this.pending.set(key, task);
     return task;
@@ -61,8 +71,10 @@ export class SpeechCache {
 
   private async load(input: Speech): Promise<string> {
     const response = await fetch("/api/assistant/speech", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input), signal: AbortSignal.timeout(45000),
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+      signal: AbortSignal.timeout(45000),
     });
     if (!response.ok) throw new Error();
     const blob = await response.blob();

@@ -4,7 +4,7 @@ Presentación profesional de desarrollo Full Stack, datos e integración de inte
 
 [Visitar portafolio](https://portafolio.donato-aquino-barrios.com)
 
-[Recuperación e instalación](docs/recuperacion.md) · [Publicación](docs/publicacion.md)
+[Recuperación e instalación](docs/recuperacion.md) · [Publicación](docs/publicacion.md) · [Organización y pruebas](docs/estructura.md)
 
 ## Funciones
 

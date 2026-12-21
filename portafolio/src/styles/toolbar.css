@@ -1,0 +1,185 @@
+/* Un mismo control para idioma, documentos y preferencias; paneles sin recortes. */
+.language-control {
+  flex: 0 0 136px;
+  width: 136px;
+}
+.cv-language {
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.cv-language portfolio-select {
+  width: 150px;
+}
+.preference-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 15px 0;
+  min-width: 0;
+}
+.preference-field > span {
+  color: #bad4e3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.preference-field portfolio-select {
+  width: 100%;
+}
+.assistant-options {
+  overflow: visible;
+}
+.contact-form :is(input, textarea) {
+  font-size: 16px;
+}
+@media (max-width: 400px) {
+  .language-control {
+    flex-basis: 120px;
+    width: 120px;
+  }
+}
+@media (max-width: 360px) {
+  .language-control {
+    flex-basis: 113px;
+    width: 113px;
+  }
+  .topbar .brand-portfolio {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+}
+/* Los controles nativos futuros conservan foco y contraste sin falsear datos vacíos. */
+input:is([type="date"], [type="datetime-local"], [type="number"]) {
+  min-height: 44px;
+  font-size: 16px;
+  color-scheme: dark;
+  font-variant-numeric: tabular-nums;
+}
+input:is(
+    [type="date"],
+    [type="datetime-local"]
+  )::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+}
+/* Barras de los modales: alineación, alturas táctiles y títulos sin solapamientos. */
+:root body :is(.media-dialog, .reference-dialog, .assistant-dialog) > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+:root
+  body
+  :is(.media-dialog, .reference-dialog, .assistant-dialog)
+  > header
+  > div {
+  min-width: 0;
+}
+:root
+  body
+  :is(.media-dialog, .reference-dialog, .assistant-dialog)
+  > header
+  h2 {
+  margin: 6px 0 0;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.45;
+}
+:root body :is(.media-dialog, .reference-dialog, .assistant-dialog) .close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #5a899c;
+  border-radius: 12px;
+  color: #d4f9f5;
+  background: linear-gradient(135deg, #1c465c, #122b40);
+  font: 26px/1 system-ui;
+}
+.media-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+}
+:root body .media-toolbar > :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
+}
+.media-toolbar .cv-language {
+  margin-inline-end: auto;
+}
+:root body .reference-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+:root body .reference-content p,
+:root body .reference-content li {
+  font-size: 15px;
+  line-height: 1.9;
+}
+:root body .reference-content input {
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  :root body :is(.media-dialog, .reference-dialog, .assistant-dialog) > header {
+    padding: 16px;
+    gap: 12px;
+  }
+  .media-toolbar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .media-toolbar .cv-language {
+    flex: 1 1 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .media-toolbar > :is(button, a) {
+    flex: 1 1 auto;
+  }
+  :root body .reference-links a {
+    width: 100%;
+  }
+}
+/* Acciones móviles apiladas, con el mismo ancho y separación entre destinos. */
+@media (max-width: 600px) {
+  .hero .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    margin-block: 24px;
+  }
+  .hero .actions > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 13px 18px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .hero .actions > a span {
+    margin-inline-start: 12px;
+  }
+}

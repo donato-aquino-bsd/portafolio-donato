@@ -31,15 +31,33 @@ sealed partial class PortfolioAssistant
     private static readonly HashSet<string> Terms = new(Vocabulary.Split((char[]?)null,
         StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
 
-    private static readonly object AnswerFormat = new {
-        format = new {
-            type = "json_schema", name = "portfolio_answer", strict = true,
-            schema = new {
-                type = "object", additionalProperties = false,
+    private static readonly object AnswerFormat = new
+    {
+        format = new
+        {
+            type = "json_schema",
+            name = "portfolio_answer",
+            strict = true,
+            schema = new
+            {
+                type = "object",
+                additionalProperties = false,
                 required = new[] { "kind", "answer", "keywords" },
-                properties = new {
-                    kind = new { type = "string", @enum = new[] { "profile", "contact", "private", "technical", "search", "outside" } },
-                    answer = new { type = "string" }, keywords = new { type = "string" }
+                properties = new
+                {
+                    kind = new
+                    {
+                        type = "string",
+                        @enum = new[] { "profile", "contact", "private", "technical", "search", "outside" }
+                    },
+                    answer = new
+                    {
+                        type = "string"
+                    },
+                    keywords = new
+                    {
+                        type = "string"
+                    }
                 }
             }
         }
@@ -47,7 +65,8 @@ sealed partial class PortfolioAssistant
 
     private static string ContextRules(string? section)
     {
-        var topic = section switch {
+        var topic = section switch
+        {
             "inicio" => "Inicio. La animación ilustra una consulta SQL que pasa por C# y llega a Angular, y el guardado en sentido inverso. Es un ejemplo visual.",
             "proyectos" => "Especialidades de desarrollo",
             "Frontend" => "Interfaces con Angular y TypeScript",
@@ -76,25 +95,32 @@ sealed partial class PortfolioAssistant
 
     private async Task<object> ResolveAnswer(string text, ChatRequest input, CancellationToken ct)
     {
-        try {
+        try
+        {
             using var doc = JsonDocument.Parse(text);
             var result = doc.RootElement;
             var kind = result.GetProperty("kind").GetString();
             var answer = result.GetProperty("answer").GetString();
             var copy = locales[input.Locale];
-            if (kind == "private") return Save(copy.Privacy, "privacy-policy");
-            if (kind == "outside") return Save(copy.Scope, "scope");
+            if (kind == "private")
+                return Save(copy.Privacy, "privacy-policy");
+            if (kind == "outside")
+                return Save(copy.Scope, "scope");
             if (kind == "contact" && IsContactQuestion(input.Question!) && ContactReply(input.Locale) is { } contact)
                 return Save(contact, "professional-contact");
-            if (kind == "search") {
+            if (kind == "search")
+            {
                 var terms = (result.GetProperty("keywords").GetString() ?? "")
                     .Split([' ', ',', ';'], StringSplitOptions.RemoveEmptyEntries)
                     .Where(t => Terms.Contains(t) || System.Text.RegularExpressions.Regex.IsMatch(t, @"\A[0-9]{1,2}(\.[0-9]{1,2})?\z"))
                     .Distinct(StringComparer.OrdinalIgnoreCase).Take(12).ToArray();
-                if (terms.Length >= 2 && terms.Any(Terms.Contains)) {
-                    try {
+                if (terms.Length >= 2 && terms.Any(Terms.Contains))
+                {
+                    try
+                    {
                         var found = await SearchDocs(string.Join(" ", terms), copy, ct);
-                        if (found != null) return found;
+                        if (found != null)
+                            return found;
                     }
                     catch (HttpRequestException) { Console.Error.WriteLine("Documentation unavailable"); }
                     catch (OperationCanceledException) when (!ct.IsCancellationRequested) { }
@@ -113,7 +139,8 @@ sealed partial class PortfolioAssistant
 
     private async Task<object?> SearchDocs(string keywords, AssistantLocale copy, CancellationToken ct)
     {
-        var hosts = keywords.Split(' ').Select(t => t.ToLowerInvariant() switch {
+        var hosts = keywords.Split(' ').Select(t => t.ToLowerInvariant() switch
+        {
             "angular" or "angularjs" => "angular.dev",
             "c#" or ".net" or "asp.net" or "sql" or "blazor" or "azure" => "learn.microsoft.com",
             "typescript" => "typescriptlang.org",
@@ -123,9 +150,12 @@ sealed partial class PortfolioAssistant
             _ => null
         }).OfType<string>().Distinct().ToArray();
         using var request = NewRequest("responses");
-        request.Content = JsonContent.Create(new {
+        request.Content = JsonContent.Create(new
+        {
             model = config["PortfolioAi:ChatModel"] ?? "gpt-4.1-mini",
-            store = false, max_output_tokens = 450, max_tool_calls = 1,
+            store = false,
+            max_output_tokens = 450,
+            max_tool_calls = 1,
             tools = new[] { new { type = "web_search", search_context_size = "low" } },
             tool_choice = "required",
             instructions = "Answer only the programming topic in " + copy.Language +
@@ -133,31 +163,41 @@ sealed partial class PortfolioAssistant
             input = keywords
         });
         using var response = await clients.CreateClient("openai").SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
-        if (!response.IsSuccessStatusCode) {
+        if (!response.IsSuccessStatusCode)
+        {
             Console.Error.WriteLine($"Technical documentation lookup failed (HTTP {(int)response.StatusCode}).");
             return null;
         }
         await response.Content.LoadIntoBufferAsync(128 * 1024, ct);
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
-        foreach (var item in doc.RootElement.GetProperty("output").EnumerateArray()) {
-            if (!item.TryGetProperty("content", out var content)) continue;
-            foreach (var block in content.EnumerateArray()) {
+        foreach (var item in doc.RootElement.GetProperty("output").EnumerateArray())
+        {
+            if (!item.TryGetProperty("content", out var content))
+                continue;
+            foreach (var block in content.EnumerateArray())
+            {
                 if (!block.TryGetProperty("annotations", out var annotations) ||
-                    !block.TryGetProperty("text", out var value) || value.GetString() is not { Length: > 0 and <= 1800 } body) continue;
+                    !block.TryGetProperty("text", out var value) || value.GetString() is not { Length: > 0 and <= 1800 } body)
+                    continue;
                 var parts = new List<SourcePart>();
                 int pos = 0;
-                foreach (var cite in annotations.EnumerateArray()) {
-                    if (cite.GetProperty("type").GetString() != "url_citation") continue;
+                foreach (var cite in annotations.EnumerateArray())
+                {
+                    if (cite.GetProperty("type").GetString() != "url_citation")
+                        continue;
                     if (!Uri.TryCreate(cite.GetProperty("url").GetString(), UriKind.Absolute, out var url) ||
                         url.Scheme != "https" || !url.IsDefaultPort || url.UserInfo != "" ||
-                        !Domains.Any(d => url.IdnHost == d || url.IdnHost.EndsWith("." + d, StringComparison.Ordinal))) return null;
+                        !Domains.Any(d => url.IdnHost == d || url.IdnHost.EndsWith("." + d, StringComparison.Ordinal)))
+                        return null;
                     int start = cite.GetProperty("start_index").GetInt32(), end = cite.GetProperty("end_index").GetInt32();
-                    if (start < pos || end <= start || end > body.Length) return null;
+                    if (start < pos || end <= start || end > body.Length)
+                        return null;
                     parts.Add(new(body[pos..start]));
                     parts.Add(new(" [" + url.IdnHost + "] ", url.AbsoluteUri));
                     pos = end;
                 }
-                if (pos == 0) continue;
+                if (pos == 0)
+                    continue;
                 parts.Add(new(body[pos..]));
                 return Save(string.Concat(parts.Where(p => p.Url == null).Select(p => p.Text)), "web", parts);
             }

@@ -1,0 +1,136 @@
+.hero {
+  min-height: 650px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr;
+  align-items: center;
+  gap: 75px;
+  padding-block: 65px;
+  isolation: isolate;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.8;
+}
+.live-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 15px #cef88a50;
+}
+h1,
+h2,
+h3 {
+  font-family: "Manrope", system-ui, sans-serif;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -1.8px;
+}
+h1 {
+  font-size: clamp(58px, 6.5vw, 92px);
+  line-height: 1.03;
+  letter-spacing: -5px;
+  margin: 25px 0;
+}
+.gradient {
+  background: linear-gradient(100deg, #9beded, #83aaff 80%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.hero-lead {
+  font-size: 21px;
+  line-height: 1.5;
+  color: #d6e2f1;
+  letter-spacing: -0.4px;
+  margin-bottom: 15px;
+}
+.hero-intro {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.hero-intro strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  min-height: 46px;
+  border-radius: 5px;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.primary {
+  background: var(--acid);
+  color: #0b1a23;
+}
+.primary:hover {
+  background: #e0ffb1;
+}
+.secondary {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+.text-link {
+  font-size: 12px;
+  border-bottom: 1px solid #526879;
+  padding-block: 9px;
+}
+.hero-meta {
+  flex-wrap: wrap;
+  margin-top: 24px;
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tiny-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  color: var(--muted);
+}
+.stack-strip {
+  border-block: 1px solid var(--line);
+  background: #0b1928;
+}
+.stack-strip .shell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-block: 25px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #b6c7d8;
+}
+.stack-strip i {
+  font-style: normal;
+  color: var(--cyan);
+  font-size: 13px;
+}

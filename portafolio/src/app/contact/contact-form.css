@@ -671,7 +671,9 @@
   font-size: 16px;
 }
 
-.contact-form { overflow-anchor: none; }
+.contact-form {
+  overflow-anchor: none;
+}
 .message-tools {
   display: flex;
   align-items: center;
@@ -679,7 +681,9 @@
   flex-wrap: wrap;
   gap: 4px 12px;
 }
-.contact-form .message-tools label { margin: 0; }
+.contact-form .message-tools label {
+  margin: 0;
+}
 .contact-form .message-tools button {
   font-size: 13px;
   color: #92efe4;
@@ -701,8 +705,12 @@
   min-height: 110px;
 }
 @media (max-width: 600px) {
-  .contact-steps { margin-bottom: 14px; }
-  .contact-form .message-tools button { font-size: 12px; }
+  .contact-steps {
+    margin-bottom: 14px;
+  }
+  .contact-form .message-tools button {
+    font-size: 12px;
+  }
 }
 
 .contact-form .message-reminder {

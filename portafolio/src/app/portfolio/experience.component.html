@@ -1,0 +1,88 @@
+<div class="shell experience-layout">
+  <div>
+    <p class="eyebrow">{{ t("02 / EXPERIENCIA") }}</p>
+    <h2>
+      {{ t("Desarrollar.") }}<br />{{ t("Conectar.") }}<br /><span
+        class="gradient"
+        >{{ t("Resolver.") }}</span
+      >
+    </h2>
+    <dl class="credentials">
+      <dt>{{ t("Formación") }}</dt>
+      <dd>{{ t("Ingeniería en Sistemas Computacionales · Titulado") }}</dd>
+      <dd>Instituto Tecnológico Superior de Xalapa, Veracruz, México</dd>
+      <dt>{{ t("Idiomas") }}</dt>
+      <dd>
+        {{
+          t(
+            "Español nativo · Inglés de lectura intermedia, sin dominio conversacional."
+          )
+        }}
+      </dd>
+    </dl>
+  </div>
+  <div class="timeline">
+    <article>
+      <span class="timeline-dot"></span>
+      <p class="tiny-label">{{ t("Sept. 2019 — actualidad") }}</p>
+      <h3>{{ t("Analista SQL / Full Stack Developer") }}</h3>
+      <h4>{{ t("BSD Enterprise") }}</h4>
+      <p>
+        {{
+          t(
+            "Desarrollo sistemas empresariales con Angular, .NET Core y APIs REST. Diseño procesos ETL con SSIS y DTSX, optimizo consultas y superviso tareas con SQL Server Agent."
+          )
+        }}
+      </p>
+    </article>
+    <article>
+      <span class="timeline-dot"></span>
+      <p class="tiny-label">{{ t("Desde 2024 (inicio aprox.)") }}</p>
+      <h3>{{ t("Desarrollador independiente") }}</h3>
+      <p>
+        {{
+          t(
+            "Desarrollo tiendas en línea y portales con roles y permisos. Automatizo la sincronización de datos con reintentos y prevención de duplicados e integro asistentes de texto, voz e imágenes."
+          )
+        }}
+      </p>
+    </article>
+    <article>
+      <span class="timeline-dot"></span>
+      <p class="tiny-label">{{ t("Ene. 2016 — ago. 2019 (meses aprox.)") }}</p>
+      <h3>{{ t("Desarrollador Full Stack") }}</h3>
+      <h4>{{ t("Xalapa Systems") }}</h4>
+      <p>
+        {{
+          t(
+            "Desarrollé aplicaciones web y móviles híbridas con PHP, MySQL, Bootstrap y jQuery. Integré funciones del servidor y gestioné datos."
+          )
+        }}
+      </p>
+    </article>
+  </div>
+</div>
+<div class="shell experience-examples">
+  <h3>{{ t("Experiencia aplicada por tipo de solución") }}</h3>
+  <p class="section-note">
+    {{
+      t(
+        "Ejemplos de trabajo descritos de forma general, sin divulgar información de clientes."
+      )
+    }}
+  </p>
+  <div class="case-grid">
+    @for (item of caseStudies; track item.id) {
+      <button
+        type="button"
+        class="case-button"
+        (click)="showReference.emit(item.id)"
+        aria-haspopup="dialog"
+      >
+        <span class="profile-emblem" aria-hidden="true">{{ item.icon }}</span
+        ><strong>{{ t(item.name) }}</strong
+        ><span>{{ t("Explorar experiencia") }} ↗</span>
+      </button>
+    }
+  </div>
+</div>

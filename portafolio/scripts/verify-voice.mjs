@@ -4,7 +4,7 @@ import ts from "typescript";
 
 // Prueba el ciclo de captura sin activar un dispositivo ni llamar a un proveedor.
 const source = fs
-  .readFileSync(new URL("../src/voice-input.ts", import.meta.url), "utf8")
+  .readFileSync(new URL("../src/app/assistant/voice-input.ts", import.meta.url), "utf8")
   .replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\r?\n/gm, "");
 const prelude = `
 class PortfolioI18n {}
@@ -173,7 +173,7 @@ navigator.mediaDevices.getUserMedia = async () => stream();
 
 // Ejecuta el manejador real del formulario con una grabación activa.
 const appSource = fs.readFileSync(
-  new URL("../src/main.ts", import.meta.url),
+  new URL("../src/app/app.component.ts", import.meta.url),
   "utf8",
 );
 const tree = ts.createSourceFile(

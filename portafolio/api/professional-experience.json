@@ -31,11 +31,11 @@
       "code": [
         {
           "label": "Interfaz Angular del portafolio",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/main.ts"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/app/app.component.ts"
         },
         {
           "label": "Idiomas y detección del dispositivo",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/i18n.ts"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/app/shared/i18n.ts"
         },
         {
           "label": "Cómo ejecutar los ejemplos",
@@ -240,11 +240,11 @@
       "code": [
         {
           "label": "Integración del asistente",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/api/PortfolioAssistant.cs"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/api/Assistant/PortfolioAssistant.cs"
         },
         {
           "label": "Interfaz y visualización de audio",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/main.ts"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/app/app.component.ts"
         }
       ]
     },
@@ -279,7 +279,7 @@
       "code": [
         {
           "label": "Integración de correo del portafolio",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/api/PortfolioContact.cs"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/api/Contact/PortfolioContact.cs"
         }
       ]
     }
@@ -326,7 +326,7 @@
       "code": [
         {
           "label": "Ejemplo público: visor de PDF",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/pdf-viewer.ts"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/app/cv/pdf-viewer.ts"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "code": [
         {
           "label": "Visor PDF con páginas y zoom",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/pdf-viewer.ts"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/app/cv/pdf-viewer.ts"
         }
       ]
     },
@@ -487,7 +487,7 @@
       "code": [
         {
           "label": "Formulario de contacto",
-          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/contact-form.ts"
+          "url": "https://github.com/donato-aquino-bsd/portafolio-donato/blob/main/portafolio/src/app/contact/contact-form.ts"
         }
       ]
     }

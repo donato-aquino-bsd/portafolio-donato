@@ -1,0 +1,97 @@
+<nav class="pdf-controls" [attr.aria-label]="t('Páginas y zoom del PDF')">
+  <button
+    type="button"
+    (click)="turn(-1)"
+    [disabled]="busy() || page() <= 1"
+    [attr.aria-label]="t('Página anterior')"
+  >
+    ←
+  </button>
+  <span aria-live="polite"
+    >{{ t("Página") }} {{ number(page()) }} {{ t("de") }}
+    {{ total() ? number(total()) : "…" }}</span
+  >
+  <button
+    type="button"
+    (click)="turn(1)"
+    [disabled]="busy() || page() >= total()"
+    [attr.aria-label]="t('Página siguiente')"
+  >
+    →
+  </button>
+  <span class="separator"></span>
+  <button
+    type="button"
+    (click)="resize(-25)"
+    [disabled]="busy() || zoom() <= 50"
+    [attr.aria-label]="t('Reducir PDF')"
+  >
+    −
+  </button>
+  <output [attr.aria-label]="t('Zoom')">{{ percent(zoom()) }}</output>
+  <button
+    type="button"
+    (click)="resize(25)"
+    [disabled]="busy() || zoom() >= 250"
+    [attr.aria-label]="t('Ampliar PDF')"
+  >
+    +
+  </button>
+  <button type="button" (click)="fit()" [disabled]="busy()">
+    {{ t("Ajustar") }}
+  </button>
+</nav>
+@if (busy()) {
+  <div class="pdf-status" role="status">
+    <div class="startup__core" aria-hidden="true">
+      <span class="startup__orbit startup__orbit--outer"></span>
+      <span class="startup__orbit startup__orbit--inner"></span>
+      <svg class="startup__chip" viewBox="0 0 80 80" fill="none">
+        <path
+          d="M28 10v12m12-12v12m12-12v12M28 58v12m12-12v12m12-12v12M10 28h12M10 40h12M10 52h12m36-24h12M58 40h12M58 52h12"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <rect
+          x="22"
+          y="22"
+          width="36"
+          height="36"
+          rx="10"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="m35 32-8 8 8 8m10-16 8 8-8 8m-3-20-5 24"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="startup__signal startup__signal--one"></span>
+      <span class="startup__signal startup__signal--two"></span>
+    </div>
+    {{ total() ? t("Preparando página…") : t("Cargando CV…") }}
+  </div>
+}
+@if (error()) {
+  <p class="pdf-status" role="alert">
+    {{ t(error()) }} {{ t("Puedes usar Abrir aparte o Descargar.") }}
+  </p>
+}
+<div
+  #container
+  class="pdf-scroll"
+  [style.visibility]="busy() || error() ? 'hidden' : 'visible'"
+  tabindex="0"
+  [attr.aria-label]="t('Documento PDF; desplázate para recorrer la página')"
+>
+  <canvas
+    #canvas
+    role="img"
+    [attr.aria-label]="t('Página') + ' ' + page() + ' · CV'"
+  ></canvas>
+</div>
+<div class="pdf-readable" aria-live="polite">{{ pageText() }}</div>

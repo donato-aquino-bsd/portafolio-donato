@@ -15,8 +15,8 @@ foreach (var (kind,expected,count) in new[] {
         (expected == "web" && response.GetProperty("parts")[1].GetProperty("Url").GetString() != "https://angular.dev/")) throw new Exception(kind);
     Console.WriteLine(kind + " OK");
 }
-record ChatRequest(string? Question, ChatTurn[]? History, string Locale, string? Section);
-record ChatTurn(string Role, string Text);
+
+
 sealed class Fake : HttpMessageHandler, IHttpClientFactory {
     public string Kind = "";
     public int Count;
@@ -41,4 +41,3 @@ sealed class Fake : HttpMessageHandler, IHttpClientFactory {
         }) };
     }
 }
-record SpeechRequest(string? AnswerId, string Locale = "es-MX", string? Voice = null, double Rate = 1);

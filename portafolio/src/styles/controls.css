@@ -1,0 +1,223 @@
+/* Superficies y controles del mismo sistema visual. */
+:root {
+  --tech-edge: #5de4dd66;
+  --tech-surface: linear-gradient(145deg, #14283c, #101b2a 70%);
+}
+:is(.project-card, .skill-group, .method-note, .media-dialog) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #35546b;
+  border-radius: 18px;
+  background: var(--tech-surface);
+  box-shadow:
+    0 8px 26px #0003,
+    0 0 18px #5de4dd0c;
+}
+.skill-group {
+  padding: 24px;
+  min-width: 0;
+}
+:is(.project-card, .skill-group, .method-note)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent 97%, #5de4dd0b 97%),
+    linear-gradient(transparent 97%, #5de4dd0b 97%);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(130deg, transparent 30%, #000);
+}
+:is(.project-card, .skill-group, .method-note, .media-dialog)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--robot-orbit),
+    transparent 0deg,
+    transparent 125deg,
+    #6be8df66 150deg,
+    #e2ffff 160deg,
+    transparent 175deg,
+    transparent 305deg,
+    #a298ef66 328deg,
+    transparent 345deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: robot-orbit 16s linear infinite;
+}
+.skill-group:nth-child(2n)::after {
+  animation-delay: -5s;
+}
+.skill-group:nth-child(3n)::after {
+  animation-delay: -10s;
+}
+:is(
+  .button,
+  .text-link,
+  .tabs button,
+  .project-link,
+  .media-toolbar a,
+  .media-toolbar button,
+  .global-language,
+  .nav-contact
+) {
+  border-radius: 10px;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+:is(
+  .button,
+  .tabs button,
+  .project-link,
+  .media-toolbar a,
+  .media-toolbar button
+) {
+  border: 1px solid #47677b;
+  background: linear-gradient(135deg, #153348, #122336);
+  box-shadow: inset 0 1px #b5ffff0a;
+}
+:is(.button.primary, .tabs button.active) {
+  background: linear-gradient(135deg, #175069, #216979);
+  border-color: #5de4dd;
+  color: #efffff;
+}
+:is(
+  .button,
+  .text-link,
+  .tabs button,
+  .project-link,
+  .media-toolbar a,
+  .media-toolbar button,
+  .nav-contact
+):hover {
+  border-color: #76f2e6;
+  box-shadow: 0 0 18px #5de4dd22;
+}
+:is(
+  .button,
+  .text-link,
+  .tabs button,
+  .project-link,
+  .media-toolbar a,
+  .media-toolbar button
+):focus-visible {
+  outline: 2px solid #adfff4;
+  outline-offset: 4px;
+}
+.text-link {
+  padding: 12px 14px;
+  border: 1px solid #35546b;
+  background: #10263a99;
+}
+.project-link {
+  padding: 10px 14px;
+}
+.skill-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tech-edge);
+  border-radius: 12px;
+  background: #17506955;
+  font-size: 21px;
+}
+.topbar {
+  position: relative;
+  background: linear-gradient(90deg, #10243844, #142b3b88, #10243844);
+  border-bottom-color: var(--tech-edge);
+}
+.topbar::after,
+.stack-strip::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 20%,
+    #6be8df,
+    #d6e9ff,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: tech-rail 9s ease-in-out infinite;
+}
+.stack-strip {
+  position: relative;
+  background: linear-gradient(100deg, #10243a, #13354188, #16233e);
+  border-block-color: var(--tech-edge);
+  box-shadow: 0 8px 30px #0002;
+}
+.stack-strip .shell span {
+  color: #d5e9f1;
+}
+.stack-strip i {
+  text-shadow: 0 0 10px #5de4dd88;
+}
+.timeline-dot {
+  box-shadow: 0 0 15px #5de4dd44;
+}
+.media-dialog > header,
+.assistant-dialog > header {
+  background: linear-gradient(105deg, #153249aa, #17213aaa);
+}
+@keyframes tech-rail {
+  0%,
+  100% {
+    background-position: 100% 0;
+    opacity: 0.45;
+  }
+  50% {
+    background-position: 0 0;
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.project-card, .skill-group, .method-note, .media-dialog)::after,
+  .topbar::after,
+  .stack-strip::after {
+    animation: none;
+  }
+  :is(
+    .button,
+    .text-link,
+    .tabs button,
+    .project-link,
+    .media-toolbar a,
+    .media-toolbar button,
+    .global-language,
+    .nav-contact
+  ) {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .skill-group {
+    padding: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .profile-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 400px) {
+  .profile-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

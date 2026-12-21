@@ -1,0 +1,681 @@
+import { Waveform } from "./assistant/waveform";
+import { ContactSection } from "./contact/contact.component";
+import { ValuesSection } from "./portfolio/values.component";
+import { SkillsSection } from "./portfolio/skills.component";
+import { ExperienceSection } from "./portfolio/experience.component";
+import { SpecialtiesSection } from "./portfolio/specialties.component";
+import { Atmosphere } from "./shared/atmosphere.component";
+import {
+  ExperienceReference,
+  Topic,
+  MediaAsset,
+  mediaAssets,
+} from "./portfolio/catalog";
+import { SpeechCache } from "./assistant/speech-cache";
+import {
+  Component,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { PdfViewer } from "./cv/pdf-viewer";
+import { DraggableFab } from "./assistant/draggable-fab";
+import { PortfolioI18n } from "./shared/i18n";
+import experienceData from "../../api/professional-experience.json";
+import { technologyLinks } from "./portfolio/technology-links";
+import { TechSelect } from "./shared/tech-select";
+import { VoiceInput } from "./assistant/voice-input";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [
+    ContactSection,
+    ValuesSection,
+    SkillsSection,
+    ExperienceSection,
+    SpecialtiesSection,
+    Atmosphere,
+    CommonModule,
+    FormsModule,
+    PdfViewer,
+    DraggableFab,
+    TechSelect,
+    VoiceInput,
+  ],
+  templateUrl: "./app.component.html",
+})
+export class AppComponent {
+  readonly i18n = inject(PortfolioI18n);
+  t(text: string) {
+    return this.i18n.t(text);
+  }
+  readonly media = signal<MediaAsset | null>(null);
+  readonly cvLanguageOptions = [
+    { value: "es", label: "Español" },
+    { value: "en", label: "English" },
+  ];
+  languageOptions() {
+    return [
+      { value: "auto", label: this.t("Automático · dispositivo") },
+      ...this.i18n.options.map((option) => ({
+        value: option.code,
+        label: option.name,
+      })),
+    ];
+  }
+  voiceOptions() {
+    return [
+      { value: "cedar", label: this.t("Cedar · Predeterminada") },
+      { value: "coral", label: this.t("Coral") },
+    ];
+  }
+  rateOptions() {
+    return [
+      { value: "0.75", label: this.t("Pausada · 0.75×") },
+      { value: "1", label: this.t("Normal · 1×") },
+      { value: "1.25", label: this.t("Ágil · 1.25×") },
+    ];
+  }
+  currentLanguageName() {
+    return (
+      this.i18n.options.find((option) => option.code === this.i18n.language())
+        ?.name ?? "Español"
+    );
+  }
+  readonly menuOpen = signal(false);
+  toggleMenu() {
+    this.menuOpen.update((value) => !value);
+  }
+  closeMenu(restoreFocus = false) {
+    this.menuOpen.set(false);
+    if (restoreFocus)
+      setTimeout(() =>
+        document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(),
+      );
+  }
+  readonly technologies: ExperienceReference[] = experienceData.technologies;
+  readonly caseStudies: ExperienceReference[] = experienceData.cases;
+  readonly reference = signal<ExperienceReference | null>(null);
+  readonly exampleQuery = signal("");
+  // Mantengo el ejemplo sobre información pública y lo recalculo al cambiar el filtro.
+  readonly exampleResults = computed(() => {
+    const normalize = (text: string) =>
+      text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase(this.i18n.locale());
+    const query = normalize(this.exampleQuery().trim());
+    return [...this.technologies, ...this.caseStudies].filter((item) =>
+      normalize(this.t(item.name) + " " + this.t(item.applied)).includes(query),
+    );
+  });
+  officialLink(tag: string) {
+    return technologyLinks[tag] ?? null;
+  }
+  readonly mediaNotice = signal("");
+  readonly year = new Date().getFullYear();
+  readonly topic = signal<Topic>("Todos");
+  readonly demo = signal<string | null>(null);
+  readonly voiceEnabled = signal(true);
+  readonly assistantPanel = signal<"settings" | "terms" | null>(null);
+  readonly locale = computed(() => this.i18n.locale());
+  readonly cvSpanishUrl = mediaAssets["cvEs"].url;
+  readonly primaryCvLanguage = computed(() => {
+    const preference = this.i18n.preference();
+    const language = preference === "auto" ? navigator.language : preference;
+    return language.toLowerCase().split(/[-_]/)[0] === "es" ? "es" : "en";
+  });
+  readonly primaryCv = computed(
+    () => mediaAssets[this.primaryCvLanguage() === "es" ? "cvEs" : "cvEn"],
+  );
+  readonly voice = signal("cedar");
+  readonly speechRate = signal(1);
+  private readonly syncViewport = () =>
+    document.documentElement.style.setProperty(
+      "--assistant-vh",
+      (window.visualViewport?.height ?? window.innerHeight) + "px",
+    );
+  readonly speechBusy = signal(false);
+  readonly audioUrl = signal("");
+  readonly audioNotice = signal("");
+  readonly audioPlaying = signal(false);
+  readonly audioCurrent = signal(0);
+  readonly audioDuration = signal(0);
+  readonly audioMuted = signal(false);
+  private readonly waveform = new Waveform(
+    this.demo,
+    this.audioPlaying,
+    this.audioNotice,
+    (key) => this.t(key),
+  );
+  private speechRequest?: AbortController;
+  private chatRequest?: AbortController;
+  private readonly audioCache = new SpeechCache();
+  readonly busy = signal(false);
+  readonly voiceInputActive = signal(false);
+  readonly voiceInput = viewChild(VoiceInput);
+  readonly questionHints = signal(false);
+  question = "";
+  readonly conversation = signal<
+    {
+      role: string;
+      text: string;
+      source?: string;
+      answerId?: string;
+      parts?: { text: string; url?: string }[];
+    }[]
+  >([
+    {
+      role: "assistant",
+      text: "Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?",
+      source: "Perfil profesional aprobado",
+      answerId: "portfolio-greeting",
+    },
+  ]);
+  private lastTrigger: HTMLElement | null = null;
+  constructor() {
+    try {
+      const prefs = JSON.parse(
+        localStorage.getItem("donato-assistant-preferences") || "{}",
+      );
+      if (["cedar", "coral"].includes(prefs.voice)) this.voice.set(prefs.voice);
+      if ([0.75, 1, 1.25].includes(prefs.rate)) this.speechRate.set(prefs.rate);
+      if (typeof prefs.voiceEnabled === "boolean")
+        this.voiceEnabled.set(prefs.voiceEnabled);
+      this.updateGreeting();
+    } catch {
+      /* A disabled store never prevents the conversation. */
+    }
+    if (this.voiceEnabled())
+      void this.speech("portfolio-greeting").catch(() => {}); // Retry on user request.
+    let previousLocale = this.locale();
+    effect(() => {
+      const locale = this.locale();
+      this.i18n.dictionary();
+      untracked(() => {
+        this.updateGreeting();
+        if (locale !== previousLocale) {
+          this.stopAudio();
+          this.audioUrl.set("");
+          this.chatRequest?.abort();
+          previousLocale = locale;
+        }
+      });
+    });
+    this.syncViewport();
+    window.visualViewport?.addEventListener("resize", this.syncViewport);
+    window.addEventListener("resize", this.syncViewport);
+  }
+  private savePreferences() {
+    try {
+      localStorage.setItem(
+        "donato-assistant-preferences",
+        JSON.stringify({
+          locale: this.locale(),
+          voice: this.voice(),
+          rate: this.speechRate(),
+          voiceEnabled: this.voiceEnabled(),
+        }),
+      );
+    } catch {
+      /* Preferences remain usable for this visit. */
+    }
+  }
+  private updateGreeting() {
+    const greeting = this.t(
+      "Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?",
+    );
+    this.conversation.update((rows) =>
+      rows.map((row) =>
+        row.answerId === "portfolio-greeting"
+          ? { ...row, text: greeting }
+          : row,
+      ),
+    );
+  }
+  private resetPlayerForPreference() {
+    this.stopAudio();
+    this.waveform.releaseAudioGraph();
+    this.audioUrl.set("");
+    this.savePreferences();
+  }
+  setLanguage(value: string) {
+    this.i18n.set(value);
+  }
+  setVoice(value: string) {
+    if (["cedar", "coral"].includes(value)) {
+      this.voice.set(value);
+      this.resetPlayerForPreference();
+    }
+  }
+  setSpeechRate(value: number) {
+    if ([0.75, 1, 1.25].includes(value)) {
+      this.speechRate.set(value);
+      this.resetPlayerForPreference();
+    }
+  }
+  resetPreferences() {
+    this.i18n.set("auto");
+    this.voice.set("cedar");
+    this.speechRate.set(1);
+    this.voiceEnabled.set(true);
+    this.audioMuted.set(false);
+    this.updateGreeting();
+    this.resetPlayerForPreference();
+  }
+  togglePanel(panel: "settings" | "terms") {
+    this.assistantPanel.update((current) => (current === panel ? null : panel));
+  }
+  private scrollConversation() {
+    setTimeout(() => {
+      const scroll = document.querySelector(".assistant-scroll");
+      if (scroll) scroll.scrollTop = scroll.scrollHeight;
+    });
+  }
+  ngOnDestroy() {
+    this.stopAudio();
+    this.waveform.releaseAudioGraph();
+    this.waveform.close();
+    this.chatRequest?.abort();
+    window.visualViewport?.removeEventListener("resize", this.syncViewport);
+    window.removeEventListener("resize", this.syncViewport);
+  }
+  // Guarda el disparador del modal para devolver el foco y mantiene las demostraciones separadas de los datos personales.
+  openMedia(id: string, event?: Event) {
+    if (!Object.hasOwn(mediaAssets, id)) return;
+    event?.preventDefault();
+    this.lastTrigger = (event?.currentTarget ??
+      document.activeElement) as HTMLElement;
+    this.mediaNotice.set("");
+    this.media.set(mediaAssets[id]);
+    document.body.style.overflow = "hidden";
+    setTimeout(() =>
+      document
+        .querySelector<HTMLButtonElement>(".media-dialog .close")
+        ?.focus(),
+    );
+  }
+  isTechnology(id: string) {
+    return this.technologies.some((item) => item.id === id);
+  }
+  openReference(id: string) {
+    const entry = [...this.technologies, ...this.caseStudies].find(
+      (item) => item.id === id,
+    );
+    if (!entry) return;
+    this.lastTrigger = document.activeElement as HTMLElement;
+    this.exampleQuery.set(this.t(entry.name));
+    this.reference.set(entry);
+    document.body.style.overflow = "hidden";
+    setTimeout(() =>
+      document
+        .querySelector<HTMLButtonElement>(".reference-dialog .close")
+        ?.focus(),
+    );
+  }
+  closeReference() {
+    this.reference.set(null);
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+    });
+  }
+  changeCvLanguage(language: string) {
+    if (this.media()?.kind !== "pdf" || !["es", "en"].includes(language))
+      return;
+    this.mediaNotice.set("");
+    this.media.set(mediaAssets[language === "es" ? "cvEs" : "cvEn"]);
+  }
+  closeMedia() {
+    this.media.set(null);
+    document.body.style.overflow = "";
+    if (document.fullscreenElement?.classList.contains("media-dialog"))
+      void document.exitFullscreen().catch(() => {});
+    setTimeout(() => {
+      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      else document.querySelector<HTMLButtonElement>(".assistant-fab")?.focus();
+    });
+  }
+  async toggleMediaFullscreen() {
+    const dialog = document.querySelector<HTMLElement>(".media-dialog");
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (dialog?.requestFullscreen) await dialog.requestFullscreen();
+      else
+        this.mediaNotice.set(
+          "Tu navegador no ofrece pantalla completa aquí. Puedes usar Abrir aparte.",
+        );
+    } catch {
+      this.mediaNotice.set(
+        "No se pudo ampliar a pantalla completa. El visor sigue disponible aquí o en Abrir aparte.",
+      );
+    }
+  }
+  private assistantContext = "";
+  private visibleTopic() {
+    const center = window.innerHeight * 0.45;
+    const section = Array.from(
+      document.querySelectorAll("main > section[id]"),
+    ).find((element) => {
+      const box = element.getBoundingClientRect();
+      return box.top <= center && box.bottom >= center;
+    });
+    if (section?.id === "proyectos" && this.topic() !== "Todos")
+      return this.topic();
+    return section?.id ?? "";
+  }
+  openDemo(name: string) {
+    this.assistantContext = (document.activeElement as HTMLElement)?.closest(
+      ".project-card",
+    )
+      ? "IA"
+      : this.visibleTopic();
+    this.lastTrigger = document.activeElement as HTMLElement;
+    this.assistantPanel.set(null);
+    this.demo.set(name);
+    this.waveform.primeAudioContext();
+    if (name === "assistant" && this.voiceEnabled())
+      void this.playSpeech("portfolio-greeting");
+    document.body.style.overflow = "hidden";
+    setTimeout(() =>
+      document.querySelector<HTMLButtonElement>(".demo-dialog .close")?.focus(),
+    );
+  }
+  closeDemo() {
+    this.questionHints.set(false);
+    this.stopAudio();
+    this.assistantPanel.set(null);
+    this.chatRequest?.abort();
+    this.waveform.releaseAudioGraph();
+    this.waveform.suspend();
+    this.demo.set(null);
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      else document.querySelector<HTMLButtonElement>(".assistant-fab")?.focus();
+    });
+  }
+  // Mantiene la navegación de teclado dentro del diálogo y permite cerrarlo sin desplazar el foco al fondo.
+  dialogKeydown(event: KeyboardEvent) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (this.assistantPanel()) {
+        this.assistantPanel.set(null);
+        return;
+      }
+      if (this.media()) this.closeMedia();
+      else if (this.reference()) this.closeReference();
+      else this.closeDemo();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const controls = Array.from(
+      (event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(
+        "button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),audio[controls],[tabindex='0']",
+      ),
+    );
+    const first = controls[0],
+      last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
+  updateAudioState(event: Event) {
+    const audio = event.target as HTMLAudioElement;
+    this.audioPlaying.set(!audio.paused && !audio.ended);
+    this.audioCurrent.set(audio.currentTime || 0);
+    this.audioDuration.set(
+      Number.isFinite(audio.duration) ? audio.duration : 0,
+    );
+    if (!audio.paused && !audio.ended) this.waveform.startSoundWave();
+    else this.waveform.stopSoundWave();
+  }
+  audioTime(value: number) {
+    const seconds = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+    return (
+      Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
+    );
+  }
+  togglePlayback() {
+    this.waveform.primeAudioContext();
+    const audio = document.querySelector<HTMLAudioElement>("#assistant-audio");
+    if (!audio) return;
+    if (audio.paused)
+      void audio
+        .play()
+        .catch(() =>
+          this.audioNotice.set(
+            "No se pudo reproducir el audio. Prueba Escuchar respuesta.",
+          ),
+        );
+    else {
+      audio.pause();
+      this.audioPlaying.set(false);
+    }
+  }
+  toggleMute() {
+    const audio = document.querySelector<HTMLAudioElement>("#assistant-audio");
+    if (audio) {
+      audio.muted = !audio.muted;
+      this.audioMuted.set(audio.muted);
+    }
+  }
+  toggleVoice() {
+    this.voiceEnabled.update((value) => !value);
+    this.savePreferences();
+    if (!this.voiceEnabled()) this.stopAudio();
+  }
+  stopAudio() {
+    this.audioPlaying.set(false);
+    this.waveform.stopSoundWave();
+    this.speechRequest?.abort();
+    document.querySelector<HTMLAudioElement>("#assistant-audio")?.pause();
+    this.speechBusy.set(false);
+  }
+  private speech(answerId: string) {
+    return this.audioCache.get({
+      answerId,
+      locale: this.locale(),
+      voice: this.voice(),
+      rate: this.speechRate(),
+    });
+  }
+  async playSpeech(answerId: string) {
+    this.stopAudio();
+    this.audioNotice.set("");
+    this.audioCurrent.set(0);
+    this.audioDuration.set(0);
+    const controller = new AbortController();
+    this.speechRequest = controller;
+    this.speechBusy.set(true);
+    try {
+      const url = await this.speech(answerId);
+      if (controller.signal.aborted || !this.demo()) return;
+      this.audioUrl.set(url);
+      setTimeout(() => {
+        if (controller.signal.aborted || !this.demo()) return;
+        const audio =
+          document.querySelector<HTMLAudioElement>("#assistant-audio");
+        if (audio) {
+          this.waveform.prepareAudioGraph(audio);
+          audio.currentTime = 0;
+          void audio
+            .play()
+            .catch(() =>
+              this.audioNotice.set(
+                "Pulsa reproducir en el audio para escuchar.",
+              ),
+            );
+        }
+      });
+    } catch {
+      if (!controller.signal.aborted)
+        this.audioNotice.set(
+          "La voz no está disponible. La respuesta escrita sigue aquí.",
+        );
+    } finally {
+      if (this.speechRequest === controller) this.speechBusy.set(false);
+    }
+  }
+  questionSuggestions() {
+    const normalize = (text: string) =>
+      text
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+    const query = normalize(this.question);
+    return [
+      "¿Cómo contactar a Donato?",
+      "¿Qué experiencia tienes con…?",
+      "¿Cuál es tu experiencia profesional?",
+      "¿Qué has desarrollado con Angular?",
+      "¿Cómo has trabajado con .NET y MVC?",
+      "¿Qué experiencia tienes con SQL y Teradata?",
+      "¿Cómo has utilizado Azure?",
+      "¿Cómo integras inteligencia artificial?",
+      "¿Dónde puedo consultar tu CV?",
+    ].filter((text) => !query || normalize(this.t(text)).includes(query));
+  }
+  onQuestionFocusOut(event: FocusEvent) {
+    if (
+      !(event.currentTarget as HTMLElement).contains(
+        event.relatedTarget as Node | null,
+      )
+    )
+      this.questionHints.set(false);
+  }
+  @HostListener("document:pointerdown", ["$event"])
+  closeQuestionHintsOutside(event: Event) {
+    if (
+      !(event.target instanceof Element) ||
+      !event.target.closest(".question-input-wrap")
+    )
+      this.questionHints.set(false);
+  }
+  onQuestionKeydown(event: KeyboardEvent) {
+    if (event.key === "Escape" && this.questionHints()) {
+      event.stopPropagation();
+      this.questionHints.set(false);
+    }
+    if (
+      (event.key === "ArrowDown" || event.key === "ArrowUp") &&
+      this.questionSuggestions().length
+    ) {
+      event.preventDefault();
+      this.questionHints.set(true);
+      setTimeout(() => {
+        const options =
+          document.querySelectorAll<HTMLButtonElement>(".question-option");
+        options[event.key === "ArrowUp" ? options.length - 1 : 0]?.focus();
+      });
+    }
+  }
+  onSuggestionKeydown(event: KeyboardEvent, index: number) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const options =
+      document.querySelectorAll<HTMLButtonElement>(".question-option");
+    options[
+      (index + (event.key === "ArrowDown" ? 1 : options.length - 1)) %
+        options.length
+    ]?.focus();
+  }
+  suggestQuestion(text: string) {
+    this.question = this.t(text);
+    setTimeout(() => {
+      const input = document.querySelector<HTMLInputElement>("#question");
+      input?.focus();
+      const index = this.question.indexOf("…");
+      if (index >= 0) input?.setSelectionRange(index, index + 1);
+      this.questionHints.set(false);
+    });
+  }
+  receiveTranscript(text: string) {
+    this.question = [this.question.trim(), text].filter(Boolean).join(" ");
+    setTimeout(() =>
+      document.querySelector<HTMLInputElement>("#question")?.focus(),
+    );
+  }
+  async askAssistant() {
+    if (this.voiceInput()?.state() === "listening") {
+      this.voiceInput()?.finish();
+      return;
+    }
+    const text = this.question.trim();
+    if (!text || text.length > 500 || this.busy() || this.voiceInputActive())
+      return;
+    const history = this.conversation()
+      .filter((row) => row.answerId !== "portfolio-greeting")
+      .slice(-6)
+      .map(({ role, text }) => ({ role, text }));
+    this.question = "";
+    this.busy.set(true);
+    this.questionHints.set(false);
+    const controller = new AbortController();
+    this.chatRequest = controller;
+    this.conversation.update((rows) => [
+      ...rows.slice(-11),
+      { role: "user", text },
+    ]);
+    this.scrollConversation();
+    try {
+      const response = await fetch("/api/assistant/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: text,
+          section: this.assistantContext,
+          history,
+          locale: this.locale(),
+        }),
+        signal: controller.signal,
+      });
+      const answer = await response.json().catch(() => null);
+      if (!response.ok)
+        throw new Error(
+          answer?.error ||
+            "Se alcanzó el límite de consultas. Puedes seguir revisando el CV.",
+        );
+      this.conversation.update((rows) => [
+        ...rows,
+        {
+          role: "assistant",
+          text: answer.answer,
+          source: answer.source,
+          parts: answer.parts,
+          answerId: answer.answerId,
+        },
+      ]);
+      this.scrollConversation();
+      if (this.voiceEnabled() && this.demo())
+        void this.playSpeech(answer.answerId);
+    } catch (error) {
+      if (!controller.signal.aborted)
+        this.conversation.update((rows) => [
+          ...rows,
+          {
+            role: "assistant",
+            text:
+              error instanceof Error
+                ? this.t(error.message)
+                : "No se pudo completar la consulta. Puedes consultar el CV y los perfiles.",
+          },
+        ]);
+    } finally {
+      if (this.chatRequest === controller) this.busy.set(false);
+    }
+  }
+}

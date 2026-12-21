@@ -1,0 +1,67 @@
+// Centralizo las referencias para mantener los enlaces consistentes.
+export const technologyLinks: Record<string, string> = {
+  Gmail: "https://support.google.com/mail/",
+  Outlook: "https://support.microsoft.com/outlook",
+  "Microsoft Graph":
+    "https://learn.microsoft.com/en-us/graph/api/user-sendmail",
+  MailKit: "https://github.com/jstedfast/MailKit",
+  AngularJS: "https://docs.angularjs.org/guide",
+  "Angular 11+": "https://angular.dev/reference/versions",
+  ".NET 2.0": "https://dotnet.microsoft.com/en-us/download/dotnet/2.0",
+  ".NET Framework 4":
+    "https://dotnet.microsoft.com/en-us/download/dotnet-framework/net40",
+  ".NET Core": "https://learn.microsoft.com/en-us/dotnet/core/introduction",
+  PHP: "https://www.php.net/docs.php",
+  MySQL: "https://dev.mysql.com/doc/",
+  Bootstrap: "https://getbootstrap.com/docs/",
+  jQuery: "https://api.jquery.com/",
+  Ionic: "https://ionicframework.com/docs",
+  Cordova: "https://cordova.apache.org/docs/en/latest/",
+  ReportLab: "https://docs.reportlab.com/",
+  PyMuPDF: "https://pymupdf.readthedocs.io/en/latest/",
+  Git: "https://git-scm.com/doc",
+  GitHub: "https://docs.github.com/",
+  Excel: "https://support.microsoft.com/excel",
+  Angular: "https://angular.dev/overview",
+  "Angular 22": "https://angular.dev/installation",
+  TypeScript: "https://www.typescriptlang.org/docs/",
+  RxJS: "https://rxjs.dev/guide/overview",
+  Signals: "https://angular.dev/guide/signals",
+  "Angular Material": "https://material.angular.dev/",
+  PrimeNG: "https://primeng.dev/",
+  "Tailwind CSS": "https://tailwindcss.com/docs",
+  ".NET": "https://learn.microsoft.com/en-us/dotnet/",
+  ".NET 10": "https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
+  "C#": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+  "C# / .NET": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+  "ASP.NET Core":
+    "https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-10.0",
+  "ASP.NET MVC":
+    "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-10.0",
+  "Entity Framework Core": "https://learn.microsoft.com/en-us/ef/core/",
+  "SQL Server":
+    "https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server",
+  "T-SQL": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference",
+  "SQL Server Agent":
+    "https://learn.microsoft.com/en-us/ssms/agent/sql-server-agent",
+  Teradata: "https://www.teradata.com/platform/workloads/data-warehouses",
+  "Data Warehouse":
+    "https://www.teradata.com/platform/workloads/data-warehouses",
+  SSIS: "https://learn.microsoft.com/en-us/sql/integration-services/sql-server-integration-services",
+  "SSIS / DTSX":
+    "https://learn.microsoft.com/en-us/sql/integration-services/sql-server-integration-services",
+  "Microsoft Azure": "https://learn.microsoft.com/en-us/azure/",
+  "Azure CLI": "https://learn.microsoft.com/en-us/cli/azure/",
+  Docker: "https://docs.docker.com/",
+  Python: "https://docs.python.org/3/",
+  PowerShell: "https://learn.microsoft.com/en-us/powershell/",
+  "OpenAI API": "https://developers.openai.com/api/docs/",
+  "Responses API":
+    "https://developers.openai.com/api/reference/resources/responses/",
+  Codex: "https://developers.openai.com/codex/",
+  Claude: "https://platform.claude.com/docs/",
+  "Web Audio": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+  Canvas: "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+  SVG: "https://developer.mozilla.org/en-US/docs/Web/SVG",
+  "PDF.js": "https://mozilla.github.io/pdf.js/",
+};

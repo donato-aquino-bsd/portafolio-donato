@@ -6,95 +6,13 @@ import {
   signal,
   OnDestroy,
 } from "@angular/core";
-import { PortfolioI18n } from "./i18n";
+import { PortfolioI18n } from "../shared/i18n";
 
 /** Captura breve y cancelable. La transcripción siempre se revisa antes de enviarse. */
 @Component({
   selector: "portfolio-voice-input",
   standalone: true,
-  template: ` <div
-    class="voice-input"
-    [class.listening]="state() === 'listening'"
-    (keydown.escape)="dismiss($event)"
-    (mouseenter)="helpVisible.set(true)"
-    (mouseleave)="helpVisible.set(false)"
-    (focusout)="onFocusOut($event)"
-  >
-    <button
-      type="button"
-      class="voice-trigger"
-      (click)="onClick($event)"
-      (pointerdown)="onPointerDown($event)"
-      (pointerup)="onPointerUp($event)"
-      (pointercancel)="onPointerCancel($event)"
-      (lostpointercapture)="onPointerCancel($event)"
-      (contextmenu)="$event.preventDefault()"
-      (focus)="helpVisible.set(true)"
-      [disabled]="disabled() || state() === 'transcribing'"
-      [attr.aria-pressed]="state() === 'listening'"
-      [attr.aria-describedby]="
-        helpVisible() && state() === 'idle' && !notice()
-          ? 'voice-input-help'
-          : null
-      "
-      [attr.title]="
-        t(
-          state() === 'listening'
-            ? 'Terminar y transcribir'
-            : 'Hablar mi consulta'
-        )
-      "
-      [attr.aria-label]="
-        t(
-          state() === 'listening'
-            ? 'Terminar y transcribir'
-            : 'Hablar mi consulta'
-        )
-      "
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="9" y="2" width="6" height="13" rx="3" />
-        <path d="M6 10v2a6 6 0 0 0 12 0v-2M12 18v4M8 22h8" />
-      </svg>
-    </button>
-    @if (state() !== "idle" || notice()) {
-      <div class="voice-bubble voice-feedback">
-        <span role="status" aria-live="polite">
-          @if (state() === "listening") {
-            <span class="mic-waves" aria-hidden="true">▂ ▆ ▃ █ ▃ ▆ ▂</span>
-          }
-          {{ t(status()) }}
-          @if (state() === "listening") {
-            {{ seconds() }} s / 60 s
-          }
-        </span>
-        <button
-          type="button"
-          (click)="cancel()"
-          [attr.title]="t('Cerrar aviso y cancelar grabación')"
-          [attr.aria-label]="t('Cerrar aviso y cancelar grabación')"
-        >
-          ×
-        </button>
-      </div>
-    }
-    @if (helpVisible() && state() === "idle" && !notice()) {
-      <div class="voice-bubble">
-        <span id="voice-input-help" role="tooltip">{{
-          t(
-            "Mantén pulsado y suelta, o toca para iniciar y terminar. También puedes pulsar Enviar para transcribir."
-          )
-        }}</span>
-        <button
-          type="button"
-          (click)="helpVisible.set(false)"
-          [attr.aria-label]="t('Cerrar')"
-        >
-          ×
-        </button>
-      </div>
-    }
-  </div>`,
+  templateUrl: "./voice-input.html",
   styleUrl: "./voice-input.css",
 })
 export class VoiceInput implements OnDestroy {
