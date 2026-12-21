@@ -25,7 +25,7 @@ sealed class Fake : HttpMessageHandler, IHttpClientFactory {
         var payload = await request.Content!.ReadAsStringAsync(ct);
         var search = ++Count == 2;
         if (search) {
-            if (payload.Contains("TEST_") || payload.Contains("Donato") || !payload.Contains("web_search") ||
+            if (payload.Contains("TEST_") || payload.Contains("Donato") || !payload.Contains("web_search") || payload.Contains("\"filters\"") ||
                 JsonDocument.Parse(payload).RootElement.GetProperty("input").GetString() != "Angular latest version") throw new Exception("Search isolation");
             if (Kind == "failed") return new(System.Net.HttpStatusCode.ServiceUnavailable);
         } else if (!payload.Contains("TEST_HISTORY") || !payload.Contains("Interfaces con Angular") || payload.Contains("web_search"))
