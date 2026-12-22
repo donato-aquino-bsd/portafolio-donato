@@ -261,7 +261,23 @@
       <strong>{{ t("Resumen de tu consulta") }}</strong>
       <p>{{ t(topicLabel()) }}</p>
       <p>{{ selectedLabels() || t("Sin tecnologías seleccionadas") }}</p>
-      <p>{{ files().length }} {{ t("archivos adjuntos") }}</p>
+      @if (scope.trim()) {
+        <p>{{ t("Alcance o plazo aproximado") }} · {{ scope }}</p>
+      }
+      @if (message.trim()) {
+        <details class="message-preview">
+          <summary>{{ t("Tu mensaje") }}</summary>
+          <p>{{ message }}</p>
+          <button type="button" (click)="go(1)">
+            {{ t("Ir al mensaje") }}
+          </button>
+        </details>
+      }
+      @for (file of files(); track $index) {
+        <p class="review-file">
+          <span aria-hidden="true">▤</span> {{ file.name }}
+        </p>
+      }
       <button type="button" (click)="go(0)">
         {{ t("Editar selección") }}
       </button>

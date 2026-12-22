@@ -1,7 +1,7 @@
 <a class="skip" href="#contenido">{{ t("Saltar al contenido") }}</a>
 <div class="code-atmosphere" aria-hidden="true" portfolioAtmosphere></div>
 <div class="site-header">
-  <header class="topbar shell">
+  <header class="topbar shell" (keydown)="menuKey($event)">
     <a
       class="wordmark"
       href="#inicio"
@@ -14,7 +14,6 @@
       class="site-navigation"
       [class.is-open]="menuOpen()"
       [attr.aria-label]="t('Navegación principal')"
-      (keydown.escape)="closeMenu(true)"
     >
       <span class="mobile-nav-caption">{{ t("EXPLORA MI TRABAJO") }}</span>
       <a href="#proyectos" (click)="closeMenu()"
@@ -169,6 +168,11 @@
     class="section contact-section shell"
     portfolioContact
   ></section>
+  <span id="robot-move-help" class="visually-hidden">{{
+    t(
+      "Arrastra el robot para moverlo. Con teclado usa las flechas; Inicio restaura su posición."
+    )
+  }}</span>
 </main>
 <footer class="shell">
   <span>© {{ year }} Donato Aquino Barrios</span
@@ -176,11 +180,6 @@
   ><a href="#inicio">{{ t("Volver arriba ↑") }}</a>
 </footer>
 
-<span id="robot-move-help" class="visually-hidden">{{
-  t(
-    "Arrastra el robot para moverlo. Con teclado usa las flechas; Inicio restaura su posición."
-  )
-}}</span>
 @if (!demo() && !media() && !reference()) {
   <button
     class="assistant-fab"
@@ -247,7 +246,7 @@
       (click)="$event.stopPropagation()"
       (keydown)="dialogKeydown($event)"
     >
-      <header>
+      <header role="presentation">
         <div>
           <span class="tiny-label">{{ t("EXPERIENCIA Y REFERENCIAS") }}</span>
           <h2 id="reference-title">{{ t(entry.name) }}</h2>
@@ -384,7 +383,7 @@
       (click)="$event.stopPropagation()"
       (keydown)="dialogKeydown($event)"
     >
-      <header>
+      <header role="presentation">
         <div>
           <span class="tiny-label">{{
             t("DOCUMENTOS Y MATERIAL PROFESIONAL")
@@ -412,6 +411,17 @@
             />
           </div>
         }
+        @if (asset.kind === "pdf") {
+          <button class="cv-mode" type="button" (click)="setCvText(!cvText())">
+            {{
+              cvFailed()
+                ? t("Reintentar PDF")
+                : cvText()
+                  ? t("Ver PDF")
+                  : t("Leer como texto")
+            }}
+          </button>
+        }
         <button type="button" (click)="toggleMediaFullscreen()">
           {{ t("Pantalla completa") }}
         </button>
@@ -426,7 +436,44 @@
         @switch (asset.kind) {
           @case ("pdf") {
             @for (pdfUrl of [asset.url]; track pdfUrl) {
-              <portfolio-pdf [url]="pdfUrl" />
+              @if (cvText()) {
+                <article
+                  class="cv-reading"
+                  tabindex="0"
+                  dir="ltr"
+                  [attr.lang]="cvLocale()"
+                  aria-labelledby="media-title"
+                >
+                  @if (cvFailed()) {
+                    <p role="status" [attr.lang]="i18n.language()" dir="auto">
+                      {{
+                        t(
+                          "El PDF no se pudo mostrar. Aquí tienes el CV en formato de texto."
+                        )
+                      }}
+                    </p>
+                  }
+                  <h3>Donato Aquino Barrios</h3>
+                  @for (block of cvBlocks(); track $index) {
+                    @switch (block.kind) {
+                      @case ("heading") {
+                        <h4>{{ block.text }}</h4>
+                      }
+                      @case ("title") {
+                        <strong>{{ block.text }}</strong>
+                      }
+                      @default {
+                        <p>{{ block.text }}</p>
+                      }
+                    }
+                  }
+                </article>
+              } @else {
+                <portfolio-pdf
+                  [url]="pdfUrl"
+                  (unavailable)="setCvText(true, true)"
+                />
+              }
             }
           }
           @case ("image") {
@@ -443,10 +490,10 @@
           }
         }
       </div>
-      @if (asset.kind !== "image" || mediaNotice()) {
-        <p class="media-help">
+      @if ((!cvText() && asset.kind !== "image") || mediaNotice()) {
+        <p class="media-help" [class.has-notice]="mediaNotice()">
           {{
-            mediaNotice() ||
+            (mediaNotice() && t(mediaNotice())) ||
               t(
                 "Si tu navegador no muestra el archivo, puedes abrirlo aparte o descargarlo. En documentos PDF, utiliza las flechas y el zoom; puedes desplazar la página con el dedo."
               )
@@ -471,7 +518,7 @@
       (click)="$event.stopPropagation()"
       (keydown)="dialogKeydown($event)"
     >
-      <header>
+      <header role="presentation">
         <div class="assistant-identity">
           <span class="ai-avatar" aria-hidden="true">⌘</span>
           <div>
@@ -533,6 +580,39 @@
                   {{ message.text }}
                 }
               </p>
+              @if (
+                message.mode === "professional-contact" ||
+                message.mode === "openai"
+              ) {
+                <div class="answer-actions">
+                  @if (message.mode === "professional-contact") {
+                    @if (message.whatsapp) {
+                      <a
+                        class="chat-whatsapp"
+                        [href]="message.whatsapp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{{ t("Abrir WhatsApp") }} ↗</a
+                      >
+                    }
+                    @if (message.mail) {
+                      <a [href]="message.mail"
+                        >{{ t("Correo electrónico") }} ↗</a
+                      >
+                    }
+                  } @else {
+                    <button type="button" (click)="followAnswer('cv')">
+                      {{ t("Ver CV") }}
+                    </button>
+                    <button type="button" (click)="followAnswer('experiencia')">
+                      {{ t("Ver experiencia") }}
+                    </button>
+                  }
+                  <button type="button" (click)="followAnswer('contacto')">
+                    {{ t("Ir al formulario") }}
+                  </button>
+                </div>
+              }
               @if (message.source) {
                 <span class="source-line"
                   >{{ t("Fuente:") }} {{ t(message.source) }}</span
@@ -730,7 +810,7 @@
         }
         <form class="assistant-form" (ngSubmit)="askAssistant()">
           <label for="question">{{
-            t("¿Qué te gustaría conocer sobre mi experiencia?")
+            t("Pregunta por mi experiencia o por programación")
           }}</label>
           <div>
             <div
@@ -755,7 +835,7 @@
                 maxlength="500"
                 [(ngModel)]="question"
                 [disabled]="voiceInputActive()"
-                [placeholder]="t('Escribe tu pregunta sobre mi experiencia…')"
+                [placeholder]="t('Escribe tu pregunta…')"
                 required
               />
               @if (questionHints() && questionSuggestions().length) {

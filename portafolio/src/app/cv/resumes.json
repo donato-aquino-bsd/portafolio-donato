@@ -1,0 +1,532 @@
+{
+  "es": {
+    "sha256": "a8e596fee3708a18b8a556e60a3b9f08a6c0c82fc5d23dcafbbbbfac0b6f56cf",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Desarrollador Full Stack | Angular, .NET / MVC y SQL"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Trabajo remoto / home office"
+      },
+      {
+        "kind": "heading",
+        "text": "PERFIL PROFESIONAL"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollador Full Stack con más de cinco años de experiencia en Angular y SQL. .NET / MVC, Teradata, Data Warehouse, Azure e integración de IA. Aproximadamente dos años de IA aplicada, a nivel intermedio. Codex e incorporación de Claude. Español nativo; inglés de lectura intermedia, sin dominio conversacional. Trabajo actualmente en remoto / home office y busco oportunidades remotas."
+      },
+      {
+        "kind": "heading",
+        "text": "EXPERIENCIA PROFESIONAL"
+      },
+      {
+        "kind": "title",
+        "text": "BSD Enterprise | Analista SQL / Full Stack Developer"
+      },
+      {
+        "kind": "title",
+        "text": "Septiembre de 2019 - Actualidad | Remoto"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollo y mantenimiento de sistemas empresariales con Angular y .NET Core, APIs REST y servicios web."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Diseño de procesos ETL con DTSX / SSIS e integración de datos para entornos Data Warehouse."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Administración de DWH, optimización de consultas SQL y monitoreo de procesos automáticos con SQL Server Agent."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollo de dashboards, análisis de incidencias y participación en despliegues y mantenimiento de ambientes."
+      },
+      {
+        "kind": "title",
+        "text": "Desarrollador de software independiente"
+      },
+      {
+        "kind": "title",
+        "text": "2024 - Actualidad (inicio aproximado) | Remoto"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollo de plataformas de comercio electrónico: catálogos, variantes de productos, promociones, pedidos y administración."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Construcción de portales con registro de usuarios, perfiles, roles y permisos, gestión de equipos, capacitación y reportes."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Integración de frontend Angular, APIs .NET y bases SQL; importación, exportación y sincronización de información."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollo de servicios programados con seguimiento de progreso, reintentos y prevención de duplicados."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollo y prueba de asistentes con IA e interpretación de texto, audio e imágenes; documentación, respaldos y recuperación."
+      },
+      {
+        "kind": "title",
+        "text": "Xalapa Systems | Full Stack Developer"
+      },
+      {
+        "kind": "title",
+        "text": "Enero de 2016 - Agosto de 2019 (meses aproximados)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Desarrollo web y móvil híbrido con PHP, MySQL, Bootstrap y jQuery."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Gestión de datos, backend e integración de funcionalidades web."
+      },
+      {
+        "kind": "heading",
+        "text": "ESPECIALIDADES"
+      },
+      {
+        "kind": "title",
+        "text": "Frontend"
+      },
+      {
+        "kind": "paragraph",
+        "text": "AngularJS; Angular desde 11, actualmente 22. TypeScript, RxJS, Signals, Angular Material, PrimeNG, Tailwind CSS, HTML5, CSS3, SCSS, Bootstrap, JavaScript y jQuery."
+      },
+      {
+        "kind": "title",
+        "text": "Backend y MVC"
+      },
+      {
+        "kind": "paragraph",
+        "text": "C#, .NET desde 2.0, .NET Framework 4+, .NET Core / .NET 10, ASP.NET MVC, Entity Framework Core, Node.js, PHP, APIs REST y servicios web."
+      },
+      {
+        "kind": "title",
+        "text": "Datos y DWH"
+      },
+      {
+        "kind": "paragraph",
+        "text": "SQL Server, T-SQL, Teradata, MySQL y PostgreSQL; modelado, consultas, procedimientos almacenados, vistas, índices y optimización."
+      },
+      {
+        "kind": "title",
+        "text": "Integración de datos"
+      },
+      {
+        "kind": "paragraph",
+        "text": "ETL con SSIS y paquetes DTSX; Data Warehouse, SQL Server Agent, integración, transformación y calidad de información."
+      },
+      {
+        "kind": "title",
+        "text": "IA y automatización"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Codex; incorporación de Claude. Asistentes con instrucciones, bases de conocimiento, contexto e interpretación de texto, imágenes y audio mediante API."
+      },
+      {
+        "kind": "heading",
+        "text": "IA E INTEGRACIÓN"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Diseño e integración de asistentes mediante APIs: instrucciones, conocimiento, contexto conversacional y voz."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Procesamiento de texto, audio e imágenes; análisis de errores y validación de resultados."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Automatización de procesos y servicios programados, con estados, avance, reintentos y prevención de duplicados."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Uso de Codex e incorporación de Claude en análisis, implementación, pruebas y documentación, con revisión técnica de las entregas."
+      },
+      {
+        "kind": "heading",
+        "text": "PRÁCTICAS DE INGENIERÍA"
+      },
+      {
+        "kind": "paragraph",
+        "text": "MVC: separación de responsabilidades, servicios, lógica de negocio y acceso a datos."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Consultas SQL acotadas por ID y fecha, paginación, revisión de índices y calidad de datos."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Interfaces responsivas y accesibles; SVG, Canvas, Web Audio, internacionalización y controles táctiles."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Git / GitHub, CI/CD y despliegues DEV / QA / PROD; incidencias, pruebas y mantenimiento."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Respaldos verificados, documentación de recuperación e integración y sincronización de registros."
+      },
+      {
+        "kind": "heading",
+        "text": "FORMACIÓN"
+      },
+      {
+        "kind": "title",
+        "text": "Ingeniería en Sistemas Computacionales Titulado. Instituto Tecnológico Superior de Xalapa, Veracruz, México."
+      },
+      {
+        "kind": "heading",
+        "text": "COLABORACIÓN, CONTENIDO Y DOCUMENTOS"
+      },
+      {
+        "kind": "title",
+        "text": "Colaboración. Slack, Linear, comunicación de avances, organización y seguimiento de tareas e incidencias."
+      },
+      {
+        "kind": "title",
+        "text": "Contenido digital. Generación y edición de imágenes y videos con herramientas de IA; preparación de recursos visuales."
+      },
+      {
+        "kind": "title",
+        "text": "Documentos y datos. Excel, Python, ReportLab y PyMuPDF; generación y revisión de PDF, visores PDF.js y respaldos en Google Drive."
+      },
+      {
+        "kind": "heading",
+        "text": "HERRAMIENTAS"
+      },
+      {
+        "kind": "title",
+        "text": "Interfaces"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Reactive Forms, Routing, Lazy Loading y Chart.js. Conocimientos de React.js y Svelte."
+      },
+      {
+        "kind": "title",
+        "text": "Desarrollo móvil"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Ionic y Cordova para desarrollo híbrido e integración con servicios backend."
+      },
+      {
+        "kind": "title",
+        "text": "Entornos y entrega"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Git, GitHub, GitHub Desktop, Azure DevOps, CI/CD, IIS, Docker, Windows / Linux. Azure: aplicaciones, APIs, máquinas virtuales, contenedores, portal, CLI, monitoreo y respaldos."
+      },
+      {
+        "kind": "title",
+        "text": "Herramientas"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Visual Studio, VS Code, SSMS, Postman, npm, Angular CLI, PowerShell, Python y Excel."
+      },
+      {
+        "kind": "title",
+        "text": "Integración de IA"
+      },
+      {
+        "kind": "paragraph",
+        "text": "OpenAI API, Responses API, voz generada, instrucciones, conocimiento y contexto. Firebase como servicio complementario."
+      },
+      {
+        "kind": "title",
+        "text": "Servicios de correo"
+      },
+      {
+        "kind": "paragraph",
+        "text": "SMTP, MailKit, Gmail / Outlook, Microsoft Graph, HTML / CSS, Reply-To, adjuntos y seguimiento de envíos."
+      },
+      {
+        "kind": "title",
+        "text": "Idiomas"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Español nativo. Inglés de lectura intermedia, sin dominio conversacional."
+      }
+    ]
+  },
+  "en": {
+    "sha256": "e3079fe31ae6ef7229a2225fa4d11450014e69380fb2a0a839fd6081547d3809",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Full Stack Developer | Angular, .NET / MVC and SQL"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Remote / home office"
+      },
+      {
+        "kind": "heading",
+        "text": "PROFESSIONAL PROFILE"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Full Stack developer with more than five years of experience in Angular and SQL. .NET / MVC, Teradata, Data Warehouse, Azure and AI integration. Approximately two years of applied AI experience at an intermediate level. Codex; incorporating Claude. Native Spanish; intermediate English reading, without conversational proficiency. Currently working remotely and seeking remote opportunities."
+      },
+      {
+        "kind": "heading",
+        "text": "PROFESSIONAL EXPERIENCE"
+      },
+      {
+        "kind": "title",
+        "text": "BSD Enterprise | SQL Analyst / Full Stack Developer"
+      },
+      {
+        "kind": "title",
+        "text": "September 2019 - Present | Remote"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Development and maintenance of business systems using Angular and .NET Core, REST APIs and web services."
+      },
+      {
+        "kind": "paragraph",
+        "text": "ETL process design using DTSX / SSIS and data integration for Data Warehouse environments."
+      },
+      {
+        "kind": "paragraph",
+        "text": "DWH administration, SQL query optimization and automated process monitoring with SQL Server Agent."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Dashboard development, incident analysis, and participation in deployments and environment maintenance."
+      },
+      {
+        "kind": "title",
+        "text": "Independent Software Developer"
+      },
+      {
+        "kind": "title",
+        "text": "2024 - Present (approximate start) | Remote"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Development of e-commerce platforms: catalogs, product variants, promotions, orders and administration."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Development of portals with user registration, profiles, roles and permissions, team management, training and reports."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Integration of Angular frontends, .NET APIs and SQL databases; data import, export and synchronization."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Development of scheduled services with progress tracking, retries and duplicate prevention."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Development and testing of AI assistants with text, audio and image interpretation; documentation, backups and recovery."
+      },
+      {
+        "kind": "title",
+        "text": "Xalapa Systems | Full Stack Developer"
+      },
+      {
+        "kind": "title",
+        "text": "January 2016 - August 2019 (approximate months)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Web and hybrid mobile development using PHP, MySQL, Bootstrap and jQuery."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Data management, backend development and integration of web functionality."
+      },
+      {
+        "kind": "heading",
+        "text": "SPECIALTIES"
+      },
+      {
+        "kind": "title",
+        "text": "Frontend"
+      },
+      {
+        "kind": "paragraph",
+        "text": "AngularJS; Angular from 11, currently 22. TypeScript, RxJS, Signals, Angular Material, PrimeNG, Tailwind CSS, HTML5, CSS3, SCSS, Bootstrap, JavaScript and jQuery."
+      },
+      {
+        "kind": "title",
+        "text": "Backend and MVC"
+      },
+      {
+        "kind": "paragraph",
+        "text": "C#, .NET from 2.0, .NET Framework 4+, .NET Core / .NET 10, ASP.NET MVC, Entity Framework Core, Node.js, PHP, REST APIs and web services."
+      },
+      {
+        "kind": "title",
+        "text": "Data and DWH"
+      },
+      {
+        "kind": "paragraph",
+        "text": "SQL Server, T-SQL, Teradata, MySQL and PostgreSQL; modeling, queries, stored procedures, views, indexes and optimization."
+      },
+      {
+        "kind": "title",
+        "text": "Data integration"
+      },
+      {
+        "kind": "paragraph",
+        "text": "ETL using SSIS and DTSX packages; Data Warehouse, SQL Server Agent, integration, transformation and data quality."
+      },
+      {
+        "kind": "title",
+        "text": "AI and automation"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Codex; incorporating Claude. Assistants with instructions, knowledge bases, context and interpretation of text, images and audio through APIs."
+      },
+      {
+        "kind": "heading",
+        "text": "AI AND INTEGRATION"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Design and integration of API-based assistants: instructions, knowledge, conversational context and voice."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Text, audio and image processing; error analysis and result validation."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Process automation and scheduled services with states, progress tracking, retries and duplicate prevention."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Codex and incorporation of Claude into analysis, implementation, testing and documentation, with technical review of deliverables."
+      },
+      {
+        "kind": "heading",
+        "text": "ENGINEERING PRACTICES"
+      },
+      {
+        "kind": "paragraph",
+        "text": "MVC: separation of responsibilities, services, business logic and data access."
+      },
+      {
+        "kind": "paragraph",
+        "text": "SQL queries scoped by ID and date, pagination, index reviews and data quality."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Responsive, accessible interfaces; SVG, Canvas, Web Audio, internationalization and touch controls."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Git / GitHub, CI/CD and DEV / QA / PROD deployments; incidents, testing and maintenance."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Verified backups, recovery documentation, and record integration and synchronization."
+      },
+      {
+        "kind": "heading",
+        "text": "EDUCATION"
+      },
+      {
+        "kind": "title",
+        "text": "Computer Systems Engineering Degree completed. Instituto Tecnológico Superior de Xalapa, Veracruz, Mexico."
+      },
+      {
+        "kind": "heading",
+        "text": "COLLABORATION, CONTENT AND DOCUMENTS"
+      },
+      {
+        "kind": "title",
+        "text": "Collaboration. Slack, Linear, progress communication, organization and task and incident tracking."
+      },
+      {
+        "kind": "title",
+        "text": "Digital content. Image and video generation and editing with AI tools; preparation of visual assets."
+      },
+      {
+        "kind": "title",
+        "text": "Documents and data. Excel, Python, ReportLab and PyMuPDF; PDF generation and review, PDF.js viewers and Google Drive backups."
+      },
+      {
+        "kind": "heading",
+        "text": "TOOLS"
+      },
+      {
+        "kind": "title",
+        "text": "Interfaces"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Reactive Forms, Routing, Lazy Loading and Chart.js. Knowledge of React.js and Svelte."
+      },
+      {
+        "kind": "title",
+        "text": "Mobile development"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Ionic and Cordova for hybrid development and backend service integration."
+      },
+      {
+        "kind": "title",
+        "text": "Environments and delivery"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Git, GitHub, GitHub Desktop, Azure DevOps, CI/CD, IIS, Docker, Windows / Linux. Azure: applications, APIs, virtual machines, containers, portal, CLI, monitoring and backups."
+      },
+      {
+        "kind": "title",
+        "text": "Development tools"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Visual Studio, VS Code, SSMS, Postman, npm, Angular CLI, PowerShell, Python and Excel."
+      },
+      {
+        "kind": "title",
+        "text": "AI integration"
+      },
+      {
+        "kind": "paragraph",
+        "text": "OpenAI API, Responses API, generated voice, instructions, knowledge and context. Firebase as a complementary service."
+      },
+      {
+        "kind": "title",
+        "text": "Email services"
+      },
+      {
+        "kind": "paragraph",
+        "text": "SMTP, MailKit, Gmail / Outlook, Microsoft Graph, HTML / CSS, Reply-To, attachments and delivery status tracking."
+      },
+      {
+        "kind": "title",
+        "text": "Languages"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Native Spanish. Intermediate English reading, without conversational proficiency."
+      }
+    ]
+  }
+}

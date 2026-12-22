@@ -7,6 +7,7 @@ import {
   ViewChild,
   inject,
   signal,
+  output,
 } from "@angular/core";
 import { PortfolioI18n } from "../shared/i18n";
 import type {
@@ -43,7 +44,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   readonly total = signal(0);
   readonly zoom = signal(100);
   readonly busy = signal(true);
-  readonly error = signal("");
+  readonly unavailable = output<void>();
   readonly pageText = signal("");
   private closed = false;
   private document?: PDFDocumentProxy;
@@ -54,13 +55,12 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   private deadline?: number;
   private startDeadline() {
     clearTimeout(this.deadline);
-    this.deadline = window.setTimeout(() => {
-      this.error.set(
-        "El visor tardó demasiado o no es compatible con este navegador.",
-      );
-      this.busy.set(false);
-      this.dispose();
-    }, 20000);
+    this.deadline = window.setTimeout(() => this.fallback(), 12000);
+  }
+  private fallback() {
+    if (this.closed) return;
+    this.dispose();
+    this.unavailable.emit();
   }
   async ngAfterViewInit() {
     this.startDeadline();
@@ -90,18 +90,14 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
       });
       this.observer.observe(this.container.nativeElement);
     } catch {
-      if (!this.closed) {
-        clearTimeout(this.deadline);
-        this.error.set("No se pudo cargar el documento.");
-        this.busy.set(false);
-      }
+      this.fallback();
     }
   }
   private async render() {
     if (!this.document || this.closed) return;
     if (!this.busy()) this.startDeadline();
     this.busy.set(true);
-    this.error.set("");
+
     try {
       const page = await this.document.getPage(this.page());
       if (this.closed) return;
@@ -137,7 +133,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
         );
       this.container.nativeElement.scrollTop = 0;
     } catch {
-      if (!this.closed) this.error.set("No se pudo dibujar la página.");
+      this.fallback();
     } finally {
       clearTimeout(this.deadline);
       if (!this.closed) this.busy.set(false);

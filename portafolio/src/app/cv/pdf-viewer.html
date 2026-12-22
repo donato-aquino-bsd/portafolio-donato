@@ -76,15 +76,10 @@
     {{ total() ? t("Preparando página…") : t("Cargando CV…") }}
   </div>
 }
-@if (error()) {
-  <p class="pdf-status" role="alert">
-    {{ t(error()) }} {{ t("Puedes usar Abrir aparte o Descargar.") }}
-  </p>
-}
 <div
   #container
   class="pdf-scroll"
-  [style.visibility]="busy() || error() ? 'hidden' : 'visible'"
+  [style.visibility]="busy() ? 'hidden' : 'visible'"
   tabindex="0"
   [attr.aria-label]="t('Documento PDF; desplázate para recorrer la página')"
 >

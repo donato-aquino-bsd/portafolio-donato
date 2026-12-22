@@ -2,9 +2,15 @@ using System.Text.Json;
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = AppContext.BaseDirectory });
 var handler = new Fake();
 var assistant = new PortfolioAssistant(new ConfigurationBuilder().AddInMemoryCollection(
-    new Dictionary<string,string?> { ["PortfolioAi:ApiKey"] = new string('x', 25) }).Build(), handler, builder.Environment);
+    new Dictionary<string,string?> { ["PortfolioAi:ApiKey"] = new string('x', 25), ["PortfolioContact:WhatsApp"] = "+1 555 010 0100", ["PortfolioContact:RecipientEmail"] = "demo@example.com" }).Build(), handler, builder.Environment);
+var contact = JsonSerializer.SerializeToElement(await assistant.Answer(
+    new("¿Cómo contactar a Donato?", [], "es-MX"), default));
+if(handler.Count!=0 || contact.GetProperty("whatsapp").GetString() != "https://wa.me/15550100100"
+    || contact.GetProperty("mail").GetString() != "mailto:demo@example.com"
+    || contact.GetProperty("answer").GetString()!.Contains("https://")) throw new Exception("Contact actions");
+Console.WriteLine("Contact actions OK");
 foreach (var (kind,expected,count) in new[] {
-    ("outside","scope",1), ("technical","technical",1), ("profile","openai",1),
+    ("contact","professional-contact",1), ("outside","scope",1), ("technical","technical",1), ("profile","openai",1),
     ("private","privacy-policy",1), ("unsafe","scope",1), ("search","web",2), ("badlink","scope",2), ("failed","scope",2)
 }) {
     handler.Kind = kind;

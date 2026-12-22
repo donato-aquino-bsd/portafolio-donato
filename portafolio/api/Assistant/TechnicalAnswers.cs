@@ -106,8 +106,8 @@ sealed partial class PortfolioAssistant
                 return Save(copy.Privacy, "privacy-policy");
             if (kind == "outside")
                 return Save(copy.Scope, "scope");
-            if (kind == "contact" && IsContactQuestion(input.Question!) && ContactReply(input.Locale) is { } contact)
-                return Save(contact, "professional-contact");
+            if (kind == "contact")
+                return ContactReply(input.Locale);
             if (kind == "search")
             {
                 var terms = (result.GetProperty("keywords").GetString() ?? "")
@@ -128,7 +128,7 @@ sealed partial class PortfolioAssistant
                 Console.Error.WriteLine($"Documentation unverified ({terms.Length} approved terms)");
                 return Save(copy.Unverified, "scope");
             }
-            if (kind is "technical" or "profile" or "contact" && !string.IsNullOrWhiteSpace(answer))
+            if (kind is "technical" or "profile" && !string.IsNullOrWhiteSpace(answer))
                 return Save(answer.Length > 1800 ? answer[..1800] : answer, kind == "technical" ? "technical" : "openai");
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException) { }

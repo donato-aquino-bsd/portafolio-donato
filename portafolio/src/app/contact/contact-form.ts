@@ -169,6 +169,7 @@ export class ContactForm {
   go(step: number) {
     if (this.sending()) return;
     this.error.set("");
+    this.whatsappLink.set("");
     this.showStep(step);
   }
   chooseFiles(event: Event) {

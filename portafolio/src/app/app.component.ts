@@ -1,3 +1,4 @@
+import resumes from "./cv/resumes.json";
 import { AssistantViewport } from "./assistant/assistant-viewport";
 import { Waveform } from "./assistant/waveform";
 import { ContactSection } from "./contact/contact.component";
@@ -94,6 +95,31 @@ export class AppComponent {
   readonly menuOpen = signal(false);
   toggleMenu() {
     this.menuOpen.update((value) => !value);
+    if (this.menuOpen())
+      setTimeout(() =>
+        document
+          .querySelector<HTMLElement>(".site-navigation.is-open a")
+          ?.focus({ preventScroll: true }),
+      );
+  }
+  menuKey(event: KeyboardEvent) {
+    if (!this.menuOpen()) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      this.closeMenu(true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        ".site-navigation a, .menu-toggle",
+      ),
+    );
+    const current = items.indexOf(document.activeElement as HTMLElement);
+    event.preventDefault();
+    items[
+      (current + (event.shiftKey ? -1 : 1) + items.length) % items.length
+    ]?.focus();
   }
   closeMenu(restoreFocus = false) {
     this.menuOpen.set(false);
@@ -120,6 +146,23 @@ export class AppComponent {
   });
   officialLink(tag: string) {
     return technologyLinks[tag] ?? null;
+  }
+  readonly cvText = signal(false);
+  readonly cvFailed = signal(false);
+  readonly cvLocale = computed(() =>
+    this.media()?.url === this.cvSpanishUrl ? "es" : "en",
+  );
+  readonly cvBlocks = computed(() => resumes[this.cvLocale()].blocks);
+  setCvText(enabled: boolean, failed = false) {
+    this.cvFailed.set(failed);
+    this.cvText.set(enabled);
+    this.mediaNotice.set("");
+    if (enabled)
+      setTimeout(() =>
+        document
+          .querySelector<HTMLElement>(".cv-reading")
+          ?.focus({ preventScroll: true }),
+      );
   }
   readonly mediaNotice = signal("");
   readonly year = new Date().getFullYear();
@@ -164,6 +207,9 @@ export class AppComponent {
     {
       role: string;
       text: string;
+      mode?: string;
+      whatsapp?: string;
+      mail?: string;
       source?: string;
       answerId?: string;
       parts?: { text: string; url?: string }[];
@@ -286,6 +332,7 @@ export class AppComponent {
     this.lastTrigger = (event?.currentTarget ??
       document.activeElement) as HTMLElement;
     this.mediaNotice.set("");
+    this.setCvText(false);
     this.media.set(mediaAssets[id]);
     document.body.style.overflow = "hidden";
     setTimeout(() =>
@@ -316,13 +363,15 @@ export class AppComponent {
     this.reference.set(null);
     document.body.style.overflow = "";
     setTimeout(() => {
-      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      if (this.lastTrigger?.isConnected)
+        this.lastTrigger.focus({ preventScroll: true });
     });
   }
   changeCvLanguage(language: string) {
     if (this.media()?.kind !== "pdf" || !["es", "en"].includes(language))
       return;
     this.mediaNotice.set("");
+    this.cvFailed.set(false);
     this.media.set(mediaAssets[language === "es" ? "cvEs" : "cvEn"]);
   }
   closeMedia() {
@@ -331,7 +380,8 @@ export class AppComponent {
     if (document.fullscreenElement?.classList.contains("media-dialog"))
       void document.exitFullscreen().catch(() => {});
     setTimeout(() => {
-      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      if (this.lastTrigger?.isConnected)
+        this.lastTrigger.focus({ preventScroll: true });
       else document.querySelector<HTMLButtonElement>(".assistant-fab")?.focus();
     });
   }
@@ -382,7 +432,24 @@ export class AppComponent {
         ?.focus({ preventScroll: true }),
     );
   }
-  closeDemo() {
+  followAnswer(destination: "cv" | "contacto" | "experiencia") {
+    this.closeDemo(false);
+    if (destination === "cv") {
+      this.openMedia(this.primaryCvLanguage() === "es" ? "cvEs" : "cvEn");
+      return;
+    }
+    requestAnimationFrame(() => {
+      const section = document.getElementById(destination);
+      const target = section?.querySelector<HTMLElement>(
+        destination === "contacto" ? ".contact-form" : "h2",
+      );
+      if (!target) return;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  closeDemo(restoreFocus = true) {
     this.questionHints.set(false);
     this.stopAudio();
     this.assistantPanel.set(null);
@@ -391,8 +458,10 @@ export class AppComponent {
     this.waveform.suspend();
     this.demo.set(null);
     document.body.style.overflow = "";
+    if (!restoreFocus) return;
     setTimeout(() => {
-      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      if (this.lastTrigger?.isConnected)
+        this.lastTrigger.focus({ preventScroll: true });
       else document.querySelector<HTMLButtonElement>(".assistant-fab")?.focus();
     });
   }
@@ -415,8 +484,14 @@ export class AppComponent {
         "button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),audio[controls],[tabindex='0']",
       ),
     );
-    const first = controls[0],
-      last = controls[controls.length - 1];
+    const visible = controls.filter(
+      (el) =>
+        el.tabIndex >= 0 &&
+        el.getClientRects().length &&
+        getComputedStyle(el).visibility === "visible",
+    );
+    const first = visible[0],
+      last = visible.at(-1);
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last?.focus();
@@ -657,6 +732,9 @@ export class AppComponent {
         {
           role: "assistant",
           text: answer.answer,
+          mode: answer.mode,
+          whatsapp: answer.whatsapp,
+          mail: answer.mail,
           source: answer.source,
           parts: answer.parts,
           answerId: answer.answerId,

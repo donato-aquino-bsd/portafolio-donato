@@ -325,3 +325,38 @@
     animation: none !important;
   }
 }
+.answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.answer-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border: 1px solid #5885a6;
+  border-radius: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #e7f9ff;
+  background: #183d56;
+  cursor: pointer;
+  text-decoration: none;
+}
+.answer-actions .chat-whatsapp {
+  color: #cbffdf;
+  border-color: #59b790;
+  background: #0b493a;
+}
+.answer-actions :is(button, a):is(:hover, :focus-visible) {
+  outline: 2px solid #88ffe8;
+  outline-offset: 2px;
+}
+.contact-form,
+.experience-layout h2 {
+  scroll-margin-top: 8px;
+}

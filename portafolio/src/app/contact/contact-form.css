@@ -738,3 +738,32 @@
   background: #0a1e30;
   font-size: 14px;
 }
+.contact-summary {
+  overflow-wrap: anywhere;
+}
+.contact-summary .message-preview {
+  margin-block: 12px;
+  border-block: 1px solid #47677b;
+}
+.contact-summary .message-preview summary {
+  padding: 12px 0;
+  color: #abf6ed;
+  cursor: pointer;
+}
+.message-preview p {
+  white-space: pre-wrap;
+}
+.message-preview button {
+  margin-bottom: 12px;
+}
+.review-file span {
+  color: #88efe0;
+}
+@media (max-width: 600px) {
+  .channel-actions {
+    margin-right: 42px;
+  }
+  .channel-actions button {
+    padding-inline: 7px;
+  }
+}

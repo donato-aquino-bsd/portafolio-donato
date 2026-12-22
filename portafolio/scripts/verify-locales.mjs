@@ -83,7 +83,9 @@ const contactSource = fs.readFileSync(
   path.join(root, "src/app/contact/contact-form.ts"),
   "utf8",
 );
-for (const [, key] of contactSource.matchAll(/\.error\.set\(["']([^"']+)["']\)/g))
+for (const [, key] of contactSource.matchAll(
+  /\.error\.set\(["']([^"']+)["']\)/g,
+))
   assert.ok(
     Object.hasOwn(master, key),
     "Missing contact error translation: " + key,
@@ -169,3 +171,23 @@ console.log(
     publicCodeScopeVerified: true,
   }),
 );
+const { createHash } = await import("node:crypto");
+const resumes = JSON.parse(
+  fs.readFileSync(path.join(appDir, "cv/resumes.json"), "utf8"),
+);
+for (const [lang, suffix] of [
+  ["es", ""],
+  ["en", "_EN"],
+]) {
+  const bytes = fs.readFileSync(
+    path.join(
+      root,
+      "public/cv/CV_2027_Donato_Aquino_Barrios" + suffix + ".pdf",
+    ),
+  );
+  assert.equal(
+    resumes[lang].sha256,
+    createHash("sha256").update(bytes).digest("hex"),
+    "Regenerate the text CV using scripts/extract-cv.py",
+  );
+}

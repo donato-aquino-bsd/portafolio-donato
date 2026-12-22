@@ -497,5 +497,16 @@
   "Desarrollar.": "Розробляю.",
   "Conectar.": "Інтегрую.",
   "Resolver.": "Вирішую.",
-  "Tus datos": "Ваші дані"
+  "Tus datos": "Ваші дані",
+  "Leer como texto": "Читати як текст",
+  "Ver PDF": "Відкрити PDF",
+  "El PDF no se pudo mostrar. Aquí tienes el CV en formato de texto.": "Не вдалося відобразити PDF. Ось текстова версія резюме.",
+  "Abrir WhatsApp": "Відкрити WhatsApp",
+  "Ir al formulario": "До форми зв’язку",
+  "Ver CV": "Переглянути резюме",
+  "Correo electrónico": "Електронна пошта",
+  "Canales de contacto": "Способи зв’язку",
+  "Reintentar PDF": "Повторити спробу PDF",
+  "Escribe tu pregunta…": "Ваше запитання…",
+  "Pregunta por mi experiencia o por programación": "Запитайте про мій досвід чи програмування"
 }

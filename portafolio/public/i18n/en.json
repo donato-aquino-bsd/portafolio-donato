@@ -497,5 +497,16 @@
   "Desarrollar.": "Develop.",
   "Conectar.": "Connect.",
   "Resolver.": "Solve.",
-  "Tus datos": "Your details"
+  "Tus datos": "Your details",
+  "Leer como texto": "Read as text",
+  "Ver PDF": "View PDF",
+  "El PDF no se pudo mostrar. Aquí tienes el CV en formato de texto.": "The PDF could not be displayed. Here is the text version of the CV.",
+  "Abrir WhatsApp": "Open WhatsApp",
+  "Ir al formulario": "Go to contact form",
+  "Ver CV": "View CV",
+  "Correo electrónico": "Email",
+  "Canales de contacto": "Contact options",
+  "Reintentar PDF": "Retry PDF",
+  "Escribe tu pregunta…": "Ask a question…",
+  "Pregunta por mi experiencia o por programación": "Ask about my experience or programming"
 }

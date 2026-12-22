@@ -497,5 +497,16 @@
   "Desarrollar.": "أطوّر.",
   "Conectar.": "أربط.",
   "Resolver.": "أحلّ المشكلات.",
-  "Tus datos": "بياناتك"
+  "Tus datos": "بياناتك",
+  "Leer como texto": "قراءة كنص",
+  "Ver PDF": "عرض PDF",
+  "El PDF no se pudo mostrar. Aquí tienes el CV en formato de texto.": "تعذّر عرض ملف PDF. إليك السيرة الذاتية بصيغة نصية.",
+  "Abrir WhatsApp": "فتح واتساب",
+  "Ir al formulario": "الانتقال إلى نموذج التواصل",
+  "Ver CV": "عرض السيرة الذاتية",
+  "Correo electrónico": "البريد الإلكتروني",
+  "Canales de contacto": "وسائل التواصل",
+  "Reintentar PDF": "إعادة محاولة فتح PDF",
+  "Escribe tu pregunta…": "اكتب سؤالك…",
+  "Pregunta por mi experiencia o por programación": "اسأل عن خبرتي أو عن البرمجة"
 }
