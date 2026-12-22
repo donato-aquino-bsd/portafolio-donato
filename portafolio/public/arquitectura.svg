@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 470"><style>
-  .pulse, .packet, .result { opacity: 0 }
+  .pulse, .packet, .result, .leg { opacity: 0 }
   .sample { font: bold 15px monospace; stroke: none; }
   .mini { opacity: 0; font: bold 15px monospace; fill: #effaff; stroke: none }
   .save, .caption { opacity:0 }
@@ -14,7 +14,12 @@
     .api { animation-name: liftAPI }
     .data { animation-name: liftSQL }
     .packet { opacity:1 }
-    .direction { animation: inTransit 20s ease-in-out infinite }
+    .leg { animation: activeLeg 20s linear infinite }
+    .to-ui { animation-delay:-15s }
+    .from-ui { animation-delay:-10s }
+    .to-data { animation-delay:-5s }
+    .arrow { animation: travel 2.5s linear infinite }
+    .echo { animation-delay:-1.25s }
     .filename { animation: typeName 20s infinite }
     .filename-caret { animation: nameCaret 20s step-end infinite }
     .trail { animation-delay:.1s }
@@ -47,10 +52,17 @@
     16%,84% { transform:translateY(72px) }
   }
   @keyframes liftSQL { 0%,100% { transform:translateY(50px) } }
-  /* Each window starts at its plate centre, 76 units below the resting position. */
-  @keyframes inTransit {
-    0%,9.6%,16.8%,33.2%,41.2%,58.8%,66.8%,83.2%,90.4%,100% { opacity:0 }
-    10.4%,16%,34%,40.4%,59.6%,66%,84%,89.6% { opacity:1 }
+  /* Four five-second legs. Overlap both the handoff and the repeating arrows. */
+  @keyframes activeLeg {
+    0%,25%,100% { opacity:.5 }
+    1%,24% { opacity:1 }
+    26%,99% { opacity:0 }
+  }
+  @keyframes travel {
+    0% { transform:translateY(0) scale(.55); opacity:0 }
+    12% { transform:translateY(-12px) scale(1); opacity:1 }
+    50% { transform:translateY(-66px) scale(1); opacity:1 }
+    62%,100% { transform:translateY(-78px) scale(.55); opacity:0 }
   }
   @keyframes typeName {
     0%,42% { transform:translateX(0); animation-timing-function:steps(10) }
@@ -60,20 +72,24 @@
     0%,48.5%,100% { opacity:0 }
     42% { opacity:1 }
   }
+  /* Read from the plate below. Save from above, then settle at the same height. */
   @keyframes revealSQL {
-    0%,.5%,11.2%,88.8%,99.5%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    0%,.5%,11.2%,99.5%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    87.7% { opacity:0; transform:translateY(-66px) scale(.04) }
     3.2%,9.6%,90.4%,96.8% { opacity:1; transform:translateY(0) scale(1.12) }
     6.4%,93.6% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes revealAPI {
-    0%,15%,34.8%,65.2%,85%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    0%,15%,34.8%,85%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    64.1% { opacity:0; transform:translateY(-66px) scale(.04) }
     17.6%,33.2%,66.8%,82.4% { opacity:1; transform:translateY(0) scale(1.12) }
     25.4%,74.6% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes revealUI {
     0%,38.6%,61.4%,100% { opacity:0; transform:translateY(76px) scale(.04) }
-    41.2%,58.8% { opacity:1; transform:translateY(0) scale(1.12) }
-    50% { opacity:1; transform:translateY(-2px) scale(1.12) }
+    50% { opacity:0; transform:translateY(-66px) scale(.04) }
+    41.2%,48.3%,52.7%,58.8% { opacity:1; transform:translateY(0) scale(1.12) }
+    45%,55% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes transfer {
     0%,9.6%,90.4%,100% { transform:translate(29px,400px);color:#b79aff }
@@ -238,14 +254,37 @@
 <rect x="52" y="4" width="41" height="38" rx="6" fill="#204c57"/>
 <path d="M62 13h17l5 5v16H62z M67 13v7h10v-7 M67 34v-9h12v9" fill="none" stroke="#78ffec" stroke-width="2"/></g>
 </g></g>
-<!-- Share the packet timeline on the opposite rail (321 - 29). -->
-<g transform="translate(292 0)"><g class="packet"><g class="direction">
-  <circle r="13" fill="#071325" stroke="currentColor" stroke-width="1.5"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
-    <path class="read" d="M0 7V-7M-6 -1L0 -7L6 -1" stroke="#79f4e4"/>
-    <path class="save" d="M0 -7V7M-6 1L0 7L6 1" stroke="#ffc87e"/>
+<!-- Mirror the same upward sweep for writes on the right rail. -->
+<defs>
+  <g id="rail-arrow" stroke="currentColor">
+    <circle r="11" fill="#071325" stroke-width="1.5"/>
+    <path d="M0 6V-6M-5 -1L0 -6L5 -1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
   </g>
-</g></g></g>
+</defs>
+<g transform="translate(321 389) scale(1 1)" color="#79f4e4">
+  <g class="leg from-data">
+    <g class="arrow"><use href="#rail-arrow"/></g>
+    <g class="arrow echo"><use href="#rail-arrow"/></g>
+  </g>
+</g>
+<g transform="translate(321 284) scale(1 1)" color="#79f4e4">
+  <g class="leg to-ui">
+    <g class="arrow"><use href="#rail-arrow"/></g>
+    <g class="arrow echo"><use href="#rail-arrow"/></g>
+  </g>
+</g>
+<g transform="translate(321 206) scale(1 -1)" color="#ffc87e">
+  <g class="leg from-ui">
+    <g class="arrow"><use href="#rail-arrow"/></g>
+    <g class="arrow echo"><use href="#rail-arrow"/></g>
+  </g>
+</g>
+<g transform="translate(321 311) scale(1 -1)" color="#ffc87e">
+  <g class="leg to-data">
+    <g class="arrow"><use href="#rail-arrow"/></g>
+    <g class="arrow echo"><use href="#rail-arrow"/></g>
+  </g>
+</g>
 <g class="packet trail"><circle r="5" fill="currentColor" opacity=".6"/></g>
 <g class="packet">
   <circle r="16" fill="currentColor" opacity=".2"/>
