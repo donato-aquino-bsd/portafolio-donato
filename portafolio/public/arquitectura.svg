@@ -14,10 +14,9 @@
     .api { animation-name: liftAPI }
     .data { animation-name: liftSQL }
     .packet { opacity:1 }
-    .leg { animation: activeLeg 20s linear infinite }
-    .to-ui { animation-delay:-15s }
-    .from-ui { animation-delay:-10s }
-    .to-data { animation-delay:-5s }
+    /* Inherit the exact window timing without its translation or scale. */
+    .leg { animation: revealSQL 20s ease-in-out infinite; transform:none !important }
+    .leg.api-leg { animation-name: revealAPI }
     .arrow { animation: travel 2.5s linear infinite }
     .echo { animation-delay:-1.25s }
     .filename { animation: typeName 20s infinite }
@@ -52,17 +51,11 @@
     16%,84% { transform:translateY(72px) }
   }
   @keyframes liftSQL { 0%,100% { transform:translateY(50px) } }
-  /* Four five-second legs. Overlap both the handoff and the repeating arrows. */
-  @keyframes activeLeg {
-    0%,25%,100% { opacity:.5 }
-    1%,24% { opacity:1 }
-    26%,99% { opacity:0 }
-  }
   @keyframes travel {
     0% { transform:translateY(0) scale(.55); opacity:0 }
-    12% { transform:translateY(-12px) scale(1); opacity:1 }
-    50% { transform:translateY(-66px) scale(1); opacity:1 }
-    62%,100% { transform:translateY(-78px) scale(.55); opacity:0 }
+    12% { transform:translateY(-24px) scale(1); opacity:1 }
+    50% { transform:translateY(-116px) scale(1); opacity:1 }
+    62%,100% { transform:translateY(-140px) scale(.55); opacity:0 }
   }
   @keyframes typeName {
     0%,42% { transform:translateX(0); animation-timing-function:steps(13) }
@@ -261,26 +254,26 @@
     <path d="M0 6V-6M-5 -1L0 -6L5 -1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
   </g>
 </defs>
-<g transform="translate(321 389) scale(1 1)" color="#79f4e4">
-  <g class="leg from-data">
+<g class="read" transform="translate(321 384) scale(1 1)" color="#b79aff">
+  <g class="leg sql-leg">
     <g class="arrow"><use href="#rail-arrow"/></g>
     <g class="arrow echo"><use href="#rail-arrow"/></g>
   </g>
 </g>
-<g transform="translate(321 284) scale(1 1)" color="#79f4e4">
-  <g class="leg to-ui">
+<g class="read" transform="translate(321 284) scale(1 1)" color="#78b9ff">
+  <g class="leg api-leg">
     <g class="arrow"><use href="#rail-arrow"/></g>
     <g class="arrow echo"><use href="#rail-arrow"/></g>
   </g>
 </g>
-<g transform="translate(321 206) scale(1 -1)" color="#ffc87e">
-  <g class="leg from-ui">
+<g class="save" transform="translate(321 144) scale(1 -1)" color="#65f5e2">
+  <g class="leg api-leg">
     <g class="arrow"><use href="#rail-arrow"/></g>
     <g class="arrow echo"><use href="#rail-arrow"/></g>
   </g>
 </g>
-<g transform="translate(321 311) scale(1 -1)" color="#ffc87e">
-  <g class="leg to-data">
+<g class="save" transform="translate(321 244) scale(1 -1)" color="#78b9ff">
+  <g class="leg sql-leg">
     <g class="arrow"><use href="#rail-arrow"/></g>
     <g class="arrow echo"><use href="#rail-arrow"/></g>
   </g>
@@ -293,24 +286,22 @@
 </g>
 <g font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">
 <rect x="319" y="6" width="153" height="36" rx="18" fill="#122940" stroke="#50687c"/>
-<path class="read" d="M338 33V15m-7 7 7 -7 7 7" stroke="#79f4e4" stroke-width="2.5" fill="none"/>
-<path class="save" d="M338 15v18m-7 -7 7 7 7 -7" stroke="#ffc87e" stroke-width="2.5" fill="none"/>
 <g id="en" class="caption ">
-<text x="408" y="31" class="read" fill="#79f4e4">Read</text>
-<text x="408" y="31" class="save" fill="#ffc87e">Save</text></g>
+<text x="395.5" y="31" class="read" fill="#79f4e4">Read</text>
+<text x="395.5" y="31" class="save" fill="#ffc87e">Save</text></g>
 <g id="pt" class="caption ">
-<text x="408" y="31" class="read" fill="#79f4e4">Consulta</text>
-<text x="408" y="31" class="save" fill="#ffc87e">Gravação</text></g>
+<text x="395.5" y="31" class="read" fill="#79f4e4">Consulta</text>
+<text x="395.5" y="31" class="save" fill="#ffc87e">Gravação</text></g>
 <g id="ru" class="caption ">
-<text x="408" y="31" class="read" fill="#79f4e4">Чтение</text>
-<text x="408" y="31" class="save" fill="#ffc87e">Запись</text></g>
+<text x="395.5" y="31" class="read" fill="#79f4e4">Чтение</text>
+<text x="395.5" y="31" class="save" fill="#ffc87e">Запись</text></g>
 <g id="uk" class="caption ">
-<text x="408" y="31" class="read" fill="#79f4e4">Читання</text>
-<text x="408" y="31" class="save" fill="#ffc87e">Запис</text></g>
+<text x="395.5" y="31" class="read" fill="#79f4e4">Читання</text>
+<text x="395.5" y="31" class="save" fill="#ffc87e">Запис</text></g>
 <g id="ar" class="caption ">
-<text x="408" y="31" class="read" fill="#79f4e4">قراءة</text>
-<text x="408" y="31" class="save" fill="#ffc87e">حفظ</text></g>
+<text x="395.5" y="31" class="read" fill="#79f4e4">قراءة</text>
+<text x="395.5" y="31" class="save" fill="#ffc87e">حفظ</text></g>
 <g id="es" class="caption default">
-<text x="408" y="31" class="read" fill="#79f4e4">Consulta</text>
-<text x="408" y="31" class="save" fill="#ffc87e">Guardado</text></g>
+<text x="395.5" y="31" class="read" fill="#79f4e4">Consulta</text>
+<text x="395.5" y="31" class="save" fill="#ffc87e">Guardado</text></g>
 </g></svg>
