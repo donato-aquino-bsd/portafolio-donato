@@ -1,3 +1,4 @@
+import { AssistantViewport } from "./assistant/assistant-viewport";
 import { Waveform } from "./assistant/waveform";
 import { ContactSection } from "./contact/contact.component";
 import { ValuesSection } from "./portfolio/values.component";
@@ -36,6 +37,7 @@ import { VoiceInput } from "./assistant/voice-input";
   selector: "app-root",
   standalone: true,
   imports: [
+    AssistantViewport,
     ContactSection,
     ValuesSection,
     SkillsSection,
@@ -137,11 +139,6 @@ export class AppComponent {
   );
   readonly voice = signal("cedar");
   readonly speechRate = signal(1);
-  private readonly syncViewport = () =>
-    document.documentElement.style.setProperty(
-      "--assistant-vh",
-      (window.visualViewport?.height ?? window.innerHeight) + "px",
-    );
   readonly speechBusy = signal(false);
   readonly audioUrl = signal("");
   readonly audioNotice = signal("");
@@ -209,9 +206,6 @@ export class AppComponent {
         }
       });
     });
-    this.syncViewport();
-    window.visualViewport?.addEventListener("resize", this.syncViewport);
-    window.addEventListener("resize", this.syncViewport);
   }
   private savePreferences() {
     try {
@@ -284,8 +278,6 @@ export class AppComponent {
     this.waveform.releaseAudioGraph();
     this.waveform.close();
     this.chatRequest?.abort();
-    window.visualViewport?.removeEventListener("resize", this.syncViewport);
-    window.removeEventListener("resize", this.syncViewport);
   }
   // Guarda el disparador del modal para devolver el foco y mantiene las demostraciones separadas de los datos personales.
   openMedia(id: string, event?: Event) {
@@ -385,7 +377,9 @@ export class AppComponent {
       void this.playSpeech("portfolio-greeting");
     document.body.style.overflow = "hidden";
     setTimeout(() =>
-      document.querySelector<HTMLButtonElement>(".demo-dialog .close")?.focus(),
+      document
+        .querySelector<HTMLButtonElement>(".demo-dialog .close")
+        ?.focus({ preventScroll: true }),
     );
   }
   closeDemo() {
@@ -595,9 +589,10 @@ export class AppComponent {
   }
   suggestQuestion(text: string) {
     this.question = this.t(text);
+    this.questionHints.set(false);
     setTimeout(() => {
       const input = document.querySelector<HTMLInputElement>("#question");
-      input?.focus();
+      input?.focus({ preventScroll: true });
       const index = this.question.indexOf("…");
       if (index >= 0) input?.setSelectionRange(index, index + 1);
       this.questionHints.set(false);
@@ -606,7 +601,9 @@ export class AppComponent {
   receiveTranscript(text: string) {
     this.question = [this.question.trim(), text].filter(Boolean).join(" ");
     setTimeout(() =>
-      document.querySelector<HTMLInputElement>("#question")?.focus(),
+      document
+        .querySelector<HTMLInputElement>("#question")
+        ?.focus({ preventScroll: true }),
     );
   }
   async askAssistant() {
@@ -617,6 +614,12 @@ export class AppComponent {
     const text = this.question.trim();
     if (!text || text.length > 500 || this.busy() || this.voiceInputActive())
       return;
+    const field = document.querySelector<HTMLInputElement>("#question");
+    if (
+      document.activeElement === field &&
+      (navigator.maxTouchPoints > 0 || field?.closest(".keyboard-open"))
+    )
+      field?.blur();
     const history = this.conversation()
       .filter((row) => row.answerId !== "portfolio-greeting")
       .slice(-6)

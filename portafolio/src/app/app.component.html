@@ -18,7 +18,8 @@
     >
       <span class="mobile-nav-caption">{{ t("EXPLORA MI TRABAJO") }}</span>
       <a href="#proyectos" (click)="closeMenu()"
-        ><span class="nav-index" aria-hidden="true">01</span>{{ t("Especialidades")
+        ><span class="nav-index" aria-hidden="true">01</span
+        >{{ t("Especialidades")
         }}<span class="nav-arrow" aria-hidden="true">↗</span></a
       >
       <a href="#experiencia" (click)="closeMenu()"
@@ -233,7 +234,11 @@
 }
 
 @if (reference(); as entry) {
-  <div class="dialog-backdrop reference-backdrop" (click)="closeReference()">
+  <div
+    class="dialog-backdrop reference-backdrop"
+    assistantViewport
+    (click)="closeReference()"
+  >
     <section
       class="media-dialog reference-dialog"
       role="dialog"
@@ -453,7 +458,11 @@
 }
 
 @if (demo()) {
-  <div class="dialog-backdrop assistant-backdrop" (click)="closeDemo()">
+  <div
+    class="dialog-backdrop assistant-backdrop"
+    assistantViewport
+    (click)="closeDemo()"
+  >
     <section
       class="demo-dialog assistant-dialog"
       role="dialog"
@@ -730,6 +739,7 @@
             >
               <input
                 id="question"
+                enterkeyhint="send"
                 role="combobox"
                 autocomplete="off"
                 aria-autocomplete="list"
@@ -751,6 +761,7 @@
               @if (questionHints() && questionSuggestions().length) {
                 <div
                   class="question-menu"
+                  (mousedown)="$event.preventDefault()"
                   (keydown.escape)="
                     questionHints.set(false); $event.stopPropagation()
                   "
@@ -795,6 +806,7 @@
             <button
               class="button primary"
               type="submit"
+              (mousedown)="$event.preventDefault()"
               [disabled]="
                 busy() ||
                 (voiceInputActive() && voiceInput()?.state() !== 'listening') ||

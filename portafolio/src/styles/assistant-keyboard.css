@@ -1,0 +1,108 @@
+/* Anchor the entire dialog to the visual viewport. Only the history scrolls. */
+:root:has(.assistant-backdrop) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+.assistant-backdrop {
+  top: var(--assistant-top, 0);
+  bottom: auto;
+  height: var(--assistant-vh, 100dvh);
+  padding: 12px;
+  overscroll-behavior: none;
+}
+.assistant-backdrop .assistant-dialog {
+  overflow: clip;
+  max-height: 100%;
+}
+.assistant-backdrop #question {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.assistant-backdrop .question-menu {
+  max-height: min(230px, calc(var(--assistant-vh, 100dvh) * 0.45));
+  overscroll-behavior: contain;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .assistant-backdrop {
+    padding: 8px;
+    backdrop-filter: none;
+    background: #06111ff7;
+  }
+  .assistant-dialog::before,
+  .assistant-dialog .chat-message::before {
+    animation: none;
+    display: none;
+  }
+  .assistant-backdrop .assistant-dialog {
+    height: 100%;
+  }
+  .assistant-dialog .assistant-form button[type="submit"] {
+    max-width: 32vw;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+.assistant-backdrop.keyboard-open {
+  padding: 0;
+  align-items: flex-end;
+  background: #081321;
+  backdrop-filter: none;
+}
+.keyboard-open .assistant-dialog {
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+.keyboard-open .assistant-footer {
+  padding: 8px 12px;
+}
+.keyboard-open .assistant-media-controls,
+.keyboard-open .assistant-bottom-controls,
+.keyboard-open .assistant-footer > .source-line,
+.keyboard-open .assistant-dialog .tiny-label,
+.keyboard-open .assistant-dialog::before,
+.keyboard-open .chat-message::before {
+  display: none;
+}
+.keyboard-open .assistant-form > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:root body .keyboard-open .assistant-dialog > header {
+  padding: 6px 12px;
+}
+:root body .keyboard-open .assistant-dialog > header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.keyboard-open .assistant-dialog .ai-avatar {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+.keyboard-open .ai-context-strip,
+.keyboard-open.short-chat .ai-label,
+.keyboard-open.short-chat .ai-avatar,
+.keyboard-open.short-chat .question-menu-heading {
+  display: none;
+}
+.keyboard-open .chat-history {
+  margin-top: 0;
+}
+:root body .keyboard-open.short-chat .assistant-dialog > header {
+  padding-block: 0;
+}
+.keyboard-open.short-chat .question-menu {
+  padding-block: 1px;
+}
+.keyboard-open .assistant-scroll {
+  padding: 8px 12px;
+}
+.keyboard-open .question-menu {
+  max-height: max(48px, min(205px, calc(var(--assistant-vh) - 134px)));
+}

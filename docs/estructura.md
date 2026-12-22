@@ -25,6 +25,7 @@ Desde la carpeta `portafolio`, con las dependencias instaladas, ejecuta las prue
 ```sh
 npm run verify:locales
 node scripts/verify-voice.mjs
+node scripts/verify-keyboard.mjs
 npm run build
 dotnet build api
 dotnet run --project tests/AssistantChecks
