@@ -34,15 +34,13 @@
           )
         }}
       </p>
-      <button
-        type="button"
+      <a
         class="role-demo"
-        aria-haspopup="dialog"
-        (click)="showReference.emit('enterprise')"
-      >
-        {{ t("Ejemplo interactivo") }} ·
-        {{ t("Sistemas empresariales y datos") }} <portfolio-icon />
-      </button>
+        [href]="githubExample('enterprise')"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
+      /></a>
     </article>
     <article>
       <span class="timeline-dot"></span>
@@ -55,15 +53,13 @@
           )
         }}
       </p>
-      <button
-        type="button"
+      <a
         class="role-demo"
-        aria-haspopup="dialog"
-        (click)="showReference.emit('automation')"
-      >
-        {{ t("Ejemplo interactivo") }} · {{ t("Automatización de procesos") }}
-        <portfolio-icon />
-      </button>
+        [href]="githubExample('automation')"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
+      /></a>
     </article>
     <article>
       <span class="timeline-dot"></span>
@@ -77,15 +73,13 @@
           )
         }}
       </p>
-      <button
-        type="button"
+      <a
         class="role-demo"
-        aria-haspopup="dialog"
-        (click)="showReference.emit('hybrid')"
-      >
-        {{ t("Ejemplo interactivo") }} ·
-        {{ t("Desarrollo web y móvil híbrido") }} <portfolio-icon />
-      </button>
+        [href]="githubExample('hybrid')"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
+      /></a>
     </article>
   </div>
 </div>
@@ -94,9 +88,7 @@
   <h3>{{ t("Experiencia aplicada por tipo de solución") }}</h3>
   <p class="section-note">
     {{
-      t(
-        "Ejemplos de trabajo descritos de forma general, sin divulgar información de clientes."
-      )
+      t("Cada ficha incluye un enlace a GitHub con el código y su explicación.")
     }}
   </p>
   <div class="case-grid">

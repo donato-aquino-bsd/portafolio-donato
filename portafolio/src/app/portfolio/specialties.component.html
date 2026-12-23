@@ -9,7 +9,7 @@
   </div>
   <p class="section-note">
     {{ t("Experiencia y herramientas documentadas en mi CV.") }}<br />{{
-      t("Sin divulgar información de clientes.")
+      t("Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.")
     }}
   </p>
 </div>
@@ -146,3 +146,79 @@
     </article>
   }
 </div>
+
+@if (topic() !== "IA") {
+  <div class="showroom">
+    @if (topic() !== "Backend y datos") {
+      <article class="vector">
+        <img
+          src="/arquitectura-estatica.svg"
+          alt=""
+          width="160"
+          height="157"
+          loading="lazy"
+        />
+        <div>
+          <p class="tiny-label">SVG · Angular / .NET / SQL</p>
+          <h3>{{ t("Arquitectura animada") }}</h3>
+          <button
+            #launch
+            type="button"
+            aria-haspopup="dialog"
+            (click)="openArchitecture(viewer, launch)"
+          >
+            {{ t("Ampliar diagrama") }} <portfolio-icon />
+          </button>
+        </div>
+      </article>
+    }
+    @if (topic() !== "Frontend") {
+      <article class="data-labs">
+        <p class="tiny-label">GitHub · {{ t("Laboratorio de datos") }}</p>
+        <h3>{{ t("Código, ejecución y explicación") }}</h3>
+        <div class="lab-links">
+          @for (lab of dataLabs; track lab.id) {
+            <a
+              [href]="githubExample(lab.id)"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><strong>{{ lab.label }} <portfolio-icon /></strong
+              ><small>{{ t(lab.detail) }}</small></a
+            >
+          }
+        </div>
+      </article>
+    }
+  </div>
+}
+<dialog #viewer aria-labelledby="svg-heading" (close)="restorePage()">
+  <header>
+    <h3 id="svg-heading">{{ t("Arquitectura animada") }}</h3>
+    <button
+      type="button"
+      autofocus
+      (click)="viewer.close()"
+      [attr.aria-label]="t('Cerrar')"
+    >
+      ×
+    </button>
+  </header>
+  <img
+    [src]="
+      animated()
+        ? '/arquitectura.svg?v=15#' + i18n.language()
+        : '/arquitectura-estatica.svg'
+    "
+    alt="SQL · .NET · Angular"
+    width="478"
+    height="470"
+  />
+  <footer>
+    <button type="button" (click)="animated.set(!animated())">
+      {{ t(animated() ? "Vista estática" : "Ver animación") }}
+    </button>
+    <a [href]="architectureSource" target="_blank" rel="noopener noreferrer"
+      >SVG · GitHub <portfolio-icon
+    /></a>
+  </footer>
+</dialog>

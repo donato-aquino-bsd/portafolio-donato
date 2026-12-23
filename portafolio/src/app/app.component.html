@@ -288,11 +288,6 @@
         <section>
           <h3>{{ t("Cómo lo he trabajado") }}</h3>
           <p>{{ t(entry.applied) }}</p>
-          <ul>
-            @for (example of entry.examples; track example) {
-              <li>{{ t(example) }}</li>
-            }
-          </ul>
         </section>
         @if (entry.versions) {
           <section class="reference-version">
@@ -300,43 +295,9 @@
             <p>{{ t(entry.versions) }}</p>
           </section>
         }
-        <portfolio-demo [id]="entry.id" />
-        <section class="reference-example" aria-labelledby="example-title">
-
-          <p>
-            {{
-              t(
-                "Explora las referencias públicas de este portafolio. El filtro se ejecuta en tu navegador."
-              )
-            }}
-          </p>
-          <label id="example-title" for="example-search">{{
-            t("Buscar tecnología o experiencia")
-          }}</label>
-          <input
-            id="example-search"
-            type="search"
-            maxlength="100"
-            [ngModel]="exampleQuery()"
-            (ngModelChange)="exampleQuery.set($event)"
-            autocomplete="off"
-          />
-          <p class="example-count" aria-live="polite">
-            {{ t("Coincidencias") }}: {{ exampleResults().length }}
-          </p>
-          <ul>
-            @for (result of exampleResults().slice(0, 4); track result.id) {
-              <li>
-                <strong>{{ t(result.name) }}</strong>
-              </li>
-            }
-          </ul>
-          @if (!exampleResults().length) {
-            <p>
-              {{ t("Prueba con Angular, SQL, datos o automatización.") }}
-            </p>
-          }
-        </section>
+        <div class="reference-links">
+          <a [href]="githubExample(entry.id)" target="_blank" rel="noopener noreferrer">{{ t("Ver ejemplo en GitHub") }} <portfolio-icon /></a>
+        </div>
         <div class="tags reference-tech-tags">
           @for (tag of entry.stack; track tag) {
             @if (officialLink(tag); as url) {

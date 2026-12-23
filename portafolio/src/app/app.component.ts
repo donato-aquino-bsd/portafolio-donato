@@ -6,7 +6,7 @@ import { Waveform } from "./assistant/waveform";
 import { ContactSection } from "./contact/contact.component";
 import { ValuesSection } from "./portfolio/values.component";
 import { SkillsSection } from "./portfolio/skills.component";
-import { DemoComponent } from "./lab/demo.component";
+import { githubExample } from "./portfolio/github";
 import { ExperienceSection } from "./portfolio/experience.component";
 import { SpecialtiesSection } from "./portfolio/specialties.component";
 import { Atmosphere } from "./shared/atmosphere.component";
@@ -56,7 +56,7 @@ const ASSISTANT_GREETING =
     ValuesSection,
     SkillsSection,
     ExperienceSection,
-    DemoComponent,
+
     SpecialtiesSection,
     Atmosphere,
     CommonModule,
@@ -146,19 +146,7 @@ export class AppComponent {
   readonly technologies: ExperienceReference[] = experienceData.technologies;
   readonly caseStudies: ExperienceReference[] = experienceData.cases;
   readonly reference = signal<ExperienceReference | null>(null);
-  readonly exampleQuery = signal("");
-  // Mantengo el ejemplo sobre información pública y lo recalculo al cambiar el filtro.
-  readonly exampleResults = computed(() => {
-    const normalize = (text: string) =>
-      text
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLocaleLowerCase(this.i18n.locale());
-    const query = normalize(this.exampleQuery().trim());
-    return [...this.technologies, ...this.caseStudies].filter((item) =>
-      normalize(this.t(item.name) + " " + this.t(item.applied)).includes(query),
-    );
-  });
+  readonly githubExample = githubExample;
   officialLink(tag: string) {
     return technologyLinks[tag] ?? null;
   }
@@ -381,7 +369,7 @@ export class AppComponent {
     );
     if (!entry) return;
     this.lastTrigger = document.activeElement as HTMLElement;
-    this.exampleQuery.set(this.t(entry.name));
+
     this.reference.set(entry);
     document.body.style.overflow = "hidden";
     setTimeout(() =>

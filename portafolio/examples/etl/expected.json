@@ -1,0 +1,22 @@
+[
+  {
+    "id": "A",
+    "rev": 2,
+    "state": "load"
+  },
+  {
+    "id": "A",
+    "rev": 1,
+    "state": "stale"
+  },
+  {
+    "id": "B",
+    "rev": 2,
+    "state": "reject"
+  },
+  {
+    "id": "C",
+    "rev": 1,
+    "state": "load"
+  }
+]

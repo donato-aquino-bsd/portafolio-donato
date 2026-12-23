@@ -1,0 +1,27 @@
+[
+  {
+    "minute": 1,
+    "target": 4,
+    "instances": 4
+  },
+  {
+    "minute": 2,
+    "target": 1,
+    "instances": 4
+  },
+  {
+    "minute": 3,
+    "target": 3,
+    "instances": 3
+  },
+  {
+    "minute": 4,
+    "target": 1,
+    "instances": 3
+  },
+  {
+    "minute": 5,
+    "target": 1,
+    "instances": 2
+  }
+]

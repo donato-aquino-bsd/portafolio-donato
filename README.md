@@ -1,12 +1,12 @@
 # Portafolio de Donato Aquino Barrios
 
-Presentación profesional de desarrollo Full Stack, datos e integración de inteligencia artificial. Incluye experiencia, especialidades, ejemplos interactivos, currículum en español e inglés y formulario de contacto.
+Presentación profesional de desarrollo Full Stack, datos e integración de inteligencia artificial. Incluye experiencia, especialidades, laboratorios técnicos en GitHub, currículum en español e inglés y formulario de contacto.
 
 [Visitar portafolio](https://portafolio.donato-aquino-barrios.com)
 
 [Recuperación e instalación](docs/recuperacion.md) · [Publicación](docs/publicacion.md) · [Organización y pruebas](docs/estructura.md)
 
-[CV por secciones](https://portafolio.donato-aquino-barrios.com/#cv) · [18 demostraciones y pruebas reproducibles](portafolio/examples/README.md)
+[CV por secciones](https://portafolio.donato-aquino-barrios.com/#cv) · [Casos técnicos y pruebas reproducibles](portafolio/examples/README.md)
 
 ## Funciones
 

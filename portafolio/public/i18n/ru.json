@@ -538,5 +538,16 @@
   "Simulación en TypeScript con datos ficticios": "Моделирование на TypeScript с вымышленными данными",
   "Entrada": "Входные данные",
   "Resultado": "Результат",
-  "Prueba": "Тест"
+  "Prueba": "Тест",
+  "Ver ejemplo en GitHub": "Пример на GitHub",
+  "Cada ficha incluye un enlace a GitHub con el código y su explicación.": "В каждой карточке есть ссылка на код и пояснение на GitHub.",
+  "Arquitectura animada": "Анимация архитектуры",
+  "Ampliar diagrama": "Увеличить схему",
+  "Laboratorio de datos": "Лаборатория данных",
+  "Código, ejecución y explicación": "Код, результаты и пояснения",
+  "Vista estática": "Без анимации",
+  "Ver animación": "Запустить анимацию",
+  "Consultas y ventanas": "Запросы и оконные функции",
+  "Triggers y auditoría": "Триггеры и аудит",
+  "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.": "В целях безопасности в примерах нет названий компаний и имён клиентов. Данные вымышлены."
 }

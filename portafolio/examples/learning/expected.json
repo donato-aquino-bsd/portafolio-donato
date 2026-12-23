@@ -1,0 +1,12 @@
+[
+  {
+    "user": "A",
+    "missing": "-",
+    "certified": true
+  },
+  {
+    "user": "B",
+    "missing": "2",
+    "certified": false
+  }
+]

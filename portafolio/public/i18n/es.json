@@ -538,5 +538,16 @@
   "Simulación en TypeScript con datos ficticios": "Simulación en TypeScript con datos ficticios",
   "Entrada": "Entrada",
   "Resultado": "Resultado",
-  "Prueba": "Prueba"
+  "Prueba": "Prueba",
+  "Ver ejemplo en GitHub": "Ver ejemplo en GitHub",
+  "Cada ficha incluye un enlace a GitHub con el código y su explicación.": "Cada ficha incluye un enlace a GitHub con el código y su explicación.",
+  "Arquitectura animada": "Arquitectura animada",
+  "Ampliar diagrama": "Ampliar diagrama",
+  "Laboratorio de datos": "Laboratorio de datos",
+  "Código, ejecución y explicación": "Código, ejecución y explicación",
+  "Vista estática": "Vista estática",
+  "Ver animación": "Ver animación",
+  "Consultas y ventanas": "Consultas y ventanas",
+  "Triggers y auditoría": "Triggers y auditoría",
+  "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.": "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios."
 }

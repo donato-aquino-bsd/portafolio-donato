@@ -1,0 +1,17 @@
+[
+  {
+    "view": "limited",
+    "status": 200,
+    "amount": "-"
+  },
+  {
+    "view": "deny",
+    "status": 403,
+    "amount": "-"
+  },
+  {
+    "view": "full",
+    "status": 200,
+    "amount": "800"
+  }
+]

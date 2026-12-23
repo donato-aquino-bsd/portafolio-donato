@@ -1,0 +1,17 @@
+[
+  {
+    "sku": "A",
+    "reserved": 5,
+    "backorder": 0
+  },
+  {
+    "sku": "A",
+    "reserved": 2,
+    "backorder": 2
+  },
+  {
+    "sku": "B",
+    "reserved": 1,
+    "backorder": 2
+  }
+]

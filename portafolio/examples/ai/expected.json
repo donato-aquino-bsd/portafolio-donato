@@ -1,0 +1,20 @@
+[
+  {
+    "doc": "A",
+    "score": 2,
+    "keep": true,
+    "left": 40
+  },
+  {
+    "doc": "C",
+    "score": 1,
+    "keep": true,
+    "left": 10
+  },
+  {
+    "doc": "B",
+    "score": 1,
+    "keep": false,
+    "left": 10
+  }
+]

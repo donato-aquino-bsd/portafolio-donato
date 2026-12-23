@@ -1,0 +1,134 @@
+.showroom {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  margin-top: 22px;
+}
+.showroom article,
+dialog {
+  color: #eef6ff;
+  border: 1px solid #365171;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #142944, #0a1929);
+  padding: clamp(16px, 2vw, 26px);
+  min-width: 0;
+}
+.showroom article:only-child {
+  grid-column: 1/-1;
+}
+.showroom h3,
+dialog h3 {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.25;
+  margin: 8px 0 14px;
+  overflow-wrap: anywhere;
+}
+.vector,
+dialog header,
+dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.showroom .vector {
+  justify-content: center;
+  background: radial-gradient(ellipse at left, #113b48, #0a1929);
+}
+.vector img {
+  width: min(42%, 210px);
+  height: auto;
+}
+.vector div {
+  flex: 1 1 145px;
+}
+.showroom button,
+dialog button,
+dialog a,
+.lab-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #417380;
+  background: #0c2534;
+  border-radius: 12px;
+  color: #8af3df;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+}
+.lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lab-links a {
+  flex: 1 1 144px;
+  flex-direction: column;
+  align-items: stretch;
+  color: #ebf4ff;
+  background: #0a1a30;
+  border-color: #34577c;
+}
+.lab-links strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.lab-links small {
+  color: #a4caf4;
+  font-size: 12px;
+}
+.showroom :is(a, button):hover,
+dialog :is(a, button):hover {
+  border-color: #7eebda;
+  background: #12394a;
+}
+dialog {
+  margin: auto;
+  width: min(620px, 94vw);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #020917df;
+}
+dialog header {
+  flex-wrap: nowrap;
+}
+dialog header button {
+  font-size: 24px;
+  line-height: 1;
+}
+dialog img {
+  display: block;
+  margin: 8px auto;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  max-height: 60dvh;
+  object-fit: contain;
+}
+@media (max-width: 960px) {
+  .showroom {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 460px) {
+  .vector img {
+    width: 100%;
+    max-width: 190px;
+  }
+  .vector {
+    text-align: center;
+  }
+  .vector div {
+    flex-basis: 100%;
+  }
+}

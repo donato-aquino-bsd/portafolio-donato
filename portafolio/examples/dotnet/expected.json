@@ -1,0 +1,26 @@
+[
+  {
+    "client": "A",
+    "status": 200,
+    "version": 4,
+    "stock": 7
+  },
+  {
+    "client": "B",
+    "status": 412,
+    "version": 4,
+    "stock": 7
+  },
+  {
+    "client": "B",
+    "status": 422,
+    "version": 4,
+    "stock": 7
+  },
+  {
+    "client": "B",
+    "status": 200,
+    "version": 5,
+    "stock": 9
+  }
+]

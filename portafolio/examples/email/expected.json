@@ -1,0 +1,22 @@
+[
+  {
+    "recipient": "A",
+    "state": "accepted",
+    "waitMinutes": 0
+  },
+  {
+    "recipient": "B",
+    "state": "permanent",
+    "waitMinutes": 0
+  },
+  {
+    "recipient": "C",
+    "state": "retry",
+    "waitMinutes": 10
+  },
+  {
+    "recipient": "D",
+    "state": "review",
+    "waitMinutes": 0
+  }
+]

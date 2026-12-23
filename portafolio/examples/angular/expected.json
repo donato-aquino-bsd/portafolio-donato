@@ -1,0 +1,17 @@
+[
+  {
+    "query": "SQL",
+    "end": 270,
+    "action": "render"
+  },
+  {
+    "query": "SQ",
+    "end": 380,
+    "action": "ignore"
+  },
+  {
+    "query": "S",
+    "end": 500,
+    "action": "ignore"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "op": "a",
+    "state": "saved",
+    "version": 3,
+    "total": 15
+  },
+  {
+    "op": "a",
+    "state": "duplicate",
+    "version": 3,
+    "total": 15
+  },
+  {
+    "op": "b",
+    "state": "conflict",
+    "version": 3,
+    "total": 15
+  },
+  {
+    "op": "c",
+    "state": "saved",
+    "version": 4,
+    "total": 13
+  }
+]

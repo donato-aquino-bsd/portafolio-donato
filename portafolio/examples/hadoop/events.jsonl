@@ -1,0 +1,8 @@
+{"region": "N", "day": 1, "event": 1, "cents": 1000}
+{"region": "N", "day": 1, "event": 1, "cents": 1000}
+{"region": "N", "day": 1, "event": 2, "cents": -150}
+{"region": "N", "day": 2, "event": 3, "cents": 600}
+{"region": "S", "day": 1, "event": 4, "cents": 450}
+{"region": "S", "day": 1, "event": 5, "cents": 200}
+{"region": "S", "day": 1, "event": 5, "cents": 250}
+{"region": "X", "day": 1, "event": 6, "cents": 120}

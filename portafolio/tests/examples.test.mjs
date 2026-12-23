@@ -60,9 +60,7 @@ const ids = [...catalog.cases, ...catalog.technologies].map((item) => item.id);
 test("Cobertura del catálogo", () =>
   assert.deepEqual(Object.keys(expected).sort(), ids.sort()));
 for (const id of ids) {
-  const { samples, run } = await import(
-    "../src/app/lab/scenarios/" + id + ".ts"
-  );
+  const { samples, run } = await import("../examples/" + id + "/baseline.ts");
   assert.equal(samples.length, expected[id].length);
   samples.forEach((input, i) =>
     test(id + " #" + (i + 1), () =>

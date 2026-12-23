@@ -1,0 +1,22 @@
+[
+  {
+    "text": "cv",
+    "voice": "a",
+    "action": "cache"
+  },
+  {
+    "text": "sql",
+    "voice": "a",
+    "action": "fetch"
+  },
+  {
+    "text": "sql",
+    "voice": "a",
+    "action": "join"
+  },
+  {
+    "text": "sql",
+    "voice": "b",
+    "action": "fetch"
+  }
+]

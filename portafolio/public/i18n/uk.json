@@ -538,5 +538,16 @@
   "Simulación en TypeScript con datos ficticios": "Моделювання на TypeScript з вигаданими даними",
   "Entrada": "Вхідні дані",
   "Resultado": "Результат",
-  "Prueba": "Тест"
+  "Prueba": "Тест",
+  "Ver ejemplo en GitHub": "Приклад на GitHub",
+  "Cada ficha incluye un enlace a GitHub con el código y su explicación.": "Кожна картка містить посилання на код і пояснення на GitHub.",
+  "Arquitectura animada": "Анімація архітектури",
+  "Ampliar diagrama": "Збільшити схему",
+  "Laboratorio de datos": "Лабораторія даних",
+  "Código, ejecución y explicación": "Код, результати й пояснення",
+  "Vista estática": "Без анімації",
+  "Ver animación": "Запустити анімацію",
+  "Consultas y ventanas": "Запити й віконні функції",
+  "Triggers y auditoría": "Тригери й аудит",
+  "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.": "З міркувань безпеки приклади не містять назв компаній та імен клієнтів. Дані вигадані."
 }

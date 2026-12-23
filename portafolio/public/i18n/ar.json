@@ -538,5 +538,16 @@
   "Simulación en TypeScript con datos ficticios": "محاكاة باستخدام TypeScript وبيانات وهمية",
   "Entrada": "المدخلات",
   "Resultado": "النتيجة",
-  "Prueba": "اختبار"
+  "Prueba": "اختبار",
+  "Ver ejemplo en GitHub": "عرض المثال على GitHub",
+  "Cada ficha incluye un enlace a GitHub con el código y su explicación.": "تتضمن كل بطاقة رابطًا للكود وشرحه على GitHub.",
+  "Arquitectura animada": "مخطط معماري متحرك",
+  "Ampliar diagrama": "تكبير المخطط",
+  "Laboratorio de datos": "مختبر البيانات",
+  "Código, ejecución y explicación": "الكود والتنفيذ والشرح",
+  "Vista estática": "عرض ثابت",
+  "Ver animación": "عرض الحركة",
+  "Consultas y ventanas": "الاستعلامات ودوال النوافذ",
+  "Triggers y auditoría": "المشغلات والتدقيق",
+  "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.": "حفاظًا على الخصوصية، نستخدم بيانات افتراضية دون ذكر أسماء الشركات أو العملاء."
 }

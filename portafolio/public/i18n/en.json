@@ -538,5 +538,16 @@
   "Simulación en TypeScript con datos ficticios": "TypeScript simulation with fictional data",
   "Entrada": "Input",
   "Resultado": "Result",
-  "Prueba": "Test"
+  "Prueba": "Test",
+  "Ver ejemplo en GitHub": "View example on GitHub",
+  "Cada ficha incluye un enlace a GitHub con el código y su explicación.": "Each entry links to the code and its explanation on GitHub.",
+  "Arquitectura animada": "Animated architecture",
+  "Ampliar diagrama": "Expand diagram",
+  "Laboratorio de datos": "Data lab",
+  "Código, ejecución y explicación": "Code, results and walkthrough",
+  "Vista estática": "Static view",
+  "Ver animación": "Play animation",
+  "Consultas y ventanas": "Queries and windows",
+  "Triggers y auditoría": "Triggers and auditing",
+  "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.": "For privacy, examples omit company and client names and use fictional data."
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "job": "A",
+    "queue": "done",
+    "seconds": 0
+  },
+  {
+    "job": "B",
+    "queue": "retry",
+    "seconds": 60
+  },
+  {
+    "job": "C",
+    "queue": "review",
+    "seconds": 0
+  },
+  {
+    "job": "D",
+    "queue": "review",
+    "seconds": 0
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "key": "a",
+    "state": "queued",
+    "queued": 1
+  },
+  {
+    "key": "a",
+    "state": "duplicate",
+    "queued": 1
+  },
+  {
+    "key": "a",
+    "state": "conflict",
+    "queued": 1
+  },
+  {
+    "key": "b",
+    "state": "blocked",
+    "queued": 1
+  }
+]

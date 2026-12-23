@@ -1,37 +1,47 @@
-# Laboratorio de Donato Aquino Barrios
+# Laboratorio de ingeniería · Donato Aquino Barrios
 
-Cada ficha abre una demostración con tres entradas y sus resultados. Las funciones de TypeScript ilustran reglas de negocio y conceptos técnicos con datos ficticios. Se ejecutan en el navegador sin conectarse a sistemas de clientes, bases de datos, servicios de IA ni proveedores de correo. Los umbrales son ilustrativos.
+> Por seguridad, estos casos no identifican empresas ni clientes. Todos los datos son sintéticos. Los escenarios reproducen problemas habituales de ingeniería.
 
-| Abrir demostración | Leer la implementación |
+[SQL Server](./sql/README.md) · [Triggers](./triggers/README.md) · [Teradata](./teradata/README.md) · [Data Warehouse](./warehouse/README.md) · [Hadoop](./hadoop/README.md)
+
+## Datos
+
+| Tecnología | Problema | Validación |
+|---|---|---|
+|[SQL Server](sql/README.md)|Cobros, revisiones y deuda por región|LocalDB|
+|[Triggers](triggers/README.md)|Auditoría por lote y reversión parcial|LocalDB|
+|[Teradata](teradata/README.md)|Clasificación regional con QUALIFY|Consulta equivalente en LocalDB|
+|[Data Warehouse](warehouse/README.md)|Dimensión histórica SCD 2 e idempotencia|LocalDB|
+|[Hadoop](hadoop/README.md)|Dos etapas de Hadoop Streaming|Python local|
+
+## Aplicaciones y tecnologías
+
+| Área | Abrir caso |
 | --- | --- |
-| [Comercio electrónico](https://portafolio.donato-aquino-barrios.com/?ejemplo=commerce) | [Descuento por volumen](../src/app/lab/scenarios/commerce.ts) |
-| [Capacitación y gestión](https://portafolio.donato-aquino-barrios.com/?ejemplo=learning) | [Progreso del curso](../src/app/lab/scenarios/learning.ts) |
-| [Automatización de procesos](https://portafolio.donato-aquino-barrios.com/?ejemplo=automation) | [Reintentos con espera creciente](../src/app/lab/scenarios/automation.ts) |
-| [Sistemas empresariales y datos](https://portafolio.donato-aquino-barrios.com/?ejemplo=enterprise) | [Ventas por región](../src/app/lab/scenarios/enterprise.ts) |
-| [Asistente y experiencia interactiva](https://portafolio.donato-aquino-barrios.com/?ejemplo=portfolio) | [Atajos del asistente por palabra clave](../src/app/lab/scenarios/portfolio.ts) |
-| [Desarrollo web y móvil híbrido](https://portafolio.donato-aquino-barrios.com/?ejemplo=hybrid) | [Cola de sincronización móvil](../src/app/lab/scenarios/hybrid.ts) |
-| [Catálogos y documentos interactivos](https://portafolio.donato-aquino-barrios.com/?ejemplo=documents) | [Paginación de un catálogo](../src/app/lab/scenarios/documents.ts) |
-| [Sincronización y recuperación de datos](https://portafolio.donato-aquino-barrios.com/?ejemplo=recovery) | [Detección de archivos faltantes](../src/app/lab/scenarios/recovery.ts) |
-| [Contacto y notificaciones](https://portafolio.donato-aquino-barrios.com/?ejemplo=contact) | [Validación de un mensaje](../src/app/lab/scenarios/contact.ts) |
-| [Angular](https://portafolio.donato-aquino-barrios.com/?ejemplo=angular) | [Filtrado de una lista](../src/app/lab/scenarios/angular.ts) |
-| [.NET / C#](https://portafolio.donato-aquino-barrios.com/?ejemplo=dotnet) | [Respuesta de una API por ID](../src/app/lab/scenarios/dotnet.ts) |
-| [MVC](https://portafolio.donato-aquino-barrios.com/?ejemplo=mvc) | [Selección de vista por rol](../src/app/lab/scenarios/mvc.ts) |
-| [SQL Server](https://portafolio.donato-aquino-barrios.com/?ejemplo=sql) | [Intervalo de fechas semiabierto](../src/app/lab/scenarios/sql.ts) |
-| [Teradata / Data Warehouse](https://portafolio.donato-aquino-barrios.com/?ejemplo=teradata) | [Clasificación con empates](../src/app/lab/scenarios/teradata.ts) |
-| [ETL / SSIS](https://portafolio.donato-aquino-barrios.com/?ejemplo=etl) | [Limpieza y deduplicación](../src/app/lab/scenarios/etl.ts) |
-| [Microsoft Azure / Cloud](https://portafolio.donato-aquino-barrios.com/?ejemplo=azure) | [Escalado por carga](../src/app/lab/scenarios/azure.ts) |
-| [Inteligencia artificial aplicada](https://portafolio.donato-aquino-barrios.com/?ejemplo=ai) | [Selección de contexto por coincidencias](../src/app/lab/scenarios/ai.ts) |
-| [Correo e integraciones](https://portafolio.donato-aquino-barrios.com/?ejemplo=email) | [Clasificación de respuestas SMTP](../src/app/lab/scenarios/email.ts) |
+| Comercio electrónico | [Inventario · Reservas parciales por prioridad](commerce/README.md) |
+| Capacitación y gestión | [Capacitación · Certificación con prerrequisitos](learning/README.md) |
+| Automatización de procesos | [Tareas programadas · Reanudación después de un fallo](automation/README.md) |
+| Sistemas empresariales y datos | [Operaciones · Incidentes fuera de SLA](enterprise/README.md) |
+| Asistente y experiencia interactiva | [Asistente · Planificación de audio en caché](portfolio/README.md) |
+| Desarrollo web y móvil híbrido | [Móvil · Sincronización sin conexión](hybrid/README.md) |
+| Catálogos y documentos interactivos | [Catálogo · Índice de páginas por capítulo](documents/README.md) |
+| Sincronización y recuperación de datos | [Recuperación · Selección de una cadena válida](recovery/README.md) |
+| Contacto y notificaciones | [Contacto · Bandeja de salida idempotente](contact/README.md) |
+| Angular | [Interfaz · Respuestas asíncronas fuera de orden](angular/README.md) |
+| .NET / C# | [API · Control optimista de concurrencia](dotnet/README.md) |
+| MVC | [MVC · Proyección según ámbito y permisos](mvc/README.md) |
+| SQL Server | [SQL Server · Conciliación de cobros](sql/README.md) |
+| Teradata / Data Warehouse | [Teradata · Líderes por región con empates](teradata/README.md) |
+| ETL / SSIS | [ETL · Consolidación de un lote incremental](etl/README.md) |
+| Microsoft Azure / Cloud | [Capacidad · Escalado con histéresis](azure/README.md) |
+| Inteligencia artificial aplicada | [IA · Recuperación de contexto con presupuesto](ai/README.md) |
+| Correo e integraciones | [Correo · Clasificación de entregas por destinatario](email/README.md) |
 
 ## Reproducir las pruebas
 
-Desde la carpeta `portafolio`, con Node.js 22.22, ejecuta `npm run test:examples`. Las [pruebas](../tests/examples.test.mjs) comparan cada resultado con un valor esperado independiente. Para ejecutar la interfaz, sigue el [README principal](../../README.md).
+Desde `portafolio` ejecuta `npm run test:examples` con Node.js 22.22. Las pruebas de TypeScript comprueban resultados, entradas vacías y repetición de los escenarios avanzados. Para los ejercicios SQL abre una conexión nueva por script en un SQL Server aislado y ejecuta reconcile.sql, audit.sql, verify.sql e history.sql desde sus respectivas carpetas. Estos scripts contienen sus propias comprobaciones. Para Hadoop ejecuta `python examples/hadoop/stream.py`.
 
-También puedes consultar el ejemplo en [C#](ConsultaExperiencia/Program.cs) y la [consulta SQL](consulta-referencias.sql).
-
-## Angular: filtro interactivo
-
-En cada ficha de tecnología o experiencia se puede filtrar el catálogo público por nombre o experiencia aplicada. El componente utiliza `signal` y `computed`; el resultado se calcula en el navegador sin consumir una API de IA. La implementación está en `src/app/app.component.ts`, en `exampleQuery` y `exampleResults`.
+[Diagrama SVG animado del portafolio](../public/arquitectura.svg) · [Interfaz Angular](../src/app/portfolio/specialties.component.html) · [Asistente](../src/app/app.component.ts)
 
 ## C# / .NET 10: consulta del mismo catálogo
 

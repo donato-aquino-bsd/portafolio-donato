@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 288" role="img" aria-labelledby="title desc">
+<title id="title">Pedido 1 · Efecto de las revisiones</title><desc id="desc">Importes en centavos · Tres eventos para un mismo pago</desc>
+<rect width="620" height="288" rx="18" fill="#0c1a2d"/>
+<g font-family="system-ui,sans-serif" fill="#edf6ff">
+<text x="24" y="38" font-size="23" font-weight="700">Pedido 1 · Efecto de las revisiones</text>
+<text x="24" y="68" font-size="16" fill="#acbfd9">Importes en centavos · Tres eventos para un mismo pago</text>
+<text x="24" y="115" font-size="17">Suma directa</text>
+<rect x="158" y="98" width="355" height="21" rx="5" fill="#1b3249"/>
+<rect x="158" y="98" width="355.00" height="21" rx="5" fill="#a7baff"/>
+<text x="592" y="115" text-anchor="end" font-size="18" fill="#a7baff" font-weight="700">29000</text>
+<text x="24" y="173" font-size="17">Conciliado</text>
+<rect x="158" y="156" width="355" height="21" rx="5" fill="#1b3249"/>
+<rect x="158" y="156" width="122.41" height="21" rx="5" fill="#63e2d0"/>
+<text x="592" y="173" text-anchor="end" font-size="18" fill="#63e2d0" font-weight="700">10000</text>
+<text x="24" y="231" font-size="17">Diferencia</text>
+<rect x="158" y="214" width="355" height="21" rx="5" fill="#1b3249"/>
+<rect x="158" y="214" width="232.59" height="21" rx="5" fill="#ceacff"/>
+<text x="592" y="231" text-anchor="end" font-size="18" fill="#ceacff" font-weight="700">19000</text>
+</g></svg>
