@@ -9,9 +9,7 @@
     <span class="contact-form-symbol" aria-hidden="true">⌘</span>
     <div>
       <p class="contact-kicker">{{ t("CONTACTO PROFESIONAL") }}</p>
-      <h3 id="contact-form-title">
-        {{ t("Cuéntame qué tienes en mente") }}
-      </h3>
+      <h3 id="contact-form-title">{{ t("Cuéntame qué tienes en mente") }}</h3>
       <p>
         {{ t("Elige lo que te interese y comparte los detalles a tu ritmo.") }}
       </p>
@@ -43,15 +41,22 @@
             [class.selected]="topic === option.id"
             (click)="topic = option.id"
           >
-            <span class="topic-symbol" aria-hidden="true">{{
-              option.icon
-            }}</span
+            <span class="topic-symbol" aria-hidden="true">
+              @if (option.icon === "up") {
+                <portfolio-icon />
+              } @else {
+                {{ option.icon }}
+              }</span
             ><span
               ><strong>{{ t(option.label) }}</strong
               ><small>{{ t(option.detail) }}</small></span
-            ><span class="topic-check" aria-hidden="true">{{
-              topic === option.id ? "✓" : "↗"
-            }}</span>
+            ><span class="topic-check" aria-hidden="true">
+              @if (topic === option.id) {
+                ✓
+              } @else {
+                <portfolio-icon />
+              }
+            </span>
           </button>
         }
       </div>
@@ -85,7 +90,8 @@
       <p id="scope-help">
         {{
           t(
-            "Si ya lo sabes, indica qué necesitas y para cuándo. También puedes dejarlo abierto."
+            "Si ya lo sabes, indica qué necesitas y para cuándo. También puedes
+      dejarlo abierto."
           )
         }}
       </p>
@@ -127,7 +133,8 @@
     <div id="writing-help" [hidden]="!helpOpen()">
       {{
         t(
-          "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de continuar, revisa los detalles y evita incluir contraseñas."
+          "Explica qué necesitas, para cuándo y qué resultado esperas. Antes de
+    continuar, revisa los detalles y evita incluir contraseñas."
         )
       }}
     </div>
@@ -157,7 +164,12 @@
       <small>{{ t("Opcional") }}</small
       ><span class="upload-hint"
         ><span aria-hidden="true">⇧</span
-        >{{ t("Comparte un documento o una imagen de referencia.") }}</span
+        >{{
+          t(
+            "Comparte un documento o una imagen
+      de referencia."
+          )
+        }}</span
       ><input
         type="file"
         multiple
@@ -167,7 +179,8 @@
     <p class="contact-hint">
       {{
         t(
-          "Hasta 2 archivos, de 1 MB cada uno. PDF, Word (.docx), TXT, PNG o JPG."
+          "Hasta 2 archivos, de 1 MB cada uno. PDF, Word (.docx), TXT, PNG o
+    JPG."
         )
       }}
     </p>
@@ -194,7 +207,8 @@
         <p id="pending-message" role="status">
           {{
             t(
-              "Puedes completar tus datos ahora. Antes de enviar la consulta, escribe un mensaje de al menos 20 caracteres."
+              "Puedes completar tus datos ahora. Antes de enviar la consulta,
+      escribe un mensaje de al menos 20 caracteres."
             )
           }}
         </p>
@@ -278,9 +292,7 @@
           <span aria-hidden="true">▤</span> {{ file.name }}
         </p>
       }
-      <button type="button" (click)="go(0)">
-        {{ t("Editar selección") }}
-      </button>
+      <button type="button" (click)="go(0)">{{ t("Editar selección") }}</button>
     </div>
     <label class="contact-consent"
       ><input
@@ -289,7 +301,10 @@
         [(ngModel)]="consent"
         required
       /><span>{{
-        t("Autorizo usar estos datos y adjuntos para responder a mi consulta.")
+        t(
+          "Autorizo usar estos datos y adjuntos para responder a mi
+      consulta."
+        )
       }}</span></label
     >
     <details>
@@ -297,7 +312,10 @@
       <p>
         {{
           t(
-            "Elige correo o WhatsApp para compartir tu consulta con Donato. No se publicará en el portafolio ni se utilizará para campañas. En WhatsApp revisarás el mensaje antes de enviarlo; los adjuntos sólo se envían por correo."
+            "Elige correo o WhatsApp para compartir tu consulta con Donato. No
+      se publicará en el portafolio ni se utilizará para campañas. En WhatsApp
+      revisarás el mensaje antes de enviarlo; los adjuntos sólo se envían por
+      correo."
           )
         }}
       </p>
@@ -306,7 +324,8 @@
       <p class="contact-unavailable" role="status">
         {{
           t(
-            "El envío del formulario no está disponible en este momento. Puedes pedirle al asistente otra vía de contacto."
+            "El envío del formulario no está disponible en este momento. Puedes
+    pedirle al asistente otra vía de contacto."
           )
         }}
       </p>
@@ -323,7 +342,7 @@
           class="contact-primary"
           [disabled]="sending() || !ready() || sent() || uncertain()"
         >
-          <span aria-hidden="true">✉</span>
+          <span aria-hidden="true"><portfolio-icon name="mail" /></span>
           {{ t(sending() ? "Enviando…" : "Enviar por correo") }}</button
         ><button
           type="button"
@@ -331,7 +350,7 @@
           (click)="prepareWhatsApp()"
           [disabled]="sending() || !whatsAppReady()"
         >
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true"><portfolio-icon /></span>
           {{ t("Continuar por WhatsApp") }}
         </button>
       </div>
@@ -341,7 +360,8 @@
       @if (files().length) {
         <small class="attachment-note">{{
           t(
-            "Los archivos no se adjuntan a WhatsApp. Puedes compartirlos después dentro del chat."
+            "Los archivos no se adjuntan a WhatsApp. Puedes compartirlos
+      después dentro del chat."
           )
         }}</small>
       }
@@ -352,8 +372,8 @@
         [href]="whatsappLink()"
         target="_blank"
         rel="noopener noreferrer"
-        >{{ t("Abrir WhatsApp con mi mensaje") }} ↗</a
-      >
+        >{{ t("Abrir WhatsApp con mi mensaje") }} <portfolio-icon
+      /></a>
     }
     <div class="contact-footer">
       <button type="button" (click)="go(1)" [disabled]="sending()">
@@ -377,7 +397,8 @@
       <p>
         {{
           t(
-            "Gracias por escribir. Donato podrá responder al correo que indicaste."
+            "Gracias por escribir. Donato podrá responder al correo que
+      indicaste."
           )
         }}
       </p>

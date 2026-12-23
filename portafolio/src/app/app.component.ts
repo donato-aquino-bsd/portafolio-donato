@@ -1,3 +1,4 @@
+import { PortfolioIcon } from "./shared/icon.component";
 import resumes from "./cv/resumes.json";
 import { AssistantViewport } from "./assistant/assistant-viewport";
 import { Waveform } from "./assistant/waveform";
@@ -34,10 +35,14 @@ import { technologyLinks } from "./portfolio/technology-links";
 import { TechSelect } from "./shared/tech-select";
 import { VoiceInput } from "./assistant/voice-input";
 
+const ASSISTANT_GREETING =
+  "Hola, soy el asistente de IA del portafolio de Donato Aquino Barrios.";
+
 @Component({
   selector: "app-root",
   standalone: true,
   imports: [
+    PortfolioIcon,
     AssistantViewport,
     ContactSection,
     ValuesSection,
@@ -217,8 +222,7 @@ export class AppComponent {
   >([
     {
       role: "assistant",
-      text: "Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?",
-      source: "Perfil profesional aprobado",
+      text: ASSISTANT_GREETING,
       answerId: "portfolio-greeting",
     },
   ]);
@@ -269,9 +273,7 @@ export class AppComponent {
     }
   }
   private updateGreeting() {
-    const greeting = this.t(
-      "Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?",
-    );
+    const greeting = this.t(ASSISTANT_GREETING);
     this.conversation.update((rows) =>
       rows.map((row) =>
         row.answerId === "portfolio-greeting"

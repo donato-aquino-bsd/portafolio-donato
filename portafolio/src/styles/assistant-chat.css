@@ -360,3 +360,20 @@
 .experience-layout h2 {
   scroll-margin-top: 8px;
 }
+
+@media (max-height: 650px) {
+  .assistant-dialog .ai-context-strip {
+    display: none;
+  }
+  .assistant-dialog .chat-history,
+  .assistant-dialog .chat-message:first-child,
+  .assistant-dialog .chat-message:first-child p {
+    margin-top: 0;
+  }
+  .assistant-dialog .chat-message:first-child {
+    padding: 10px 12px;
+  }
+  .assistant-dialog .answer-actions {
+    margin: 8px 0;
+  }
+}

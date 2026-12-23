@@ -145,7 +145,7 @@ const backend = JSON.parse(
   fs.readFileSync(path.join(root, "api/assistant-locales.json"), "utf8"),
 );
 const greeting = keys.find((key) =>
-  key.startsWith("Hola, soy Donato, el asistente de IA del portafolio"),
+  key.startsWith("Hola, soy el asistente de IA del portafolio"),
 );
 const svg = fs.readFileSync(path.join(root, "public/arquitectura.svg"), "utf8");
 for (const { code, locale } of policy.languages) {

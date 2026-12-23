@@ -1,3 +1,4 @@
+import { PortfolioIcon } from "../shared/icon.component";
 import {
   ChangeDetectorRef,
   Component,
@@ -11,7 +12,7 @@ import { PortfolioI18n } from "../shared/i18n";
 @Component({
   selector: "portfolio-contact",
   standalone: true,
-  imports: [FormsModule],
+  imports: [PortfolioIcon, FormsModule],
   templateUrl: "./contact-form.html",
   styleUrl: "./contact-form.css",
 })
@@ -37,7 +38,7 @@ export class ContactForm {
     {
       id: "opportunity",
       label: "Oportunidad profesional",
-      icon: "↗",
+      icon: "up",
       detail: "Conversemos sobre un puesto o un equipo.",
     },
     {

@@ -83,18 +83,9 @@ select:focus-visible {
   font-weight: 700;
 }
 .monogram {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  font:
-    800 25px "Manrope",
-    sans-serif;
-  letter-spacing: -2px;
-}
-.monogram svg {
-  color: var(--cyan);
-  width: 0.64em;
-  height: 0.64em;
+  display: block;
+  width: 46px;
+  height: auto;
 }
 .brand-sub {
   display: block;

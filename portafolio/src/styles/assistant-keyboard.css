@@ -86,7 +86,6 @@
   flex-basis: 34px;
 }
 .keyboard-open .ai-context-strip,
-.keyboard-open.short-chat .ai-label,
 .keyboard-open.short-chat .ai-avatar,
 .keyboard-open.short-chat .question-menu-heading {
   display: none;

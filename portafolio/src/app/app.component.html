@@ -1,3 +1,42 @@
+<ng-template #robotFace>
+  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+    <path
+      d="M24 8V4M21 4h6"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+    <rect
+      x="8"
+      y="12"
+      width="32"
+      height="27"
+      rx="10"
+      fill="#142b3b"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+    <path
+      d="M7 22H4v9h3M41 22h3v9h-3"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <rect x="13" y="18" width="22" height="12" rx="5" fill="#09151f" />
+    <circle cx="19" cy="24" r="2.5" fill="currentColor" />
+    <circle cx="29" cy="24" r="2.5" fill="currentColor" />
+    <rect
+      class="robot-mouth"
+      x="19"
+      y="33"
+      width="10"
+      height="2"
+      rx="1"
+      fill="currentColor"
+    />
+  </svg>
+</ng-template>
+
 <a class="skip" href="#contenido">{{ t("Saltar al contenido") }}</a>
 <div class="code-atmosphere" aria-hidden="true" portfolioAtmosphere></div>
 <div class="site-header">
@@ -7,11 +46,13 @@
       href="#inicio"
       [attr.aria-label]="t('Donato Aquino, inicio')"
     >
-      <span class="monogram" aria-hidden="true" dir="ltr">
-        DA<svg viewBox="0 0 16 16" width="16" height="16" fill="none" focusable="false">
-          <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="2.6" />
-        </svg>
-      </span>
+      <img
+        class="monogram"
+        src="/brand/portfolio-mark.svg?v=2"
+        width="46"
+        height="46"
+        alt=""
+      />
       <strong class="brand-portfolio">{{ t("PORTAFOLIO") }}</strong>
     </a>
     <nav
@@ -24,22 +65,22 @@
       <a href="#proyectos" (click)="closeMenu()"
         ><span class="nav-index" aria-hidden="true">01</span
         >{{ t("Especialidades")
-        }}<span class="nav-arrow" aria-hidden="true">↗</span></a
-      >
+        }}<span class="nav-arrow" aria-hidden="true"><portfolio-icon /></span
+      ></a>
       <a href="#experiencia" (click)="closeMenu()"
         ><span class="nav-index" aria-hidden="true">02</span
         >{{ t("Experiencia")
-        }}<span class="nav-arrow" aria-hidden="true">↗</span></a
-      >
+        }}<span class="nav-arrow" aria-hidden="true"><portfolio-icon /></span
+      ></a>
       <a href="#herramientas" (click)="closeMenu()"
         ><span class="nav-index" aria-hidden="true">03</span
         >{{ t("Herramientas")
-        }}<span class="nav-arrow" aria-hidden="true">↗</span></a
-      >
+        }}<span class="nav-arrow" aria-hidden="true"><portfolio-icon /></span
+      ></a>
       <a class="nav-contact" href="#contacto" (click)="closeMenu()"
         ><span class="nav-index" aria-hidden="true">04</span>{{ t("Contacto") }}
-        <span class="nav-arrow" aria-hidden="true">↗</span></a
-      >
+        <span class="nav-arrow" aria-hidden="true"><portfolio-icon /></span
+      ></a>
     </nav>
     <portfolio-select
       class="language-control"
@@ -97,7 +138,7 @@
       <div class="actions">
         <a class="button primary" href="#proyectos"
           >{{ t("Explorar especialidades") }}
-          <span aria-hidden="true">↘</span></a
+          <span aria-hidden="true"><portfolio-icon name="down" /></span></a
         ><a
           class="text-link"
           [href]="primaryCv().url"
@@ -107,10 +148,11 @@
           aria-haspopup="dialog"
           >{{
             primaryCvLanguage() === "es"
-              ? t("Ver CV · Español ↗")
-              : t("Ver CV · Inglés ↗")
-          }}</a
-        >
+              ? t("Ver CV · Español")
+              : t("Ver CV · Inglés")
+          }}
+          <portfolio-icon
+        /></a>
       </div>
       <div class="hero-meta">
         <span>{{ t("⌁ Angular y SQL · más de 5 años") }}</span
@@ -138,7 +180,8 @@
           (click)="openReference(technology.id)"
           aria-haspopup="dialog"
         >
-          {{ t(technology.name) }} <span aria-hidden="true">↗</span>
+          {{ t(technology.name) }}
+          <span aria-hidden="true"><portfolio-icon /></span>
         </button>
       }
     </div>
@@ -191,46 +234,11 @@
     draggableFab
     type="button"
     (click)="openDemo('assistant')"
-    [attr.aria-label]="t('Abrir Donato, asistente de IA')"
+    [attr.aria-label]="t('Abrir el asistente de IA')"
     aria-haspopup="dialog"
     aria-describedby="robot-move-help"
   >
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M24 8V4M21 4h6"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-      />
-      <rect
-        x="8"
-        y="12"
-        width="32"
-        height="27"
-        rx="10"
-        fill="#142b3b"
-        stroke="currentColor"
-        stroke-width="2"
-      />
-      <path
-        d="M7 22H4v9h3M41 22h3v9h-3"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-      <rect x="13" y="18" width="22" height="12" rx="5" fill="#09151f" />
-      <circle cx="19" cy="24" r="2.5" fill="currentColor" />
-      <circle cx="29" cy="24" r="2.5" fill="currentColor" />
-      <rect
-        class="robot-mouth"
-        x="19"
-        y="33"
-        width="10"
-        height="2"
-        rx="1"
-        fill="currentColor"
-      />
-    </svg>
+    <ng-container *ngTemplateOutlet="robotFace" />
     <span
       >{{ t("Donato") }}<small>{{ t("Asistente de IA") }}</small></span
     >
@@ -335,8 +343,8 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 [attr.title]="t('Documentación oficial') + ' · ' + tag"
-                >{{ tag }} <span aria-hidden="true">↗</span></a
-              >
+                >{{ tag }} <span aria-hidden="true"><portfolio-icon /></span
+              ></a>
             } @else {
               <span>{{ tag }}</span>
             }
@@ -355,8 +363,8 @@
             <div class="reference-links">
               @for (link of entry.code; track link.url) {
                 <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-                  >{{ t(link.label) }} ↗</a
-                >
+                  >{{ t(link.label) }} <portfolio-icon
+                /></a>
               }
             </div>
           </section>
@@ -367,8 +375,8 @@
             <div class="reference-links">
               @for (link of entry.sources; track link.url) {
                 <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-                  >{{ t(link.label) }} ↗</a
-                >
+                  >{{ t(link.label) }} <portfolio-icon
+                /></a>
               }
             </div>
           </section>
@@ -431,9 +439,9 @@
           {{ t("Pantalla completa") }}
         </button>
         @if (asset.kind !== "image") {
-          <a [href]="asset.url" target="_blank" rel="noopener noreferrer">{{
-            t("Abrir aparte ↗")
-          }}</a>
+          <a [href]="asset.url" target="_blank" rel="noopener noreferrer"
+            >{{ t("Abrir aparte") }} <portfolio-icon
+          /></a>
           <a [href]="asset.url" download>{{ t("Descargar ↓") }}</a>
         }
       </nav>
@@ -525,12 +533,13 @@
     >
       <header role="presentation">
         <div class="assistant-identity">
-          <span class="ai-avatar" aria-hidden="true">⌘</span>
+          <span class="ai-avatar" aria-hidden="true">
+            <ng-container *ngTemplateOutlet="robotFace" />
+          </span>
           <div>
             <span class="tiny-label">{{ t("DONATO AQUINO BARRIOS") }}</span>
             <h2 id="demo-title">
-              {{ t("Donato") }}
-              <span class="ai-label">{{ t("Asistente de IA") }}</span>
+              {{ t("Asistente de IA") }}
             </h2>
           </div>
         </div>
@@ -544,7 +553,7 @@
       </header>
       <div
         class="assistant-scroll"
-        [attr.aria-label]="t('Conversación con Donato')"
+        [attr.aria-label]="t('Conversación con el asistente')"
       >
         <div class="ai-context-strip">
           <span class="context-dot" aria-hidden="true"></span
@@ -557,11 +566,13 @@
               class="chat-message"
               [class.from-user]="message.role === 'user'"
             >
-              <small>{{
-                message.role === "user"
-                  ? t("TU CONSULTA")
-                  : t("DONATO · ASISTENTE DE IA")
-              }}</small>
+              @if (message.answerId !== "portfolio-greeting") {
+                <small>{{
+                  message.role === "user"
+                    ? t("TU CONSULTA")
+                    : t("Asistente de IA")
+                }}</small>
+              }
               <p>
                 @if (message.parts?.length) {
                   @for (part of message.parts; track $index) {
@@ -587,7 +598,9 @@
               </p>
               @if (
                 message.mode === "professional-contact" ||
-                message.mode === "openai"
+                message.mode === "openai" ||
+                (message.answerId === "portfolio-greeting" &&
+                  conversation().length === 1)
               ) {
                 <div class="answer-actions">
                   @if (message.mode === "professional-contact") {
@@ -597,13 +610,13 @@
                         [href]="message.whatsapp"
                         target="_blank"
                         rel="noopener noreferrer"
-                        >{{ t("Abrir WhatsApp") }} ↗</a
-                      >
+                        >{{ t("Abrir WhatsApp") }} <portfolio-icon
+                      /></a>
                     }
                     @if (message.mail) {
                       <a [href]="message.mail"
-                        >{{ t("Correo electrónico") }} ↗</a
-                      >
+                        >{{ t("Correo electrónico") }} <portfolio-icon
+                      /></a>
                     }
                   } @else {
                     <button type="button" (click)="followAnswer('cv')">
@@ -645,7 +658,8 @@
           >
             <div class="options-title preferences-header">
               <strong
-                ><span class="preferences-symbol" aria-hidden="true">⚙</span
+                ><span class="preferences-symbol" aria-hidden="true"
+                  ><portfolio-icon name="settings" /></span
                 >{{ t("Preferencias") }}</strong
               ><button
                 type="button"
@@ -773,7 +787,7 @@
                 <div
                   class="blue-audio-player"
                   role="group"
-                  [attr.aria-label]="t('Reproductor de voz de Donato')"
+                  [attr.aria-label]="t('Reproductor de voz del asistente')"
                 >
                   <button
                     type="button"
@@ -783,7 +797,9 @@
                       audioPlaying() ? t('Pausar voz') : t('Reproducir voz')
                     "
                   >
-                    {{ audioPlaying() ? "Ⅱ" : "▶" }}
+                    <portfolio-icon
+                      [name]="audioPlaying() ? 'pause' : 'play'"
+                    />
                   </button>
                   <span class="audio-time"
                     >{{ audioTime(audioCurrent()) }} /
@@ -815,7 +831,7 @@
         }
         <form class="assistant-form" (ngSubmit)="askAssistant()">
           <label for="question">{{
-            t("Pregunta por mi experiencia o por programación")
+            t("Pregunta por Donato o por programación")
           }}</label>
           <div>
             <div
@@ -881,7 +897,7 @@
                         (keydown)="onSuggestionKeydown($event, index)"
                       >
                         {{ t(suggestion) }}
-                        <span aria-hidden="true">↗</span>
+                        <span aria-hidden="true"><portfolio-icon /></span>
                       </button>
                     }
                   </div>
@@ -903,7 +919,10 @@
                   : null
               "
             >
-              {{ busy() ? t("Consultando…") : t("Enviar ↗") }}
+              {{ busy() ? t("Consultando…") : t("Enviar") }}
+              @if (!busy()) {
+                <portfolio-icon />
+              }
             </button>
           </div>
         </form>
@@ -931,7 +950,7 @@
             [attr.aria-expanded]="assistantPanel() === 'settings'"
             aria-controls="assistant-settings"
           >
-            {{ t("⚙ Preferencias") }}
+            <portfolio-icon name="settings" /> {{ t("Preferencias") }}
           </button>
           <button
             type="button"

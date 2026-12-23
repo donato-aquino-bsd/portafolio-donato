@@ -1,9 +1,11 @@
+import { PortfolioIcon } from "../shared/icon.component";
 import { Component, inject, output, model } from "@angular/core";
 import { Topic } from "./catalog";
 import { PortfolioI18n } from "../shared/i18n";
 @Component({
   selector: "section[portfolioSpecialties]",
   standalone: true,
+  imports: [PortfolioIcon],
   templateUrl: "./specialties.component.html",
 })
 export class SpecialtiesSection {

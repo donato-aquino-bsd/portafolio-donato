@@ -104,7 +104,7 @@
     letter-spacing: 1px;
   }
   .topbar .monogram {
-    font-size: 22px;
+    width: 44px;
   }
 }
 /* Marca compacta y controles alineados: misma altura táctil en la cabecera. */
@@ -172,7 +172,7 @@
     letter-spacing: 0.5px;
   }
   .topbar .monogram {
-    font-size: 20px;
+    width: 40px;
   }
   .topbar .wordmark {
     gap: 5px;

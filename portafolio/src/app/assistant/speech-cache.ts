@@ -49,7 +49,11 @@ export class SpeechCache {
   }
 
   get(input: Speech): Promise<string> {
-    const key = JSON.stringify(input);
+    // Only invalidate the old introduction, keeping other conversation audio.
+    const key =
+      input.answerId === "portfolio-greeting"
+        ? JSON.stringify({ ...input, greetingVersion: 2 })
+        : JSON.stringify(input);
     const clip = this.clips.get(key);
     if (clip && clip.until > Date.now())
       return Promise.resolve(this.save(key, clip.data));

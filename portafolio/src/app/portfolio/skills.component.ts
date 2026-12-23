@@ -1,9 +1,11 @@
+import { PortfolioIcon } from "../shared/icon.component";
 import { Component, inject, output } from "@angular/core";
 import data from "../../../api/professional-experience.json";
 import { PortfolioI18n } from "../shared/i18n";
 @Component({
   selector: "section[portfolioSkills]",
   standalone: true,
+  imports: [PortfolioIcon],
   templateUrl: "./skills.component.html",
 })
 export class SkillsSection {
@@ -33,7 +35,7 @@ export class SkillsSection {
     {
       name: "Nube & entrega",
       references: ["azure"],
-      icon: "↗",
+      icon: "up",
       text: "Azure · Azure DevOps · IIS · máquinas virtuales · Docker · Git / GitHub · CI/CD · Windows / Linux · Postman",
     },
     {
@@ -51,7 +53,7 @@ export class SkillsSection {
     {
       name: "Correo e integraciones",
       references: ["email", "contact"],
-      icon: "✉",
+      icon: "mail",
       text: "Correo transaccional · SMTP · Gmail · Outlook · Microsoft Graph · HTML / CSS",
     },
   ];

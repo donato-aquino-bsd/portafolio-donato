@@ -24,12 +24,32 @@
   flex: 0 0 54px;
   display: grid;
   place-items: center;
-  border: 1px solid #65dfe4;
+  border: 1px solid #376269;
   border-radius: 17px;
-  background: linear-gradient(135deg, #26546b, #3d315f);
-  color: #9affef;
-  font-size: 32px;
-  box-shadow: inset 0 0 20px #67e8dd1a;
+  background: #0b1e2e;
+  color: #84dfd9;
+}
+.ai-avatar svg {
+  width: 90%;
+  height: 90%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-avatar svg {
+    animation: assistant-nod 5s ease-in-out infinite;
+  }
+  .ai-avatar circle {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: assistant-blink 6s ease-in-out infinite;
+  }
+}
+@keyframes assistant-nod {
+  0%, 100% { transform: translateY(1px) rotate(-2deg); }
+  50% { transform: translateY(-1px) rotate(2deg); }
+}
+@keyframes assistant-blink {
+  0%, 72%, 76%, 100% { transform: scaleY(1); }
+  74% { transform: scaleY(.16); }
 }
 .assistant-dialog h2 {
   display: flex;
@@ -39,15 +59,6 @@
   font-size: 27px;
   margin-top: 7px;
   letter-spacing: -0.5px;
-}
-.ai-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2px;
-  color: #c5c4ff;
-  padding: 5px 9px;
-  border: 1px solid #685aa0;
-  border-radius: 20px;
 }
 .assistant-dialog .tiny-label {
   color: #9daec8;
@@ -222,10 +233,6 @@
   .assistant-dialog h2 {
     font-size: 21px;
     gap: 6px;
-  }
-  .ai-label {
-    font-size: 9px;
-    padding: 4px 7px;
   }
   .ai-context-strip code {
     display: none;

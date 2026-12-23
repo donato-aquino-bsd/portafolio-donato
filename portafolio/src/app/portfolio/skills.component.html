@@ -11,7 +11,13 @@
 <div class="skills-grid">
   @for (group of skillGroups; track group.name) {
     <article class="skill-group">
-      <span class="skill-icon">{{ group.icon }}</span>
+      <span class="skill-icon">
+        @if (group.icon === "mail" || group.icon === "up") {
+          <portfolio-icon [name]="group.icon" />
+        } @else {
+          {{ group.icon }}
+        }
+      </span>
       <h3>{{ t(group.name) }}</h3>
       <p>{{ t(group.text) }}</p>
       <div class="technology-actions">
@@ -21,7 +27,7 @@
             (click)="showReference.emit(id)"
             aria-haspopup="dialog"
           >
-            {{ t(referenceName(id)) }} ↗
+            {{ t(referenceName(id)) }} <portfolio-icon />
           </button>
         }
       </div>
