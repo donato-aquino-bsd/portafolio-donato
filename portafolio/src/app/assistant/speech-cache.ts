@@ -52,7 +52,7 @@ export class SpeechCache {
     // Only invalidate the old introduction, keeping other conversation audio.
     const key =
       input.answerId === "portfolio-greeting"
-        ? JSON.stringify({ ...input, greetingVersion: 2 })
+        ? JSON.stringify({ ...input, greetingVersion: 3 })
         : JSON.stringify(input);
     const clip = this.clips.get(key);
     if (clip && clip.until > Date.now())

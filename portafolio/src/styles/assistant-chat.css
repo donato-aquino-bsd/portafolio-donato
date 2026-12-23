@@ -376,4 +376,18 @@
   .assistant-dialog .answer-actions {
     margin: 8px 0;
   }
+  .assistant-dialog .chat-message:first-child p {
+    line-height: 1.5;
+  }
+  .chat-message:first-child .answer-actions {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 5px;
+  }
+  .chat-message:first-child .answer-actions button {
+    padding: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
 }

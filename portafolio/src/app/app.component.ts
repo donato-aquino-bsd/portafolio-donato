@@ -36,7 +36,7 @@ import { TechSelect } from "./shared/tech-select";
 import { VoiceInput } from "./assistant/voice-input";
 
 const ASSISTANT_GREETING =
-  "Hola, soy el asistente de IA del portafolio de Donato Aquino Barrios.";
+  "Hola, soy el asistente de IA del portafolio de Donato Aquino Barrios. Puedo contarte sobre su experiencia, habilidades y servicios, mostrarte su CV y ayudarte a contactarlo. También puedo responder preguntas de programación. ¿En qué puedo ayudarte?";
 
 @Component({
   selector: "app-root",
