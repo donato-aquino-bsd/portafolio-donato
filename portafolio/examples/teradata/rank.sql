@@ -16,6 +16,8 @@ WITH latest AS (
  SELECT region,product_id,SUM(net_amount) AS revenue FROM latest GROUP BY region,product_id
 )
 SELECT region,product_id,revenue,
+ CAST(100.00 * revenue / NULLIF(SUM(revenue) OVER(PARTITION BY region),0)
+      AS DECIMAL(6,2)) AS share_pct,
  DENSE_RANK() OVER(PARTITION BY region ORDER BY revenue DESC) AS position_id
 FROM totals
 QUALIFY DENSE_RANK() OVER(PARTITION BY region ORDER BY revenue DESC)=1

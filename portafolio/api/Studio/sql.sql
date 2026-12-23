@@ -14,5 +14,8 @@ WITH orders(id, region, due) AS (
     ON o.id=r.order_id AND ($alternate=1 OR r.rn=1)
   GROUP BY o.id, o.region, o.due
 )
-SELECT id, region, due, paid, due-paid AS balance
+SELECT id, region, due, paid, due-paid AS balance,
+       SUM(MAX(due-paid,0)) OVER (PARTITION BY region) AS region_due,
+       CASE WHEN due>paid THEN 'COLLECT'
+            WHEN due<paid THEN 'REVIEW' ELSE 'CLOSED' END AS action
 FROM ledger ORDER BY id;

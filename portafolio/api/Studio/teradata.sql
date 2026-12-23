@@ -10,5 +10,11 @@ WITH sales(region, product, receipt, rev, amount) AS (
          DENSE_RANK() OVER (PARTITION BY region ORDER BY SUM(amount) DESC) AS position
   FROM versions WHERE rn=1 GROUP BY region, product
 )
-SELECT * FROM ranked WHERE position<=1+$alternate
+SELECT region, product, revenue, position, share_pct
+FROM (
+  SELECT *, ROUND(100.0*revenue /
+    NULLIF(SUM(revenue) OVER (PARTITION BY region),0), 2) AS share_pct
+  FROM ranked
+)
+WHERE position<=1+$alternate
 ORDER BY region, position, product;

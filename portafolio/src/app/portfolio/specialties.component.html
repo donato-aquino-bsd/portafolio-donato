@@ -64,10 +64,10 @@
         </div>
         <button
           class="project-link"
-          (click)="showStudio.emit('commerce')"
+          (click)="showReference.emit('frontend')"
           aria-haspopup="dialog"
         >
-          {{ t("Gestionar pedidos") }} <span><portfolio-icon /></span>
+          {{ t("Ver experiencia") }} <span><portfolio-icon /></span>
         </button>
       </div>
     </article>
@@ -107,10 +107,10 @@
         </div>
         <button
           class="project-link"
-          (click)="showStudio.emit('sql')"
+          (click)="showReference.emit('backend')"
           aria-haspopup="dialog"
         >
-          {{ t("Consultar datos") }} <span><portfolio-icon /></span>
+          {{ t("Ver experiencia") }} <span><portfolio-icon /></span>
         </button>
       </div>
     </article>
@@ -145,6 +145,14 @@
           ><span>{{ t("Contexto") }}</span
           ><span>{{ t("Voz") }}</span>
         </div>
+        <button
+          type="button"
+          class="project-link"
+          (click)="showReference.emit('ai')"
+          aria-haspopup="dialog"
+        >
+          {{ t("Ver experiencia") }} <portfolio-icon />
+        </button>
         <button class="project-link" (click)="showAssistant.emit()">
           {{ t("Consultar al asistente") }} <span><portfolio-icon /></span>
         </button>
@@ -187,7 +195,7 @@
             <button
               type="button"
               aria-haspopup="dialog"
-              (click)="showStudio.emit(lab.id)"
+              (click)="showReference.emit(lab.id)"
             >
               <strong>{{ lab.label }} <portfolio-icon /></strong
               ><small>{{ t(lab.detail) }}</small>

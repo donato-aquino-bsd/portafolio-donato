@@ -28,3 +28,36 @@ for (const [id, [column, primary, secondary]] of Object.entries(reports)) {
 }
 test("Unknown report", async () =>
   assert.equal((await fetch(origin + "/api/studio/unknown")).status, 404));
+
+test("Latest payments and collections by region", async () => {
+  const { rows } = await (await fetch(origin + "/api/studio/sql")).json();
+  assert.deepEqual(
+    rows.map((r) => [r.region_due, r.action]),
+    [
+      [3000, "CLOSED"],
+      [3000, "COLLECT"],
+      [4000, "REVIEW"],
+      [4000, "COLLECT"],
+    ],
+  );
+});
+test("Rank ties preserve regional denominators", async () => {
+  const { rows } = await (await fetch(origin + "/api/studio/teradata")).json();
+  assert.deepEqual(
+    rows.map((r) => [r.position, r.share_pct]),
+    [
+      [1, 40.91],
+      [1, 40.91],
+      [1, 77.78],
+    ],
+  );
+});
+test("Audit excludes rolled-back changes", async () => {
+  const { rows } = await (
+    await fetch(origin + "/api/studio/triggers?alternate=true")
+  ).json();
+  assert.deepEqual(
+    rows.map((r) => r.change_pct),
+    [-25, -50, 250],
+  );
+});

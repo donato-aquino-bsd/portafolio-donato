@@ -30,7 +30,7 @@ export class ExperienceSection {
       "M3 10a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 3l-2-3m0 6v-6h6",
     contact: "M2 5h20v14H2ZM2 6l10 8L22 6",
   };
-  readonly showStudio = output<string>();
+
   readonly caseStudies = data.cases;
   readonly showReference = output<string>();
 }

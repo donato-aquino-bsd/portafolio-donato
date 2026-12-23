@@ -13,8 +13,8 @@ import catalog from "../../../api/professional-experience.json";
 import { files, scenarios } from "./generated";
 import { Orders } from "./orders.component";
 
-type Row = Record<string, unknown>;
 import { reports } from "./reports";
+type Row = Record<string, unknown>;
 @Component({
   selector: "portfolio-studio",
   imports: [Orders],
@@ -59,11 +59,24 @@ export class Studio implements OnInit, OnDestroy {
   readonly alternate = signal(false);
   readonly output = signal<Row[]>([]);
   readonly elapsed = signal(0);
+  readonly limit = signal<number | undefined>(undefined);
   readonly batch = computed(() =>
-    scenarios[this.id() as keyof typeof scenarios]?.(this.alternate()),
+    scenarios[this.id() as keyof typeof scenarios]?.(this.limit()),
   );
   readonly tables = computed<Row[][]>(() =>
     this.report() ? [this.output()] : [this.batch().rows, this.batch().results],
+  );
+  readonly balance = computed(() =>
+    this.output().reduce<{ due: number; excess: number }>(
+      (totals, row) => {
+        const value = Number(row["balance"]);
+        return {
+          due: totals.due + Math.max(0, value),
+          excess: totals.excess + Math.max(0, -value),
+        };
+      },
+      { due: 0, excess: 0 },
+    ),
   );
   readonly peak = computed(() =>
     Math.max(1, ...this.output().map((r) => Number(r[this.report().metric]))),

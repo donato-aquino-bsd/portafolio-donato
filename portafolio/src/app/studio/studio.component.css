@@ -250,3 +250,71 @@ code > span > span {
 .bar span {
   font: 600 13px/1.6 monospace;
 }
+
+.engine-note {
+  font: 13px/1.4 monospace;
+  color: #9ac6ee;
+  margin: 14px 0 0;
+}
+.balances {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.balances div {
+  padding: 12px;
+  border-radius: 10px;
+  background: #11394a;
+  color: #b9e1ec;
+  font-size: 13px;
+}
+.balances strong {
+  display: block;
+  color: #7cf3df;
+  font: 600 22px/1.4 monospace;
+}
+.balances div + div {
+  background: #352e31;
+  color: #ffdcba;
+}
+.balances div + div strong {
+  color: #ffc282;
+}
+.audit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #29425a;
+}
+.audit span {
+  color: #eefaff;
+}
+.audit b:last-child {
+  color: #ffc282;
+}
+.audit b.positive:last-child {
+  color: #7cf3df;
+}
+.plot[data-type="teradata"] i {
+  background: linear-gradient(90deg, #846de2, #d4afff);
+}
+
+.stepper {
+  padding: 14px;
+  background: #081929;
+  border-radius: 12px;
+  color: #a9e6f7;
+}
+.stepper input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  accent-color: #77ecd5;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

@@ -191,7 +191,7 @@
     id="proyectos"
     class="section shell"
     portfolioSpecialties
-    (showStudio)="openStudio($event, viewer)"
+    (showReference)="openReference($event)"
     [(topic)]="topic"
     (showAssistant)="openDemo('assistant')"
   ></section>
@@ -199,7 +199,6 @@
     id="experiencia"
     class="section experience-section"
     portfolioExperience
-    (showStudio)="openStudio($event, viewer)"
     (showReference)="openReference($event)"
   ></section>
   <section
@@ -248,143 +247,8 @@
 }
 
 @if (reference(); as entry) {
-  <div
-    class="dialog-backdrop reference-backdrop"
-    assistantViewport
-    (click)="closeReference()"
-  >
-    <section
-      class="media-dialog reference-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="reference-title"
-      (click)="$event.stopPropagation()"
-      (keydown)="dialogKeydown($event)"
-    >
-      <header role="presentation">
-        <div>
-          <span class="tiny-label">{{ t("EXPERIENCIA Y REFERENCIAS") }}</span>
-          <h2 id="reference-title">{{ t(entry.name) }}</h2>
-        </div>
-        <button
-          type="button"
-          class="close"
-          (click)="closeReference()"
-          [attr.aria-label]="t('Cerrar referencia')"
-        >
-          ×
-        </button>
-      </header>
-      <div
-        class="reference-content"
-        tabindex="0"
-        [attr.aria-label]="t('Contenido de la referencia')"
-      >
-        <section>
-          <h3>
-            {{ t(isTechnology(entry.id) ? "¿Qué es?" : "¿Qué resuelve?") }}
-          </h3>
-          <p>{{ t(entry.concept) }}</p>
-        </section>
-        <section>
-          <h3>{{ t("Cómo lo he trabajado") }}</h3>
-          <p>{{ t(entry.applied) }}</p>
-        </section>
-        @if (entry.versions) {
-          <section class="reference-version">
-            <h3>{{ t("Versiones verificadas") }}</h3>
-            <p>{{ t(entry.versions) }}</p>
-          </section>
-        }
-        <div class="reference-links">
-          @if (entry.id === "angular" || entry.id === "mvc") {
-            <button
-              type="button"
-              class="launch-studio"
-              (click)="openStudio('commerce', viewer)"
-            >
-              {{ t("Gestionar pedidos") }}
-            </button>
-          }
-          @if (
-            entry.id === "dotnet" ||
-            entry.id === "mvc" ||
-            entry.id === "enterprise"
-          ) {
-            <button
-              type="button"
-              class="launch-studio"
-              (click)="openStudio('sql', viewer)"
-            >
-              {{ t("Consultar datos") }}
-            </button>
-          }
-          <button
-            class="launch-studio"
-            type="button"
-            aria-haspopup="dialog"
-            (click)="openStudio(entry.id, viewer)"
-          >
-            {{ t("Probar ejemplo") }}
-          </button>
-          <a
-            [href]="githubExample(entry.id)"
-            target="_blank"
-            rel="noopener noreferrer"
-            >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
-          /></a>
-        </div>
-        <div class="tags reference-tech-tags">
-          @for (tag of entry.stack; track tag) {
-            @if (officialLink(tag); as url) {
-              <a
-                [href]="url"
-                target="_blank"
-                rel="noopener noreferrer"
-                [attr.title]="t('Documentación oficial') + ' · ' + tag"
-                >{{ tag }} <span aria-hidden="true"><portfolio-icon /></span
-              ></a>
-            } @else {
-              <span>{{ tag }}</span>
-            }
-          }
-        </div>
-        @if (entry.code.length) {
-          <section>
-            <h3>{{ t("Código público relacionado") }}</h3>
-            <p class="reference-caption">
-              {{
-                t(
-                  "Estos enlaces muestran código de este portafolio; no exponen repositorios de clientes."
-                )
-              }}
-            </p>
-            <div class="reference-links">
-              @for (link of entry.code; track link.url) {
-                <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-                  >{{ t(link.label) }} <portfolio-icon
-                /></a>
-              }
-            </div>
-          </section>
-        }
-        @if (entry.sources.length) {
-          <section>
-            <h3>{{ t("Referencias oficiales") }}</h3>
-            <div class="reference-links">
-              @for (link of entry.sources; track link.url) {
-                <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-                  >{{ t(link.label) }} <portfolio-icon
-                /></a>
-              }
-            </div>
-          </section>
-        }
-      </div>
-    </section>
-  </div>
+  <reference-viewer [entry]="entry" (closed)="closeReference()" />
 }
-
 @if (media(); as asset) {
   <div class="dialog-backdrop media-backdrop" (click)="closeMedia()">
     <section
@@ -997,32 +861,3 @@
     </section>
   </div>
 }
-
-<dialog
-  #viewer
-  class="studio-dialog"
-  aria-labelledby="studio-name"
-  (close)="closeStudio()"
->
-  <header>
-    <strong id="studio-name">{{ t("Demostración interactiva") }}</strong>
-    <button
-      type="button"
-      autofocus
-      class="studio-close"
-      (click)="viewer.close()"
-      [attr.aria-label]="t('Cerrar')"
-    >
-      ×
-    </button>
-  </header>
-  @defer (when studioId()) {
-    @if (studioId()) {
-      <portfolio-studio [id]="studioId()" />
-    }
-  } @loading {
-    <p role="status">{{ t("Cargando…") }}</p>
-  } @error {
-    <p role="alert">{{ t("No se pudo cargar. Inténtalo de nuevo.") }}</p>
-  }
-</dialog>

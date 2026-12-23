@@ -6,17 +6,12 @@ import { Waveform } from "./assistant/waveform";
 import { ContactSection } from "./contact/contact.component";
 import { ValuesSection } from "./portfolio/values.component";
 import { SkillsSection } from "./portfolio/skills.component";
-import { Studio } from "./studio/studio.component";
-import { githubExample } from "./portfolio/github";
+import { ReferenceViewer } from "./portfolio/reference-viewer.component";
+import { guideFor, Guide, technologies } from "./portfolio/reference-guide";
 import { ExperienceSection } from "./portfolio/experience.component";
 import { SpecialtiesSection } from "./portfolio/specialties.component";
 import { Atmosphere } from "./shared/atmosphere.component";
-import {
-  ExperienceReference,
-  Topic,
-  MediaAsset,
-  mediaAssets,
-} from "./portfolio/catalog";
+import { Topic, MediaAsset, mediaAssets } from "./portfolio/catalog";
 import { SpeechCache } from "./assistant/speech-cache";
 import {
   Component,
@@ -35,8 +30,7 @@ import { FormsModule } from "@angular/forms";
 import { PdfViewer } from "./cv/pdf-viewer";
 import { DraggableFab } from "./assistant/draggable-fab";
 import { PortfolioI18n } from "./shared/i18n";
-import experienceData from "../../api/professional-experience.json";
-import { technologyLinks } from "./portfolio/technology-links";
+
 import { TechSelect } from "./shared/tech-select";
 import { VoiceInput } from "./assistant/voice-input";
 
@@ -57,7 +51,7 @@ const ASSISTANT_GREETING =
     ValuesSection,
     SkillsSection,
     ExperienceSection,
-    Studio,
+    ReferenceViewer,
 
     SpecialtiesSection,
     Atmosphere,
@@ -145,28 +139,8 @@ export class AppComponent {
         document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(),
       );
   }
-  readonly technologies: ExperienceReference[] = experienceData.technologies;
-  readonly caseStudies: ExperienceReference[] = experienceData.cases;
-  readonly reference = signal<ExperienceReference | null>(null);
-  readonly githubExample = githubExample;
-  readonly studioId = signal("");
-  private previousOverflow = "";
-  private studioTrigger?: HTMLElement;
-  openStudio(id: string, dialog: HTMLDialogElement) {
-    this.studioTrigger = document.activeElement as HTMLElement;
-    this.previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    this.studioId.set(id);
-    dialog.showModal();
-  }
-  closeStudio() {
-    this.studioId.set("");
-    document.body.style.overflow = this.previousOverflow;
-    this.studioTrigger?.focus({ preventScroll: true });
-  }
-  officialLink(tag: string) {
-    return technologyLinks[tag] ?? null;
-  }
+  readonly technologies = technologies;
+  readonly reference = signal<Guide | null>(null);
   readonly cvText = signal(false);
   readonly cvFailed = signal(false);
   readonly cvLocale = computed(() =>
@@ -377,23 +351,8 @@ export class AppComponent {
         ?.focus(),
     );
   }
-  isTechnology(id: string) {
-    return this.technologies.some((item) => item.id === id);
-  }
   openReference(id: string) {
-    const entry = [...this.technologies, ...this.caseStudies].find(
-      (item) => item.id === id,
-    );
-    if (!entry) return;
-    this.lastTrigger = document.activeElement as HTMLElement;
-
-    this.reference.set(entry);
-    document.body.style.overflow = "hidden";
-    setTimeout(() =>
-      document
-        .querySelector<HTMLButtonElement>(".reference-dialog .close")
-        ?.focus(),
-    );
+    this.reference.set(guideFor(id));
   }
   closeReference() {
     this.reference.set(null);
@@ -402,11 +361,6 @@ export class AppComponent {
       url.searchParams.delete("ejemplo");
       history.replaceState(history.state, "", url);
     }
-    document.body.style.overflow = "";
-    setTimeout(() => {
-      if (this.lastTrigger?.isConnected)
-        this.lastTrigger.focus({ preventScroll: true });
-    });
   }
   changeCvLanguage(language: string) {
     if (this.media()?.kind !== "pdf" || !["es", "en"].includes(language))
@@ -519,7 +473,6 @@ export class AppComponent {
         return;
       }
       if (this.media()) this.closeMedia();
-      else if (this.reference()) this.closeReference();
       else this.closeDemo();
       return;
     }

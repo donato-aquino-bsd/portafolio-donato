@@ -35,7 +35,11 @@
         )
       }}
     } @else {
-      {{ t(entry()!.concept) }}
+      {{
+        t(
+          "Cambia el número de registros para comparar la entrada con el resultado."
+        )
+      }}
     }
   </p>
   <div class="switches">
@@ -71,22 +75,50 @@
             <span>GET</span> /api/studio/{{ id() }}?alternate={{ alternate() }}
           </div>
         }
-        <div class="modes">
-          @for (mode of [false, true]; track mode) {
-            <button
-              type="button"
-              [attr.aria-pressed]="alternate() === mode"
-              (click)="run(mode)"
+        @if (report(); as config) {
+          <div class="modes">
+            @for (mode of [false, true]; track mode) {
+              <button
+                type="button"
+                [attr.aria-pressed]="alternate() === mode"
+                (click)="run(mode)"
+              >
+                {{ t(mode ? config.alternate : config.primary) }}
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="stepper">
+            <label for="batch-range"
+              >{{ t("Procesar paso a paso") }} · {{ batch().rows.length }} /
+              {{ batch().total }}</label
             >
-              {{
-                t(
-                  (mode ? report()?.alternate : report()?.primary) ??
-                    (mode ? "Sin última fila" : "Lote completo")
-                )
-              }}
-            </button>
-          }
-        </div>
+            <input
+              id="batch-range"
+              type="range"
+              min="1"
+              [max]="batch().total"
+              [value]="batch().rows.length"
+              #range
+              (input)="limit.set(range.valueAsNumber)"
+            />
+            <div class="modes">
+              <button type="button" (click)="limit.set(1)">
+                {{ t("Primer registro") }}
+              </button>
+              <button
+                type="button"
+                [disabled]="batch().rows.length === batch().total"
+                (click)="limit.set(batch().rows.length + 1)"
+              >
+                {{ t("Siguiente registro") }}
+              </button>
+              <button type="button" (click)="limit.set(undefined)">
+                {{ t("Lote completo") }}
+              </button>
+            </div>
+          </div>
+        }
         @if (report()) {
           <div class="run">
             <button
@@ -107,22 +139,58 @@
             </span>
           </div>
           @if (output().length) {
-            <div class="plot" dir="ltr">
-              <strong>{{ report().topic }} · {{ report().metric }}</strong>
-              @for (row of output(); track $index) {
-                <div class="bar">
-                  <span
-                    >{{ row[keys(output())[0]] }}
-                    @if (id() === "teradata") {
-                      · {{ row["product"] }}
-                    }
-                    @if (id() === "hadoop") {
-                      · {{ row["day"] }}
-                    }
-                  </span>
-                  <div><i [style.width.%]="width(row)"></i></div>
-                  <b>{{ row[report().metric] }}</b>
+            @if (id() === "sql") {
+              <div class="balances">
+                <div>
+                  {{ t("Por cobrar") }}<strong>{{ balance().due }}</strong>
                 </div>
+                <div>
+                  {{ t("Pagos en exceso")
+                  }}<strong>{{ balance().excess }}</strong>
+                </div>
+              </div>
+            }
+            <div class="plot" dir="ltr" [attr.data-type]="id()">
+              @if (id() === "triggers") {
+                <strong>SKU · {{ t("Antes y después") }}</strong>
+                @for (row of output(); track $index) {
+                  <div class="audit">
+                    <b>#{{ row["sku"] }}</b
+                    ><span>{{ row["old_qty"] }} → {{ row["new_qty"] }}</span
+                    ><b [class.positive]="+$any(row['delta']) > 0"
+                      >{{ row["change_pct"] }} %</b
+                    >
+                  </div>
+                }
+              } @else if (id() === "teradata") {
+                <strong>DENSE_RANK · {{ t("Participación regional") }}</strong>
+                @for (row of output(); track $index) {
+                  <div class="bar">
+                    <span
+                      >#{{ row["position"] }} · {{ row["region"]
+                      }}{{ row["product"] }}</span
+                    >
+                    <div><i [style.width.%]="row['share_pct']"></i></div>
+                    <b>{{ row["share_pct"] }}%</b>
+                  </div>
+                }
+              } @else {
+                <strong>{{ report().topic }} · {{ report().metric }}</strong>
+                @for (row of output(); track $index) {
+                  <div class="bar">
+                    <span
+                      >{{ row[keys(output())[0]] }}
+                      @if (id() === "teradata") {
+                        · {{ row["product"] }}
+                      }
+                      @if (id() === "hadoop") {
+                        · {{ row["day"] }}
+                      }
+                    </span>
+                    <div><i [style.width.%]="width(row)"></i></div>
+                    <b>{{ row[report().metric] }}</b>
+                  </div>
+                }
               }
             </div>
           }
@@ -169,6 +237,17 @@
           </button>
         }
       </div>
+      @if (report()) {
+        <p class="engine-note">
+          {{
+            tab() === 0
+              ? t("Código de referencia")
+              : tab() === 1
+                ? t("Consulta ejecutada")
+                : "ASP.NET MVC · API"
+          }}
+        </p>
+      }
       <pre
         tabindex="0"
         dir="ltr"

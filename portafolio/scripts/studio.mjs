@@ -18,9 +18,15 @@ const imports = [],
   runs = [];
 for (const [id, name] of Object.entries(native)) {
   files[id] = {
+    [{
+      sql: "SQL Server",
+      triggers: "T-SQL",
+      teradata: "Teradata",
+      warehouse: "SCD 2",
+      hadoop: "Python",
+    }[id]]: read("examples/" + id + "/" + name),
     SQLite: read("api/Studio/" + id + ".sql"),
     "C# · MVC": read("api/Studio/StudioController.cs"),
-    [name]: read("examples/" + id + "/" + name),
   };
 }
 for (const { id } of [...data.cases, ...data.technologies]) {
@@ -31,9 +37,9 @@ for (const { id } of [...data.cases, ...data.technologies]) {
   );
   runs.push(
     id +
-      ": (last:boolean)=>{const rows=" +
+      ": (limit?:number)=>{const all=" +
       id +
-      ".rows.slice(0,last? -1:undefined);return {rows,results:" +
+      ".rows;const rows=all.slice(0,limit);return {total:all.length,rows,results:" +
       id +
       ".processBatch(rows)}}",
   );

@@ -1,0 +1,155 @@
+@let item = entry();
+<dialog
+  #panel
+  class="studio-dialog"
+  aria-labelledby="reference-title"
+  (close)="closed.emit()"
+  (click)="$event.target === panel && panel.close()"
+>
+  <header>
+    <div>
+      <span class="tiny-label">{{
+        t(
+          item.id === "hadoop"
+            ? "Laboratorio de datos"
+            : "EXPERIENCIA Y REFERENCIAS"
+        )
+      }}</span>
+      <h2 id="reference-title">{{ t(item.name) }}</h2>
+    </div>
+    <button
+      type="button"
+      class="studio-close"
+      autofocus
+      [attr.aria-label]="t('Cerrar referencia')"
+      (click)="panel.close()"
+    >
+      ×
+    </button>
+  </header>
+  <div class="views">
+    <button
+      type="button"
+      [attr.aria-pressed]="!showingDemo()"
+      (click)="showingDemo.set(false)"
+    >
+      {{ t(item.id === "hadoop" ? "¿Qué es?" : "Experiencia") }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="showingDemo()"
+      (click)="preview()"
+    >
+      {{ t("Ejemplo interactivo") }}
+    </button>
+  </div>
+  <div
+    class="guide"
+    tabindex="0"
+    [hidden]="showingDemo()"
+    [attr.aria-label]="t('Contenido de la referencia')"
+  >
+    <div class="columns">
+      <article>
+        <section>
+          <h3>{{ t(item.technology ? "¿Qué es?" : "¿Qué resuelve?") }}</h3>
+          <p>{{ t(item.concept) }}</p>
+        </section>
+        <section>
+          <h3>{{ t("Cómo se aplica") }}</h3>
+          <p>{{ t(item.application) }}</p>
+        </section>
+        <section>
+          <h3>
+            {{
+              t(
+                item.id === "hadoop"
+                  ? "Cómo funciona este ejemplo"
+                  : "Cómo lo he aplicado"
+              )
+            }}
+          </h3>
+          <p>{{ t(item.applied) }}</p>
+          @if (item.examples.length) {
+            <ul>
+              @for (line of item.examples; track line) {
+                <li>{{ t(line) }}</li>
+              }
+            </ul>
+          }
+        </section>
+        @if (item.versions) {
+          <section>
+            <h3>{{ t("Versiones verificadas") }}</h3>
+            <p>{{ t(item.versions) }}</p>
+          </section>
+        }
+      </article>
+      <aside>
+        <div class="sample">
+          <div class="stack">
+            @for (tag of item.stack; track tag) {
+              @if (docs[tag]; as url) {
+                <a [href]="url" target="_blank" rel="noopener noreferrer">{{
+                  tag
+                }}</a>
+              } @else {
+                <span>{{ tag }}</span>
+              }
+            }
+          </div>
+          <button type="button" (click)="preview(item.demo)">
+            {{ t("Probar ejemplo") }} <span aria-hidden="true">→</span>
+          </button>
+          @if (item.id === "angular" || item.id === "mvc") {
+            <button type="button" (click)="preview('commerce')">
+              {{ t("Gestionar pedidos") }}
+            </button>
+          }
+          @if (
+            item.id === "mvc" ||
+            item.id === "dotnet" ||
+            item.id === "enterprise"
+          ) {
+            <button type="button" (click)="preview('sql')">
+              {{ t("Consultar datos") }}
+            </button>
+          }
+        </div>
+        <section>
+          <h3>{{ t("Código público relacionado") }}</h3>
+          <a
+            [href]="github(item.demo)"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ t("Ver ejemplo en GitHub") }}</a
+          >
+          @for (link of item.code; track link.url) {
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{
+              t(link.label)
+            }}</a>
+          }
+        </section>
+        @if (item.sources.length) {
+          <section>
+            <h3>{{ t("Referencias oficiales") }}</h3>
+            @for (link of item.sources; track link.url) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{
+                t(link.label)
+              }}</a>
+            }
+          </section>
+        }
+      </aside>
+    </div>
+  </div>
+  @defer (when selected()) {
+    @for (id of [selected()]; track id) {
+      <portfolio-studio [id]="id" [hidden]="!showingDemo()" />
+    }
+  } @loading {
+    <p role="status">{{ t("Cargando…") }}</p>
+  } @error {
+    <p role="alert">{{ t("No se pudo cargar. Inténtalo de nuevo.") }}</p>
+  }
+</dialog>

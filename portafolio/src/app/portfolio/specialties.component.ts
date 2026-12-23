@@ -15,7 +15,7 @@ export class SpecialtiesSection {
   t(text: string) {
     return this.i18n.t(text);
   }
-  readonly showStudio = output<string>();
+  readonly showReference = output<string>();
   readonly architectureSource = architectureSource;
   readonly dataLabs = [
     { id: "sql", label: "SQL Server", detail: "Consultas y ventanas" },

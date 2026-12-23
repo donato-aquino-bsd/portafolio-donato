@@ -1,6 +1,6 @@
 import { PortfolioIcon } from "../shared/icon.component";
 import { Component, inject, output } from "@angular/core";
-import data from "../../../api/professional-experience.json";
+import { guideFor } from "./reference-guide";
 import { PortfolioI18n } from "../shared/i18n";
 @Component({
   selector: "section[portfolioSkills]",
@@ -28,7 +28,7 @@ export class SkillsSection {
     },
     {
       name: "Datos & DWH",
-      references: ["sql", "teradata", "etl"],
+      references: ["sql", "triggers", "teradata", "warehouse", "etl"],
       icon: "▥",
       text: "Data Warehouse · SQL Server · Teradata · T-SQL · PostgreSQL · MySQL · SSIS / DTSX · SQL Server Agent",
     },
@@ -59,9 +59,6 @@ export class SkillsSection {
   ];
   readonly showReference = output<string>();
   referenceName(id: string) {
-    return (
-      [...data.technologies, ...data.cases].find((item) => item.id === id)
-        ?.name ?? ""
-    );
+    return guideFor(id)?.name ?? "";
   }
 }
