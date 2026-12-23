@@ -23,3 +23,11 @@ Configurar mediante variables de entorno `PortfolioAi__ApiKey`, modelos de conve
 6. Registrar el commit, el identificador de imagen, la configuración privada y el estado observado. Conservar la imagen previa para volver a ella si falla la nueva.
 
 Los dominios, destinos y verificaciones del entorno del titular se documentan en el respaldo privado. La configuración de publicación no modifica el entorno de desarrollo ni otras aplicaciones.
+
+## Traslado entre servidores
+
+Referencia: #Donato-nato9297. Para conservar una publicación existente, exportar la imagen con `docker save`, transferirla y comprobar su SHA-256 antes de `docker load`. Registrar también la configuración externa, montajes y versión de la imagen; no incluir secretos en la imagen o en Git.
+
+Conservar la raíz del contenedor de solo lectura, `cap_drop: [ALL]`, las opciones de seguridad y un directorio temporal limitado. Publicar el puerto de la API sólo en loopback, detrás del proxy HTTPS. Validar la nueva instancia antes de cambiar DNS; detener la anterior y conservarla hasta confirmar el corte. No mantener dos instancias procesando solicitudes durante una reversión.
+
+Los accesos, Compose del titular, evidencia de migración y cadena cifrada de recuperación se guardan únicamente en el respaldo privado. Antes de arrancar una copia, aplicar todos sus suplementos vigentes. Este procedimiento no crea una sincronización continua ni copia externa programada.
