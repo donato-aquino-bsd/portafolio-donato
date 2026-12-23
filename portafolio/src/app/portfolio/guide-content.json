@@ -1,0 +1,145 @@
+{
+  "frontend": {
+    "steps": [
+      "El HTML semántico define la estructura y CSS Grid o Flexbox adapta la distribución al espacio disponible. TypeScript coordina los eventos y los estados de carga, error y confirmación para que cada acción tenga una respuesta visible."
+    ],
+    "alternative": "En una pantalla con muchos controles, definiría el orden de foco y probaría cada operación con teclado, lector de pantalla y pantalla táctil."
+  },
+  "backend": {
+    "steps": [
+      "Una API REST define rutas, datos de entrada y códigos de respuesta. El servidor valida el contrato, comprueba los permisos sobre el recurso y delega las reglas de negocio en servicios que coordinan el acceso a datos."
+    ],
+    "alternative": "Si una operación modificara el pedido y el inventario en la misma base, usaría una transacción para confirmar ambos cambios o revertirlos juntos."
+  },
+  "sql": {
+    "steps": [
+      "En SQL Server, las claves y restricciones mantienen la integridad entre tablas. Para optimizar un reporte se revisa el plan de ejecución, se comparan las lecturas lógicas y se comprueba si los índices sirven a los filtros y las uniones."
+    ],
+    "alternative": "Si creciera el historial de pedidos, probaría un índice por cliente y fecha. Mediría la mejora en consultas y el coste adicional de escritura antes de adoptarlo.",
+    "history": "Tengo más de cinco años de experiencia con SQL. En sistemas empresariales he modelado tablas, desarrollado procedimientos almacenados y vistas, revisado índices y optimizado consultas para reportes y procesos de integración."
+  },
+  "triggers": {
+    "steps": [
+      "Con T-SQL se crean procedimientos parametrizados para consultar y actualizar conjuntos de filas. En una auditoría, un trigger puede comparar las tablas lógicas inserted y deleted para registrar los cambios de toda una sentencia, incluso cuando afecta varios productos."
+    ],
+    "alternative": "Si el registro de auditoría fuera obligatorio, lo guardaría en la misma transacción y probaría que una reversión elimine también las entradas de auditoría."
+  },
+  "teradata": {
+    "steps": [
+      "En Teradata, la elección del índice primario influye en cómo se distribuyen las filas. Al analizar una consulta con EXPLAIN se revisan las uniones y la redistribución de datos. Las funciones de ventana permiten calcular posiciones y porcentajes sin perder el detalle de cada producto."
+    ],
+    "alternative": "Si una región concentrara la mayoría de las ventas, comprobaría el reparto de filas entre las unidades de procesamiento antes de cambiar la clave de distribución."
+  },
+  "warehouse": {
+    "steps": [
+      "El diseño empieza por definir qué representa cada fila de la tabla de hechos, por ejemplo, una línea de venta. Las dimensiones aportan contexto de producto, cliente y fecha. Cuando cambia una categoría, el historial de vigencias permite reconstruir el reporte de un periodo anterior."
+    ],
+    "alternative": "Si llegaran ventas con retraso, buscaría la versión vigente en la fecha de la operación y separaría los registros sin correspondencia para revisarlos."
+  },
+  "hadoop": {
+    "steps": [
+      "HDFS reparte los archivos en bloques y MapReduce procesa los registros por etapas. La primera fase emite pares de clave y valor. El sistema reúne los valores de cada clave para que los reductores calculen resultados parciales o totales."
+    ],
+    "alternative": "Para movimientos duplicados usaría dos agrupaciones, primero por identificador de evento y después por región y fecha. Validaría el resultado local antes de distribuir la carga."
+  },
+  "etl": {
+    "steps": [
+      "En SSIS, el flujo de control de un paquete DTSX coordina las tareas y sus dependencias. El flujo de datos extrae registros del origen, convierte tipos y contrasta claves con un catálogo mediante Lookup. Conditional Split separa las filas válidas de las que requieren revisión antes de cargar el destino."
+    ],
+    "alternative": "Para cargas incrementales guardaría la última marca de tiempo confirmada y un identificador de lote. Si fallara una ejecución, podría reprocesarla sin duplicar movimientos.",
+    "history": "He diseñado paquetes DTSX con SSIS para integrar datos en almacenes de información. He supervisado las ejecuciones en SQL Server Agent y analizado incidencias de carga para mantener actualizados los reportes."
+  },
+  "dotnet": {
+    "steps": [
+      "En ASP.NET Core, los controladores reciben solicitudes HTTP y delegan la lógica a servicios mediante inyección de dependencias. El acceso asíncrono a datos permite esperar la respuesta de SQL sin mantener ocupado un hilo de la aplicación."
+    ],
+    "alternative": "Si dos usuarios editaran el mismo registro, usaría un token de concurrencia para detectar conflictos antes de sobrescribir cambios."
+  },
+  "mvc": {
+    "steps": [
+      "En MVC, el controlador recibe la acción, valida la entrada y llama al servicio de negocio. Un modelo de vista reúne solo los campos que necesita la pantalla. La vista presenta esos datos y los errores de validación."
+    ],
+    "alternative": "Si varias áreas compartieran un formulario, definiría modelos de vista por operación y verificaría los permisos en el servidor."
+  },
+  "azure": {
+    "steps": [
+      "El despliegue de una API en Azure requiere separar la configuración por entorno, definir permisos y elegir entre servicios administrados, contenedores o máquinas virtuales. Las métricas de latencia y errores permiten evaluar cada publicación."
+    ],
+    "alternative": "Ante picos de tráfico, probaría el escalado con límites de capacidad y periodos de espera para evitar cambios continuos."
+  },
+  "ai": {
+    "steps": [
+      "El servidor identifica la intención de la pregunta, selecciona fuentes autorizadas y prepara el contexto que recibe el modelo. Después valida la respuesta y los enlaces antes de ofrecer acciones como consultar un documento o iniciar el contacto."
+    ],
+    "alternative": "Para ampliar la base de conocimiento, evaluaría la búsqueda semántica con preguntas de prueba y mediría cuántas respuestas se apoyan en la fuente correcta.",
+    "history": "Llevo aproximadamente dos años integrando IA, con un nivel intermedio. He desarrollado asistentes que combinan contexto conversacional y bases de conocimiento. En este portafolio integré preguntas por voz, transcripción, respuestas de texto y reproducción de audio."
+  },
+  "email": {
+    "steps": [
+      "El servidor construye el mensaje con una plantilla, valida adjuntos y define remitente y dirección de respuesta. Después lo entrega por SMTP o una API y registra si el proveedor lo aceptó, lo rechazó o pidió reintentar."
+    ],
+    "alternative": "Con muchos envíos, usaría una cola con límites de reintentos y seguimiento por destinatario para aislar los fallos."
+  },
+  "commerce": {
+    "steps": [
+      "El catálogo identifica cada variante mediante un SKU. Al confirmar un pedido, el servidor recalcula promociones, valida existencias y reserva unidades en una transacción para evitar ventas por encima del inventario."
+    ],
+    "alternative": "Si dos compras compitieran por la última unidad, condicionaría la actualización al saldo disponible y devolvería la cantidad pendiente."
+  },
+  "learning": {
+    "steps": [
+      "Un portal vincula usuarios, equipos y cursos mediante roles y permisos. Registra los intentos por módulo y evalúa los requisitos de aprobación para calcular el avance sin contar dos veces una actividad."
+    ],
+    "alternative": "Si cambiara el temario, guardaría la versión del curso asociada a cada inscripción para conservar el historial."
+  },
+  "automation": {
+    "steps": [
+      "Un servicio programado selecciona trabajos pendientes, registra el avance y clasifica los fallos. Una clave de operación permite identificar lo que ya se procesó antes de reintentar una tarea interrumpida."
+    ],
+    "alternative": "Ante una API saturada aplicaría esperas progresivas y un límite de intentos antes de enviar el caso a revisión."
+  },
+  "enterprise": {
+    "steps": [
+      "Las aplicaciones registran operaciones mediante APIs y las integran con reportes a través de procesos ETL. Los indicadores se calculan con reglas comunes y se contrastan con los registros de origen para detectar diferencias."
+    ],
+    "alternative": "Para investigar un retraso, relacionaría el identificador de la operación con los tiempos de la API, la consulta SQL y la carga del reporte."
+  },
+  "portfolio": {
+    "steps": [
+      "La interfaz conserva el estado de la conversación y solicita al servidor respuestas, transcripciones y audio. La caché distingue texto y voz para reutilizar archivos compatibles sin repetir la generación."
+    ],
+    "alternative": "En conexiones lentas, priorizaría la respuesta escrita y descargaría la voz según la preferencia del visitante."
+  },
+  "hybrid": {
+    "steps": [
+      "Una aplicación híbrida comparte vistas web y accede a funciones del dispositivo mediante complementos. La capa de servicios administra permisos, llamadas al backend y cambios de conectividad."
+    ],
+    "alternative": "Para admitir trabajo sin conexión, guardaría operaciones pendientes con una versión y comprobaría conflictos al sincronizar."
+  },
+  "documents": {
+    "steps": [
+      "Los metadatos permiten buscar y filtrar documentos antes de descargar el archivo. El visor controla la carga del PDF, la navegación por páginas y el zoom, y ofrece otra forma de lectura cuando falla la visualización."
+    ],
+    "alternative": "Para documentos extensos, renderizaría las páginas visibles y liberaría de memoria las que quedan fuera de pantalla."
+  },
+  "recovery": {
+    "steps": [
+      "La sincronización compara claves y versiones para identificar cambios y conflictos. Para recuperar datos se verifica la integridad de las copias, se restaura en un entorno aislado y se comprueban los registros antes de sustituir información activa."
+    ],
+    "alternative": "Según la pérdida de datos tolerable y el tiempo máximo de recuperación, definiría la frecuencia de respaldo y las pruebas de restauración."
+  },
+  "contact": {
+    "steps": [
+      "El formulario valida cada paso y conserva el borrador al retroceder. Antes de enviar, el servidor vuelve a comprobar los campos, el consentimiento y los límites de los archivos adjuntos."
+    ],
+    "alternative": "Si hubiera reintentos por pérdida de conexión, asignaría una clave única a cada solicitud para impedir envíos duplicados."
+  },
+  "angular": {
+    "steps": [
+      "Los componentes standalone definen la vista y reciben datos mediante entradas tipadas. Los servicios inyectados encapsulan las peticiones HTTP y separan el acceso a la API de la presentación. Reactive Forms valida los campos, Angular Router organiza la navegación y la carga diferida permite descargar cada función cuando se necesita.",
+      "Con HttpClient y RxJS, debounceTime espera una pausa en la escritura antes de emitir el valor. Cuando llega un valor nuevo, switchMap cancela la suscripción a la petición anterior. Los Signals mantienen el estado de la pantalla y computed calcula valores derivados, como el total de un pedido."
+    ],
+    "alternative": "Si un catálogo creciera a cientos de miles de productos, trasladaría filtros y paginación al servidor. Probaría con respuestas fuera de orden para comprobar que la pantalla siempre muestre la última consulta.",
+    "history": "Tengo más de cinco años de experiencia con Angular. He conectado formularios, paneles de indicadores y reportes con APIs REST en .NET y bases SQL. En proyectos independientes desarrollé catálogos, pedidos y portales con perfiles y permisos. En este portafolio usé Angular 22, componentes standalone, Signals, fetch y carga diferida para el visor de ejemplos."
+  }
+}

@@ -1,0 +1,132 @@
+<div class="workspace">
+  <div class="title">
+    <h2>{{ t("Carga de ventas") }}</h2>
+    <a [href]="link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+  <p>
+    {{
+      t(
+        "Diagrama de un flujo SSIS. Las consultas se ejecutan en SQLite con datos ficticios."
+      )
+    }}
+  </p>
+  <div class="actions">
+    <button
+      type="button"
+      [attr.aria-pressed]="!retry()"
+      [disabled]="busy()"
+      (click)="execute.emit(false)"
+    >
+      {{ t("Carga inicial") }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="retry()"
+      [disabled]="busy()"
+      (click)="execute.emit(true)"
+    >
+      {{ t("Reprocesar lote") }}
+    </button>
+  </div>
+  @if (busy()) {
+    <p role="status">{{ t("Cargando…") }}</p>
+  } @else if (failed()) {
+    <p role="alert">{{ t("No se pudo cargar. Inténtalo de nuevo.") }}</p>
+  } @else if (rows().length) {
+    <div class="layout">
+      <div>
+        <p>
+          {{ t("Selecciona una etapa para consultar sus filas y su SQL.") }}
+        </p>
+        <div class="flow" #flow>
+          @for (stage of stages; track stage.id) {
+            <button
+              type="button"
+              [class]="stage.id"
+              [attr.aria-pressed]="selected() === stage"
+              (click)="inspect(stage, details)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.6"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path [attr.d]="stage.path" />
+              </svg>
+              <span
+                >{{ t(stage.name)
+                }}<small dir="ltr">{{ stage.tool }}</small></span
+              >
+              <b>{{ data(stage).length }}</b>
+            </button>
+          }
+        </div>
+        <div class="metrics" role="status">
+          <span
+            >{{ t("Filas escritas") }} <b>{{ rows()[0]["writes"] }}</b></span
+          ><span
+            >Σ MXN <b>{{ (total() / 100).toFixed(2) }}</b></span
+          >
+        </div>
+        @if (retry() && rows()[0]["writes"] === 0) {
+          <p>
+            {{
+              t(
+                "El lote ya estaba cargado. Las ventas y el importe se mantienen sin duplicados."
+              )
+            }}
+          </p>
+        }
+      </div>
+      <section #details tabindex="-1" [attr.aria-label]="t(selected().name)">
+        <div class="stage-title">
+          <h3>{{ t(selected().name) }} · {{ data(selected()).length }}</h3>
+          <button type="button" class="back" (click)="back(flow)">
+            {{ t("Volver al flujo") }}
+          </button>
+        </div>
+        <div class="grid" tabindex="0" dir="ltr">
+          <table>
+            <thead>
+              <tr>
+                @for (col of selected().columns; track col) {
+                  <th>{{ col }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of data(selected()); track $index) {
+                <tr>
+                  @for (col of selected().columns; track col) {
+                    <td
+                      [class.error]="col === 'status' && row[col] !== 'READY'"
+                    >
+                      {{
+                        col === "status"
+                          ? t(status["" + row[col]])
+                          : (row[col] ?? "NULL")
+                      }}
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="sql">
+          <h3>SQLite</h3>
+          <button
+            type="button"
+            [attr.aria-pressed]="full()"
+            (click)="full.set(!full())"
+          >
+            {{ t(full() ? "SQL de la etapa" : "SQL completo") }}
+          </button>
+        </div>
+        <pre dir="ltr" tabindex="0">{{ full() ? source() : stageSql() }}</pre>
+      </section>
+    </div>
+  }
+</div>

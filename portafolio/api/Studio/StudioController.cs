@@ -9,7 +9,7 @@ public sealed class StudioController : ControllerBase
 {
     // Only bundled queries are executable. No user SQL or shared connection.
     private static readonly Dictionary<string, string> Queries =
-        new[] { "sql", "warehouse", "triggers", "teradata", "hadoop" }
+        new[] { "sql", "warehouse", "triggers", "teradata", "hadoop", "etl" }
             .ToDictionary(id => id, LoadQuery);
 
     [HttpGet("{id}")]

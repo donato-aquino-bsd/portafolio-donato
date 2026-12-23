@@ -13,7 +13,7 @@ const native = {
   teradata: "rank.sql",
   hadoop: "stream.py",
 };
-const files = {};
+const files = { etl: { SQLite: read("api/Studio/etl.sql") } };
 const imports = [],
   runs = [];
 for (const [id, name] of Object.entries(native)) {
@@ -30,7 +30,7 @@ for (const [id, name] of Object.entries(native)) {
   };
 }
 for (const { id } of [...data.cases, ...data.technologies]) {
-  if (id in native) continue;
+  if (id in files) continue;
   if (!/^[a-z]+$/.test(id)) throw Error("Unexpected case id");
   imports.push(
     "import * as " + id + ' from "../../../examples/' + id + '/case";',

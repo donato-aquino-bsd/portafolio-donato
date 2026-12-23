@@ -1,0 +1,16 @@
+{
+  "learning": "Se valida el mejor intento de cada módulo antes de acreditar el curso.",
+  "automation": "Se distingue un error temporal de uno permanente para decidir si reintentar o pedir revisión.",
+  "enterprise": "Se mide el tiempo de atención sin descontar dos veces las pausas que se superponen.",
+  "portfolio": "Se reutiliza el audio disponible y se agrupan las solicitudes de una misma voz y texto.",
+  "hybrid": "Al recuperar la conexión se comparan versiones para evitar duplicados y detectar ediciones simultáneas.",
+  "documents": "Un índice relaciona el rango de páginas solicitado con los capítulos que debe cargar el visor.",
+  "recovery": "Se comprueba que cada copia incremental dependa de una cadena de respaldos válida.",
+  "contact": "Se valida el consentimiento y se evita que dos clics generen envíos duplicados.",
+  "angular": "Al escribir S, SQ y SQL se inician tres consultas. Aunque la primera termine al final, solo se muestra la respuesta de SQL, que fue la última solicitud.",
+  "dotnet": "La API compara versiones antes de guardar para evitar que una edición sobrescriba otra.",
+  "mvc": "El controlador comprueba el rol y el ámbito del usuario antes de preparar los datos que verá en pantalla.",
+  "azure": "Se ajusta la capacidad al tráfico y se espera a que baje de forma sostenida antes de retirar recursos.",
+  "ai": "Se seleccionan fragmentos públicos relevantes para responder la pregunta dentro del límite de contexto.",
+  "email": "El último código SMTP de cada destinatario determina si se reintenta la entrega o se revisa el fallo."
+}

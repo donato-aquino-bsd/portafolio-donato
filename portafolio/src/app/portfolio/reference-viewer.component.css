@@ -190,3 +190,23 @@ aside section a:hover {
     font-size: 18px;
   }
 }
+
+p + p {
+  margin-top: 12px;
+}
+.adapt {
+  margin-block: 18px;
+  padding: 16px 18px;
+  border-inline-start: 3px solid #73b8fa;
+  background: #11283b;
+  border-radius: 0 12px 12px 0;
+}
+.adapt h4 {
+  margin: 0 0 7px;
+  color: #a4d3ff;
+  font-size: 15px;
+}
+article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

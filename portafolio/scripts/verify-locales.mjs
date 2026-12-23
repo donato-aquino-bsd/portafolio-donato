@@ -49,6 +49,24 @@ for (const { code } of policy.languages) {
     );
 }
 const appDir = path.join(root, "src/app");
+const guides = JSON.parse(
+  fs.readFileSync(path.join(appDir, "portfolio/guide-content.json"), "utf8"),
+);
+const catalog = JSON.parse(
+  fs.readFileSync(path.join(root, "api/professional-experience.json"), "utf8"),
+);
+const expectedGuides = [...catalog.cases, ...catalog.technologies]
+  .map((item) => item.id)
+  .concat(["frontend", "backend", "warehouse", "triggers", "hadoop"]);
+assert.deepEqual(Object.keys(guides).sort(), expectedGuides.sort());
+for (const [id, guide] of Object.entries(guides)) {
+  assert.ok(guide.steps.length && guide.alternative, id);
+  for (const value of [...guide.steps, guide.alternative, guide.history].filter(
+    Boolean,
+  )) {
+    assert.ok(Object.hasOwn(master, value), "Missing guide translation: " + id);
+  }
+}
 for (const name of fs
   .readdirSync(appDir, { recursive: true })
   .filter((name) => /\.(ts|html)$/.test(name))) {

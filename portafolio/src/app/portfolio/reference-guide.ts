@@ -1,55 +1,18 @@
 import data from "../../../api/professional-experience.json";
 import { ExperienceReference } from "./catalog";
 
+import content from "./guide-content.json";
+interface Practice {
+  steps: string[];
+  alternative: string;
+  history?: string;
+}
 export type Guide = ExperienceReference & {
-  application: string;
+  practice: Practice;
   demo: string;
   technology: boolean;
 };
-const applications: Record<string, string> = {
-  frontend:
-    "Se diseña cada pantalla para que el usuario pueda buscar, editar y comprobar el resultado sin perder el contexto.",
-  backend:
-    "Una API valida la solicitud, consulta la base de datos y devuelve a la interfaz solo los campos necesarios.",
-  sql: "Se cruzan pedidos y pagos por identificador y se conserva la última revisión de cada pago antes de calcular el saldo.",
-  triggers:
-    "Un trigger compara las filas anteriores y posteriores a una actualización y registra las cantidades que cambiaron.",
-  teradata:
-    "DENSE_RANK clasifica las ventas en cada región. QUALIFY selecciona las posiciones solicitadas sin eliminar empates.",
-  warehouse:
-    "Una dimensión SCD tipo 2 conserva cada versión con sus fechas de vigencia. Así, una venta se atribuye al segmento que correspondía cuando ocurrió.",
-  hadoop:
-    "MapReduce agrupa eventos por clave, descarta duplicados y suma importes por región y día.",
-  commerce:
-    "Se reserva inventario por prioridad y se indica qué cantidad queda pendiente de surtir.",
-  learning:
-    "Se valida el mejor intento de cada módulo antes de acreditar el curso.",
-  automation:
-    "Se distingue un error temporal de uno permanente para decidir si reintentar o pedir revisión.",
-  enterprise:
-    "Se mide el tiempo de atención sin descontar dos veces las pausas que se superponen.",
-  portfolio:
-    "Se reutiliza el audio disponible y se agrupan las solicitudes de una misma voz y texto.",
-  hybrid:
-    "Al recuperar la conexión se comparan versiones para evitar duplicados y detectar ediciones simultáneas.",
-  documents:
-    "Un índice relaciona el rango de páginas solicitado con los capítulos que debe cargar el visor.",
-  recovery:
-    "Se comprueba que cada copia incremental dependa de una cadena de respaldos válida.",
-  contact:
-    "Se valida el consentimiento y se evita que dos clics generen envíos duplicados.",
-  angular:
-    "En un buscador, la vista conserva la respuesta más reciente aunque otra consulta termine después.",
-  dotnet:
-    "La API compara versiones antes de guardar para evitar que una edición sobrescriba otra.",
-  mvc: "El controlador comprueba el rol y el ámbito del usuario antes de preparar los datos que verá en pantalla.",
-  etl: "Se normalizan claves y se separan registros inválidos o antiguos antes de cargar el lote.",
-  azure:
-    "Se ajusta la capacidad al tráfico y se espera a que baje de forma sostenida antes de retirar recursos.",
-  ai: "Se seleccionan fragmentos públicos relevantes para responder la pregunta dentro del límite de contexto.",
-  email:
-    "El último código SMTP de cada destinatario determina si se reintenta la entrega o se revisa el fallo.",
-};
+const practices: Record<string, Practice> = content;
 const technology = (id: string): ExperienceReference =>
   data.technologies.find((item) => item.id === id)!;
 const empty = { examples: [], sources: [], code: [] };
@@ -160,7 +123,7 @@ export function guideFor(id: string): Guide | null {
         ...entry,
         technology: !data.cases.some((item) => item.id === id),
         demo: demos[id] ?? id,
-        application: applications[id],
+        practice: practices[id],
       }
     : null;
 }

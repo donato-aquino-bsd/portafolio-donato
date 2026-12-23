@@ -8,6 +8,25 @@ Un archivo trae revisiones desordenadas, códigos con espacios y registros invá
 
 [Entrada](#entrada) · [Procesamiento](#procesamiento) · [Resultado](#resultado) · [Prueba automatizada](../../tests/cases.test.mjs)
 
+## Flujo de ventas en el portafolio
+
+[Abrir la ficha ETL / SSIS](https://portafolio.donato-aquino-barrios.com/?ejemplo=etl) y elegir **Ejemplo interactivo**. El visor representa un flujo de datos SSIS. La [consulta ejecutable](../../api/Studio/etl.sql) utiliza SQLite en memoria para reproducir las decisiones de cada etapa sin depender de un servidor SSIS.
+
+```mermaid
+flowchart TD
+  A[Origen · 8 movimientos] --> B[Normalizar SKU y consultar catálogo]
+  B --> C[Validar y ordenar revisiones]
+  C --> D[Destino · 4 ventas, 103 MXN]
+  C --> E[Excepciones · 4 filas]
+  E --> F[2 revisiones desplazadas]
+  E --> G[1 producto desconocido]
+  E --> H[1 cantidad inválida]
+```
+
+En SSIS, el flujo de control coordina la extracción, el procesamiento y las comprobaciones finales. En el flujo de datos, Derived Column normaliza las claves, Lookup consulta el catálogo y Conditional Split distribuye las filas. El orden de revisión y secuencia determina qué registro prevalece. Las filas inválidas se conservan para revisar la causa.
+
+El destino usa el identificador de venta como clave y solo actualiza una revisión posterior. Cada petición está aislada. Al reprocesar, se precarga el destino con las ventas válidas y se vuelve a ejecutar la sentencia de carga. Las [pruebas de integración](../../tests/studio.test.mjs) comprueban el total, los motivos de exclusión y las cero escrituras del reintento.
+
 ## Entrada
 
 | code | rev | amount |

@@ -11,19 +11,22 @@ import { PortfolioI18n } from "../shared/i18n";
 import { githubExample } from "../portfolio/github";
 import catalog from "../../../api/professional-experience.json";
 import { files, scenarios } from "./generated";
+import { EtlFlow } from "./etl-flow.component";
+import descriptions from "./demo-descriptions.json";
 import { Orders } from "./orders.component";
 
 import { reports } from "./reports";
 type Row = Record<string, unknown>;
 @Component({
   selector: "portfolio-studio",
-  imports: [Orders],
+  imports: [Orders, EtlFlow],
   templateUrl: "./studio.component.html",
   styleUrl: "./studio.component.css",
 })
 export class Studio implements OnInit, OnDestroy {
   readonly i18n = inject(PortfolioI18n);
   readonly id = input.required<string>();
+  readonly descriptions: Record<string, string> = descriptions;
   readonly github = githubExample;
   readonly screen = signal<"preview" | "split" | "code">("split");
   readonly tab = signal(0);
@@ -92,14 +95,14 @@ export class Studio implements OnInit, OnDestroy {
     return (100 * Number(row[this.report().metric])) / this.peak();
   }
   ngOnInit() {
-    if (this.report()) void this.run(false);
+    if (this.report() || this.id() === "etl") void this.run(false);
   }
   ngOnDestroy() {
     this.request?.abort();
   }
   async run(alternate: boolean) {
     this.alternate.set(alternate);
-    if (!this.report()) return;
+    if (!this.report() && this.id() !== "etl") return;
     this.request?.abort();
     const request = (this.request = new AbortController());
     this.pending.set(true);

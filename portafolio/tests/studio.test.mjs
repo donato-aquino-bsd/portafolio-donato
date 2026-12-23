@@ -61,3 +61,36 @@ test("Audit excludes rolled-back changes", async () => {
     [-25, -50, 250],
   );
 });
+
+for (const alternate of [false, true]) {
+  test("ETL classification and replay " + alternate, async () => {
+    const response = await fetch(
+      origin + "/api/studio/etl?alternate=" + alternate,
+    );
+    assert.equal(response.status, 200);
+    const { rows } = await response.json();
+    assert.deepEqual(
+      rows.map((r) => r.status),
+      [
+        "SUPERSEDED",
+        "SUPERSEDED",
+        "READY",
+        "UNKNOWN_SKU",
+        "INVALID_AMOUNT",
+        "READY",
+        "READY",
+        "READY",
+      ],
+    );
+    const loaded = rows.filter((row) => row.destination);
+    assert.deepEqual(
+      loaded.map((row) => row.sale),
+      ["V101", "V105", "V106", "V102"],
+    );
+    assert.equal(
+      loaded.reduce((sum, row) => sum + row.loaded_cents, 0),
+      10300,
+    );
+    assert.ok(rows.every((row) => row.writes === (alternate ? 0 : 4)));
+  });
+}

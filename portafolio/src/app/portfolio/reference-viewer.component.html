@@ -57,7 +57,9 @@
         </section>
         <section>
           <h3>{{ t("Cómo se aplica") }}</h3>
-          <p>{{ t(item.application) }}</p>
+          @for (step of item.practice.steps; track step) {
+            <p>{{ t(step) }}</p>
+          }
         </section>
         <section>
           <h3>
@@ -69,7 +71,7 @@
               )
             }}
           </h3>
-          <p>{{ t(item.applied) }}</p>
+          <p>{{ t(item.practice.history ?? item.applied) }}</p>
           @if (item.examples.length) {
             <ul>
               @for (line of item.examples; track line) {
@@ -78,6 +80,10 @@
             </ul>
           }
         </section>
+        <div class="adapt">
+          <h4>{{ t("Cómo lo adaptaría") }}</h4>
+          <p>{{ t(item.practice.alternative) }}</p>
+        </div>
         @if (item.versions) {
           <section>
             <h3>{{ t("Versiones verificadas") }}</h3>
