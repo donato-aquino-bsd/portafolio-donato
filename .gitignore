@@ -18,3 +18,5 @@ respaldos/
 **/.vscode/
 **/proxy.conf.json
 **/api/appsettings.json
+
+portafolio/src/app/studio/generated.ts

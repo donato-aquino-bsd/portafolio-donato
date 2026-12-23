@@ -3,6 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "prebuild": "node scripts/studio.mjs",
+    "prestart": "node scripts/studio.mjs",
     "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
     "test:examples": "node --experimental-strip-types --test tests/examples.test.mjs tests/cases.test.mjs",

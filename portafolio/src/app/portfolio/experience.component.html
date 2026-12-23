@@ -34,13 +34,14 @@
           )
         }}
       </p>
-      <a
+      <button
+        type="button"
         class="role-demo"
-        [href]="githubExample('enterprise')"
-        target="_blank"
-        rel="noopener noreferrer"
-        >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
-      /></a>
+        aria-haspopup="dialog"
+        (click)="showStudio.emit('enterprise')"
+      >
+        {{ t("Probar ejemplo") }} <portfolio-icon />
+      </button>
     </article>
     <article>
       <span class="timeline-dot"></span>
@@ -53,13 +54,14 @@
           )
         }}
       </p>
-      <a
+      <button
+        type="button"
         class="role-demo"
-        [href]="githubExample('automation')"
-        target="_blank"
-        rel="noopener noreferrer"
-        >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
-      /></a>
+        aria-haspopup="dialog"
+        (click)="showStudio.emit('automation')"
+      >
+        {{ t("Probar ejemplo") }} <portfolio-icon />
+      </button>
     </article>
     <article>
       <span class="timeline-dot"></span>
@@ -73,13 +75,14 @@
           )
         }}
       </p>
-      <a
+      <button
+        type="button"
         class="role-demo"
-        [href]="githubExample('hybrid')"
-        target="_blank"
-        rel="noopener noreferrer"
-        >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
-      /></a>
+        aria-haspopup="dialog"
+        (click)="showStudio.emit('hybrid')"
+      >
+        {{ t("Probar ejemplo") }} <portfolio-icon />
+      </button>
     </article>
   </div>
 </div>

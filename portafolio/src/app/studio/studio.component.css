@@ -1,0 +1,252 @@
+:host {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  flex: 1;
+  background: radial-gradient(ellipse at top left, #113248, transparent 58%);
+  font:
+    500 14px/1.5 "DM Sans Variable",
+    system-ui,
+    sans-serif;
+}
+.workspace {
+  padding: clamp(14px, 2.5vw, 30px);
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.heading,
+.modes,
+.switches,
+.run {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.heading,
+.run {
+  justify-content: space-between;
+}
+.kicker {
+  font: 600 12px/1.5 monospace;
+  color: #76ead4;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+h2 {
+  margin: 5px 0;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.intro {
+  color: #bfd1e4;
+  margin: 8px 0 16px;
+  max-width: 85ch;
+}
+button,
+a {
+  min-height: 44px;
+  border: 1px solid #36536e;
+  border-radius: 10px;
+  background: #102337;
+  color: #daeafe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 8px 13px;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+a {
+  color: #85e6da;
+}
+button:hover,
+a:hover {
+  border-color: #68ecdb;
+}
+button[aria-pressed="true"] {
+  color: #8df6e5;
+  background: #10403f;
+  border-color: #50c7b5;
+}
+.switches button[aria-pressed="true"],
+.run button {
+  background: #72eed6;
+  color: #082030;
+}
+.panels {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 16px;
+}
+.panel {
+  min-width: 0;
+  background: #0e2033;
+  border: 1px solid #304b64;
+  border-radius: 16px;
+  padding: clamp(12px, 1.5vw, 20px);
+}
+.source {
+  background: #061420;
+}
+.modes {
+  gap: 6px;
+}
+.modes button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+pre {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #233a50;
+  max-height: 54vh;
+  overflow: auto;
+  tab-size: 2;
+  color: #cbe1fe;
+  font:
+    13px/1.75 ui-monospace,
+    Consolas,
+    monospace;
+}
+code > span {
+  display: flex;
+  align-items: baseline;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code > span:hover {
+  background: #0f2a41;
+}
+code i {
+  font-style: normal;
+  font-size: 12px;
+  text-align: right;
+  flex: 0 0 28px;
+  color: #84a1bb;
+  user-select: none;
+  margin-right: 12px;
+}
+.comment,
+.run span,
+.route span {
+  color: #7cebd3;
+}
+.route {
+  font: 13px/1.6 monospace;
+  color: #bdd9ff;
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+.run {
+  margin: 14px 0;
+}
+.run span {
+  font-size: 13px;
+}
+.plot {
+  background: #081929;
+  padding: 16px;
+  border-radius: 12px;
+  color: #a0c9f7;
+  font: 13px/1.6 monospace;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 70px 1fr 65px;
+  align-items: center;
+  margin-top: 9px;
+}
+.bar div {
+  height: 10px;
+  border-radius: 6px;
+  background: #183449;
+  overflow: hidden;
+}
+.bar b {
+  text-align: right;
+  color: white;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #619af5, #6fe6d7);
+  border-radius: 6px;
+}
+h3 {
+  font-size: 14px;
+  margin: 18px 0 10px;
+}
+.table {
+  overflow: auto;
+  border: 1px solid #304a62;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 13px/1.5 monospace;
+}
+th,
+td {
+  padding: 9px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  color: #97bce5;
+  background: #081726;
+}
+tr:nth-child(even) {
+  background: #11293d;
+}
+@media (min-width: 970px) {
+  .split {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .switches button {
+    font-size: 12px;
+    flex: 1;
+    padding: 6px;
+  }
+  .switches {
+    gap: 4px;
+  }
+  .source pre {
+    font-size: 12px;
+  }
+  .workspace {
+    padding-inline: 10px;
+  }
+  .heading a {
+    font-size: 12px;
+  }
+  .bar {
+    grid-template-columns: 60px 1fr 56px;
+  }
+}
+
+.keyword {
+  color: #cfabff;
+}
+.literal {
+  color: #79e5c0;
+}
+.number {
+  color: #ffce87;
+}
+code > span > span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bar b,
+.bar span {
+  font: 600 13px/1.6 monospace;
+}

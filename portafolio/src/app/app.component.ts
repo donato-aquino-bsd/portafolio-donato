@@ -6,6 +6,7 @@ import { Waveform } from "./assistant/waveform";
 import { ContactSection } from "./contact/contact.component";
 import { ValuesSection } from "./portfolio/values.component";
 import { SkillsSection } from "./portfolio/skills.component";
+import { Studio } from "./studio/studio.component";
 import { githubExample } from "./portfolio/github";
 import { ExperienceSection } from "./portfolio/experience.component";
 import { SpecialtiesSection } from "./portfolio/specialties.component";
@@ -56,6 +57,7 @@ const ASSISTANT_GREETING =
     ValuesSection,
     SkillsSection,
     ExperienceSection,
+    Studio,
 
     SpecialtiesSection,
     Atmosphere,
@@ -147,6 +149,21 @@ export class AppComponent {
   readonly caseStudies: ExperienceReference[] = experienceData.cases;
   readonly reference = signal<ExperienceReference | null>(null);
   readonly githubExample = githubExample;
+  readonly studioId = signal("");
+  private previousOverflow = "";
+  private studioTrigger?: HTMLElement;
+  openStudio(id: string, dialog: HTMLDialogElement) {
+    this.studioTrigger = document.activeElement as HTMLElement;
+    this.previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    this.studioId.set(id);
+    dialog.showModal();
+  }
+  closeStudio() {
+    this.studioId.set("");
+    document.body.style.overflow = this.previousOverflow;
+    this.studioTrigger?.focus({ preventScroll: true });
+  }
   officialLink(tag: string) {
     return technologyLinks[tag] ?? null;
   }

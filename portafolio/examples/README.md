@@ -63,3 +63,9 @@ Se filtra primero por tipo y después por el texto buscado. Es un ejemplo de con
 ## Restauración
 
 El código y los ejemplos forman parte del mismo repositorio. Para el portal: `npm ci`, `npm run build`; para la API: `dotnet build api`. Las instrucciones completas y la configuración privada del asistente se describen en `../README.md`.
+
+## Visor integrado
+
+En [Especialidades](https://portafolio.donato-aquino-barrios.com/#proyectos) se pueden modificar reservas en Angular y ejecutar consultas de demostración en la API ASP.NET MVC. Cada petición crea una base SQLite independiente en memoria. Las pestañas de referencia incluyen los scripts originales de SQL Server, Teradata y Python.
+
+Para desarrollar, usa `npm start` o `npm run build`. El script previo prepara los archivos del visor desde las fuentes públicas. Vuelve a ejecutar el comando al cambiar el código de un ejemplo. Para probar la API de forma independiente, ejecuta `dotnet run --project api --no-launch-profile --urls http://127.0.0.1:53733` y en otra terminal `node --test tests/studio.test.mjs`.

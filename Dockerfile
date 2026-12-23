@@ -5,6 +5,9 @@ RUN npm ci
 COPY portafolio/angular.json portafolio/tsconfig*.json ./
 COPY portafolio/src/ ./src/
 COPY portafolio/public/ ./public/
+COPY portafolio/examples/ ./examples/
+COPY portafolio/scripts/studio.mjs ./scripts/
+COPY portafolio/api/Studio/ ./api/Studio/
 COPY portafolio/api/professional-experience.json ./api/professional-experience.json
 RUN npm run build
 

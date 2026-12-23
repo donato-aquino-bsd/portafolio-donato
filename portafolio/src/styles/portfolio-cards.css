@@ -258,3 +258,67 @@
     transform: translateY(-3px);
   }
 }
+
+.studio-dialog {
+  width: min(1180px, 96vw);
+  height: min(850px, 94vh);
+  height: min(850px, 94dvh);
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  padding: 0;
+  background: #081523;
+  color: #edf5ff;
+  border: 1px solid #406078;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.studio-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.studio-dialog::backdrop {
+  background: rgba(2, 9, 19, 0.9);
+}
+.studio-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 20px;
+  background: #102438;
+  border-bottom: 1px solid #294357;
+  gap: 12px;
+  font-size: 14px;
+}
+.studio-close,
+.launch-studio {
+  background: #13374a;
+  color: #88f5e4;
+  min-height: 44px;
+  border: 1px solid #45817e;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.studio-close {
+  font-size: 24px;
+  min-width: 44px;
+}
+.launch-studio {
+  padding: 10px 15px;
+}
+.studio-dialog > p {
+  padding: 20px;
+}
+@media (max-width: 650px) {
+  .studio-dialog {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .studio-dialog > header {
+    padding: calc(5px + env(safe-area-inset-top)) 14px 5px;
+  }
+}

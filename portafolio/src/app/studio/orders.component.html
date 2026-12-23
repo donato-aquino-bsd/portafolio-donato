@@ -1,0 +1,92 @@
+<div class="orders">
+  <div class="stats" aria-live="polite">
+    <div>
+      <span>{{ t("Solicitadas") }}</span
+      ><strong>{{ demand() }}</strong>
+    </div>
+    <div>
+      <span>{{ t("Reservadas") }}</span
+      ><strong>{{ reserved() }}</strong>
+    </div>
+    <div>
+      <span>{{ t("Pendientes") }}</span
+      ><strong>{{ demand() - reserved() }}</strong>
+    </div>
+  </div>
+  <div class="capacity">
+    <span [style.width.%]="(100 * reserved()) / demand()"></span>
+  </div>
+  <div class="tools">
+    <label
+      >{{ t("Buscar pedido")
+      }}<input
+        type="search"
+        #search
+        [value]="filter()"
+        (input)="searchOrders(search.value)"
+        placeholder="MX-1041"
+        maxlength="20"
+    /></label>
+    <button type="button" (click)="reset()">{{ t("Restablecer") }}</button>
+  </div>
+  @if (visible().length) {
+    <div class="editor">
+      <label>{{ t("Cantidad") }} · MX-104{{ active() }}</label>
+      <div dir="ltr">
+        <button
+          type="button"
+          [attr.aria-label]="t('Reducir cantidad')"
+          [disabled]="current().demand <= 1"
+          (click)="change(-1)"
+        >
+          −
+        </button>
+        <b>{{ current().demand }}</b>
+        <button
+          type="button"
+          [attr.aria-label]="t('Aumentar cantidad')"
+          [disabled]="current().demand >= 20"
+          (click)="change(1)"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  }
+
+  @for (line of visible(); track line.number) {
+    <button
+      class="order"
+      type="button"
+      [attr.aria-pressed]="active() === line.priority"
+      (click)="active.set(line.priority)"
+    >
+      <span class="box" aria-hidden="true"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"
+          /></svg
+      ></span>
+      <span
+        ><b dir="ltr">{{ line.number }}</b
+        ><small>SKU · {{ line.sku }}</small></span
+      >
+      <span class="ratio"
+        ><b>{{ line.reserved }} / {{ line.demand }}</b
+        ><small>{{ t("Reservadas") }}</small></span
+      >
+      <span class="status" [class.wait]="line.backorder > 0">{{
+        line.backorder
+          ? t("Pendientes") + " · " + line.backorder
+          : t("Completo")
+      }}</span>
+    </button>
+  } @empty {
+    <p>{{ t("Sin resultados") }}</p>
+  }
+</div>

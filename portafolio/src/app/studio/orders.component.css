@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+.stats,
+.order,
+.tools,
+.editor,
+.editor div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stats > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stats span,
+small,
+label {
+  font-size: 13px;
+  color: #bdd1e6;
+  display: block;
+}
+.stats strong {
+  display: block;
+  font: 650 30px/1.5 monospace;
+}
+.stats div:nth-child(2) {
+  color: #72ecd3;
+}
+.stats div:last-child {
+  color: #f6c27e;
+}
+.capacity {
+  background: #f4be78;
+  height: 7px;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.capacity span {
+  display: block;
+  height: 100%;
+  background: #5fdcc9;
+}
+.tools,
+.editor {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tools {
+  align-items: end;
+  margin-bottom: 16px;
+}
+.tools label {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+input,
+button {
+  background: #11283d;
+  color: #e4f3ff;
+  border: 1px solid #395873;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+input {
+  width: 100%;
+  display: block;
+  font-size: 16px;
+  margin-top: 6px;
+  background: #081726;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #66dfd0;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.order {
+  width: 100%;
+  text-align: start;
+  margin: 7px 0;
+  padding: 12px;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+.order[aria-pressed="true"] {
+  background: #103948;
+  border-color: #62decf;
+}
+.box {
+  width: 34px;
+  padding: 5px;
+  border-radius: 7px;
+  background: #27485c;
+  color: #8fdfed;
+}
+svg {
+  display: block;
+}
+.ratio {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.status {
+  background: #123f40;
+  color: #83f4db;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.wait {
+  background: #3e3028;
+  color: #ffd196;
+}
+.editor {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #0a192a;
+}
+.editor button {
+  width: 44px;
+  font-size: 20px;
+  color: #72ecd3;
+}
+@container (max-width:460px) {
+  .box {
+    display: none;
+  }
+  .status {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .stats {
+    gap: 5px;
+  }
+  .stats span {
+    font-size: 12px;
+  }
+  .order {
+    gap: 5px 12px;
+  }
+}

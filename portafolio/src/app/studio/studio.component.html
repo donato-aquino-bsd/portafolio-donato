@@ -1,0 +1,178 @@
+<div class="workspace">
+  <div class="heading">
+    <div>
+      <p class="kicker">
+        {{
+          report() ? ".NET 10 · ASP.NET MVC · SQLite" : "Angular · TypeScript"
+        }}
+      </p>
+      <h2>
+        {{
+          t(
+            report()?.title ??
+              (id() === "commerce" ? "Gestión de pedidos" : entry()!.name)
+          )
+        }}
+      </h2>
+    </div>
+    <a [href]="github(id())" target="_blank" rel="noopener noreferrer"
+      >GitHub ↗</a
+    >
+  </div>
+  <p class="intro">
+    {{ t("Datos ficticios") }} ·
+    @if (id() === "commerce") {
+      {{
+        t(
+          "Selecciona un pedido y cambia la cantidad. Las reservas se asignan por prioridad."
+        )
+      }}
+    } @else if (report()) {
+      {{ t(report().description) }}
+      {{
+        t(
+          "Consulta en SQLite. El código de referencia se muestra por separado."
+        )
+      }}
+    } @else {
+      {{ t(entry()!.concept) }}
+    }
+  </p>
+  <div class="switches">
+    <button
+      type="button"
+      [attr.aria-pressed]="screen() === 'preview'"
+      (click)="screen.set('preview')"
+    >
+      {{ t("Interfaz") }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="screen() === 'split'"
+      (click)="screen.set('split')"
+    >
+      {{ t("Interfaz y código") }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="screen() === 'code'"
+      (click)="screen.set('code')"
+    >
+      {{ t("Código") }}
+    </button>
+  </div>
+  <div class="panels" [class.split]="screen() === 'split'">
+    <section class="panel" [hidden]="screen() === 'code'">
+      @if (id() === "commerce") {
+        <studio-orders />
+      } @else {
+        @if (report()) {
+          <div class="route" dir="ltr">
+            <span>GET</span> /api/studio/{{ id() }}?alternate={{ alternate() }}
+          </div>
+        }
+        <div class="modes">
+          @for (mode of [false, true]; track mode) {
+            <button
+              type="button"
+              [attr.aria-pressed]="alternate() === mode"
+              (click)="run(mode)"
+            >
+              {{
+                t(
+                  (mode ? report()?.alternate : report()?.primary) ??
+                    (mode ? "Sin última fila" : "Lote completo")
+                )
+              }}
+            </button>
+          }
+        </div>
+        @if (report()) {
+          <div class="run">
+            <button
+              type="button"
+              [disabled]="pending()"
+              (click)="run(alternate())"
+            >
+              {{ t("Ejecutar consulta") }}
+            </button>
+            <span role="status">
+              @if (pending()) {
+                {{ t("Cargando…") }}
+              } @else if (failed()) {
+                {{ t("No se pudo cargar. Inténtalo de nuevo.") }}
+              } @else {
+                200 OK · {{ elapsed() }} ms
+              }
+            </span>
+          </div>
+          @if (output().length) {
+            <div class="plot" dir="ltr">
+              <strong>{{ report().topic }} · {{ report().metric }}</strong>
+              @for (row of output(); track $index) {
+                <div class="bar">
+                  <span
+                    >{{ row[keys(output())[0]] }}
+                    @if (id() === "teradata") {
+                      · {{ row["product"] }}
+                    }
+                    @if (id() === "hadoop") {
+                      · {{ row["day"] }}
+                    }
+                  </span>
+                  <div><i [style.width.%]="width(row)"></i></div>
+                  <b>{{ row[report().metric] }}</b>
+                </div>
+              }
+            </div>
+          }
+        }
+        @for (rows of tables(); track $index) {
+          @if (rows.length) {
+            <h3>
+              {{ t(!report() && $index === 0 ? "Entrada" : "Resultado") }} ·
+              {{ rows.length }}
+            </h3>
+            <div tabindex="0" class="table" dir="ltr">
+              <table>
+                <thead>
+                  <tr>
+                    @for (col of keys(rows); track col) {
+                      <th>{{ col }}</th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of rows; track $index) {
+                    <tr>
+                      @for (col of keys(rows); track col) {
+                        <td>{{ row[col] }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+    </section>
+    <section class="panel source" [hidden]="screen() === 'preview'">
+      <div class="modes" dir="ltr">
+        @for (file of sources(); track file) {
+          <button
+            type="button"
+            [attr.aria-pressed]="tab() === $index"
+            (click)="tab.set($index)"
+          >
+            {{ file }}
+          </button>
+        }
+      </div>
+      <pre
+        tabindex="0"
+        dir="ltr"
+      ><code>@for(line of highlighted();track $index){<span><i aria-hidden="true">{{$index+1}}</i><span>@for(token of line;track $index){<span [class]="token.kind">{{token.value}}</span>}</span></span>}</code></pre>
+    </section>
+  </div>
+</div>

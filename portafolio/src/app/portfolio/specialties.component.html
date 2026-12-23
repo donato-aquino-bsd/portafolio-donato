@@ -9,7 +9,9 @@
   </div>
   <p class="section-note">
     {{ t("Experiencia y herramientas documentadas en mi CV.") }}<br />{{
-      t("Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios.")
+      t(
+        "Por seguridad, los ejemplos omiten nombres de empresas y clientes y usan datos ficticios."
+      )
     }}
   </p>
 </div>
@@ -56,14 +58,16 @@
           ><span>{{ t("TypeScript") }}</span
           ><span>{{ t("RxJS") }}</span
           ><span>Angular Material</span><span>PrimeNG</span
-          ><span>Tailwind CSS</span>
+          ><span>Tailwind CSS</span><span>HTML5</span><span>CSS3 / SCSS</span
+          ><span>Bootstrap</span><span>JavaScript</span><span>jQuery</span
+          ><span>AngularJS</span>
         </div>
         <button
           class="project-link"
-          (click)="showReference.emit('commerce')"
+          (click)="showStudio.emit('commerce')"
           aria-haspopup="dialog"
         >
-          {{ t("Consultar experiencia") }} <span><portfolio-icon /></span>
+          {{ t("Gestionar pedidos") }} <span><portfolio-icon /></span>
         </button>
       </div>
     </article>
@@ -97,14 +101,16 @@
           <span>{{ t("C# / .NET") }}</span
           ><span>{{ t("T-SQL") }}</span
           ><span>{{ t("SSIS") }}</span
-          ><span>Teradata</span><span>ETL</span><span>REST</span>
+          ><span>Teradata</span><span>ETL</span><span>REST</span
+          ><span>ASP.NET MVC</span><span>EF Core</span><span>Node.js</span
+          ><span>PHP</span><span>MySQL</span><span>PostgreSQL</span>
         </div>
         <button
           class="project-link"
-          (click)="showReference.emit('enterprise')"
+          (click)="showStudio.emit('sql')"
           aria-haspopup="dialog"
         >
-          {{ t("Ver experiencia") }} <span><portfolio-icon /></span>
+          {{ t("Consultar datos") }} <span><portfolio-icon /></span>
         </button>
       </div>
     </article>
@@ -174,17 +180,18 @@
     }
     @if (topic() !== "Frontend") {
       <article class="data-labs">
-        <p class="tiny-label">GitHub · {{ t("Laboratorio de datos") }}</p>
+        <p class="tiny-label">.NET · SQL · {{ t("Laboratorio de datos") }}</p>
         <h3>{{ t("Código, ejecución y explicación") }}</h3>
         <div class="lab-links">
           @for (lab of dataLabs; track lab.id) {
-            <a
-              [href]="githubExample(lab.id)"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><strong>{{ lab.label }} <portfolio-icon /></strong
-              ><small>{{ t(lab.detail) }}</small></a
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              (click)="showStudio.emit(lab.id)"
             >
+              <strong>{{ lab.label }} <portfolio-icon /></strong
+              ><small>{{ t(lab.detail) }}</small>
+            </button>
           }
         </div>
       </article>

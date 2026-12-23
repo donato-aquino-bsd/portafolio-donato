@@ -1,3 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><Content Update="assistant-locales.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Content Update="professional-experience.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Content Update="professional-knowledge.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup><ItemGroup>
   <PackageReference Include="MailKit" Version="5.1.1" />
+  <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
+  <EmbeddedResource Include="Studio/*.sql" LogicalName="Studio.%(Filename).sql" />
 </ItemGroup></Project>

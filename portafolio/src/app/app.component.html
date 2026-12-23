@@ -191,14 +191,15 @@
     id="proyectos"
     class="section shell"
     portfolioSpecialties
+    (showStudio)="openStudio($event, viewer)"
     [(topic)]="topic"
-    (showReference)="openReference($event)"
     (showAssistant)="openDemo('assistant')"
   ></section>
   <section
     id="experiencia"
     class="section experience-section"
     portfolioExperience
+    (showStudio)="openStudio($event, viewer)"
     (showReference)="openReference($event)"
   ></section>
   <section
@@ -296,7 +297,42 @@
           </section>
         }
         <div class="reference-links">
-          <a [href]="githubExample(entry.id)" target="_blank" rel="noopener noreferrer">{{ t("Ver ejemplo en GitHub") }} <portfolio-icon /></a>
+          @if (entry.id === "angular" || entry.id === "mvc") {
+            <button
+              type="button"
+              class="launch-studio"
+              (click)="openStudio('commerce', viewer)"
+            >
+              {{ t("Gestionar pedidos") }}
+            </button>
+          }
+          @if (
+            entry.id === "dotnet" ||
+            entry.id === "mvc" ||
+            entry.id === "enterprise"
+          ) {
+            <button
+              type="button"
+              class="launch-studio"
+              (click)="openStudio('sql', viewer)"
+            >
+              {{ t("Consultar datos") }}
+            </button>
+          }
+          <button
+            class="launch-studio"
+            type="button"
+            aria-haspopup="dialog"
+            (click)="openStudio(entry.id, viewer)"
+          >
+            {{ t("Probar ejemplo") }}
+          </button>
+          <a
+            [href]="githubExample(entry.id)"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ t("Ver ejemplo en GitHub") }} <portfolio-icon
+          /></a>
         </div>
         <div class="tags reference-tech-tags">
           @for (tag of entry.stack; track tag) {
@@ -961,3 +997,32 @@
     </section>
   </div>
 }
+
+<dialog
+  #viewer
+  class="studio-dialog"
+  aria-labelledby="studio-name"
+  (close)="closeStudio()"
+>
+  <header>
+    <strong id="studio-name">{{ t("Demostración interactiva") }}</strong>
+    <button
+      type="button"
+      autofocus
+      class="studio-close"
+      (click)="viewer.close()"
+      [attr.aria-label]="t('Cerrar')"
+    >
+      ×
+    </button>
+  </header>
+  @defer (when studioId()) {
+    @if (studioId()) {
+      <portfolio-studio [id]="studioId()" />
+    }
+  } @loading {
+    <p role="status">{{ t("Cargando…") }}</p>
+  } @error {
+    <p role="alert">{{ t("No se pudo cargar. Inténtalo de nuevo.") }}</p>
+  }
+</dialog>

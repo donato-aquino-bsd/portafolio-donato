@@ -1,4 +1,4 @@
-import { architectureSource, githubExample } from "./github";
+import { architectureSource } from "./github";
 import { PortfolioIcon } from "../shared/icon.component";
 import { Component, inject, output, model, signal } from "@angular/core";
 import { Topic } from "./catalog";
@@ -15,7 +15,7 @@ export class SpecialtiesSection {
   t(text: string) {
     return this.i18n.t(text);
   }
-  readonly githubExample = githubExample;
+  readonly showStudio = output<string>();
   readonly architectureSource = architectureSource;
   readonly dataLabs = [
     { id: "sql", label: "SQL Server", detail: "Consultas y ventanas" },
@@ -41,6 +41,6 @@ export class SpecialtiesSection {
   }
   readonly topics: Topic[] = ["Todos", "Frontend", "Backend y datos", "IA"];
   readonly topic = model.required<Topic>();
-  readonly showReference = output<string>();
+
   readonly showAssistant = output<void>();
 }
