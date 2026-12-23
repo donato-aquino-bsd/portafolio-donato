@@ -59,6 +59,14 @@ const expectedGuides = [...catalog.cases, ...catalog.technologies]
   .map((item) => item.id)
   .concat(["frontend", "backend", "warehouse", "triggers", "hadoop"]);
 assert.deepEqual(Object.keys(guides).sort(), expectedGuides.sort());
+const diagrams = JSON.parse(
+  fs.readFileSync(path.join(appDir, "portfolio/flow-specs.json"), "utf8"),
+);
+assert.deepEqual(Object.keys(diagrams).sort(), expectedGuides.sort());
+for (const nodes of Object.values(diagrams)) {
+  assert.equal(nodes.length, 3);
+  for (const pair of nodes) assert.ok(pair.length === 2 && pair.every(Boolean));
+}
 for (const [id, guide] of Object.entries(guides)) {
   assert.ok(guide.steps.length && guide.alternative, id);
   for (const value of [...guide.steps, guide.alternative, guide.history].filter(

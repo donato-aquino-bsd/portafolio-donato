@@ -214,6 +214,28 @@
               </div>
             }
           }
+          @if (id() === "enterprise") {
+            <div class="plot" dir="ltr" aria-live="polite">
+              <strong>SLA · 90 min</strong>
+              @for (ticket of sla(); track ticket.ticket) {
+                <div class="bar">
+                  <span>{{ ticket.ticket }}</span>
+                  <div>
+                    <i
+                      [style.width.%]="(ticket.elapsed / 120) * 100"
+                      [class.overdue]="ticket.overdue > 0"
+                    ></i>
+                  </div>
+                  <b>{{ ticket.elapsed }} min</b>
+                </div>
+                @if (ticket.overdue) {
+                  <small
+                    >{{ ticket.ticket }} · SLA +{{ ticket.overdue }} min</small
+                  >
+                }
+              }
+            </div>
+          }
           @for (rows of tables(); track $index) {
             @if (rows.length) {
               <h3>
@@ -259,12 +281,17 @@
         @if (report()) {
           <p class="engine-note">
             {{
-              tab() === 0
+              tab() === 0 || tab() === 3
                 ? t("Código de referencia")
                 : tab() === 1
                   ? t("Consulta ejecutada")
                   : "ASP.NET MVC · API"
             }}
+          </p>
+        } @else if (tab() > 0 && id() !== "commerce") {
+          <p class="engine-note">
+            {{ t("Código de referencia") }} ·
+            {{ t("Ejemplo interactivo") }} (TypeScript)
           </p>
         }
         <pre

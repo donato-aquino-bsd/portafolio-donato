@@ -1,0 +1,324 @@
+{
+  "frontend": [
+    [
+      "MX-1041",
+      "SKU A"
+    ],
+    [
+      "Angular",
+      "signal → computed"
+    ],
+    [
+      "HTML · CSS",
+      "reserved = 5"
+    ]
+  ],
+  "backend": [
+    [
+      "orders + payments",
+      "id = 2"
+    ],
+    [
+      "LEFT JOIN",
+      "SUM(amount)"
+    ],
+    [
+      "API · JSON",
+      "COLLECT"
+    ]
+  ],
+  "commerce": [
+    [
+      "SKU A",
+      "stock = 7"
+    ],
+    [
+      "priority",
+      "5 + 4"
+    ],
+    [
+      "reserved = 7",
+      "backorder = 2"
+    ]
+  ],
+  "learning": [
+    [
+      "A · unit 1",
+      "50 / 85"
+    ],
+    [
+      "MAX(score)",
+      "≥ 80 × 2"
+    ],
+    [
+      "A · 85 / 90",
+      "certified = true"
+    ]
+  ],
+  "automation": [
+    [
+      "HTTP 429",
+      "attempt = 2"
+    ],
+    [
+      "30 × 2¹",
+      "backoff"
+    ],
+    [
+      "retry",
+      "60 s"
+    ]
+  ],
+  "enterprise": [
+    [
+      "P1 · SLA",
+      "10–30 / 20–45"
+    ],
+    [
+      "10–45",
+      "120 − 35"
+    ],
+    [
+      "85 min",
+      "overdue = 0"
+    ]
+  ],
+  "portfolio": [
+    [
+      "sql · voice a",
+      "age = 90"
+    ],
+    [
+      "TTL = 60",
+      "pending.has"
+    ],
+    [
+      "fetch + join",
+      "1 × HTTP"
+    ]
+  ],
+  "hybrid": [
+    [
+      "v2 · 10",
+      "a / a / b / c"
+    ],
+    [
+      "op + base",
+      "+5 / −2"
+    ],
+    [
+      "v4",
+      "total = 13"
+    ]
+  ],
+  "documents": [
+    [
+      "PDF · A/B/C",
+      "3 + 4 + 5"
+    ],
+    [
+      "offset",
+      "[4, 9]"
+    ],
+    [
+      "B · 1–4",
+      "C · 1–2"
+    ]
+  ],
+  "recovery": [
+    [
+      "id = 3",
+      "valid = false"
+    ],
+    [
+      "parent → id",
+      "Map.has"
+    ],
+    [
+      "1 → 2 → 5",
+      "3, 4 · blocked"
+    ]
+  ],
+  "contact": [
+    [
+      "a · CV",
+      "× 2"
+    ],
+    [
+      "consent + key",
+      "outbox.has"
+    ],
+    [
+      "queued = 1",
+      "duplicate"
+    ]
+  ],
+  "angular": [
+    [
+      "FormControl",
+      "S · SQ · SQL"
+    ],
+    [
+      "RxJS",
+      "switchMap"
+    ],
+    [
+      "SQL · 270 ms",
+      "render"
+    ]
+  ],
+  "dotnet": [
+    [
+      "If-Match",
+      "v3 · A / B"
+    ],
+    [
+      "ETag",
+      "v3 → v4"
+    ],
+    [
+      "A · 200",
+      "B · 412"
+    ]
+  ],
+  "mvc": [
+    [
+      "scope A",
+      "owner B"
+    ],
+    [
+      "Controller",
+      "scope ≠ owner"
+    ],
+    [
+      "Forbid()",
+      "HTTP 403"
+    ]
+  ],
+  "sql": [
+    [
+      "order_id = 2",
+      "due = 7000"
+    ],
+    [
+      "ROW_NUMBER",
+      "3000 + 1000"
+    ],
+    [
+      "COLLECT",
+      "7000 − 4000"
+    ]
+  ],
+  "triggers": [
+    [
+      "stock · 10",
+      "qty = 8"
+    ],
+    [
+      "AFTER UPDATE",
+      "8 → 6"
+    ],
+    [
+      "audit",
+      "Δ −25 %"
+    ]
+  ],
+  "teradata": [
+    [
+      "N · 101",
+      "50 → 90"
+    ],
+    [
+      "QUALIFY",
+      "DENSE_RANK"
+    ],
+    [
+      "N · #1",
+      "1, 2 · 90"
+    ]
+  ],
+  "warehouse": [
+    [
+      "A · 2026-02-01",
+      "SCD 2"
+    ],
+    [
+      "since ≤ sold",
+      "sold < until ∨ NULL"
+    ],
+    [
+      "tier",
+      "Basic → Plus"
+    ]
+  ],
+  "hadoop": [
+    [
+      "N · day 1",
+      "1000 × 2, −150"
+    ],
+    [
+      "MapReduce",
+      "event_id"
+    ],
+    [
+      "N · 1",
+      "850"
+    ]
+  ],
+  "etl": [
+    [
+      "ventas.xlsx",
+      "Ventas · 8"
+    ],
+    [
+      "Ventas.dtsx",
+      "Data Flow"
+    ],
+    [
+      "fact_sales",
+      "4 · MXN 103"
+    ]
+  ],
+  "azure": [
+    [
+      "310 req/s",
+      "× 2"
+    ],
+    [
+      "ceil(310 / 100)",
+      "max = 6"
+    ],
+    [
+      "× 4",
+      "400 req/s"
+    ]
+  ],
+  "ai": [
+    [
+      "SQL + ETL",
+      "100"
+    ],
+    [
+      "visible → score",
+      "60 + 30"
+    ],
+    [
+      "A + C",
+      "left = 10"
+    ]
+  ],
+  "email": [
+    [
+      "SMTP",
+      "451 → 250"
+    ],
+    [
+      "4xx → 2xx",
+      "attempt = 2"
+    ],
+    [
+      "A",
+      "accepted"
+    ]
+  ]
+}

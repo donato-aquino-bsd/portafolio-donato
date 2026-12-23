@@ -1,0 +1,5 @@
+@model ReportView
+<article>
+    <h2>Report #@Model.Id</h2>
+    <output>@(Model.Amount?.ToString("N2") ?? "—")</output>
+</article>

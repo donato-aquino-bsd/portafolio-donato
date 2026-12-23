@@ -52,6 +52,11 @@ for (const [label, ext] of [
 ]) {
   files.commerce[label] = read("src/app/studio/orders.component." + ext);
 }
+files.warehouse["MERGE · T-SQL"] = read("examples/warehouse/merge.sql");
+files.angular["RxJS"] = read("examples/angular/search.ts");
+files.dotnet["C#"] = read("examples/dotnet/Stock.cs");
+files.mvc["ASP.NET MVC"] = read("examples/mvc/ReportsController.cs");
+files.mvc["Razor"] = read("examples/mvc/Details.cshtml");
 writeFileSync(
   new URL("../src/app/studio/generated.ts", import.meta.url),
   imports.join("\n") +

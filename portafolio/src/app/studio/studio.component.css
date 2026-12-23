@@ -20,7 +20,7 @@
 .run {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .heading,
@@ -94,7 +94,7 @@ button[aria-pressed="true"] {
   background: #061420;
 }
 .modes {
-  gap: 6px;
+  gap: 10px;
 }
 .modes button {
   font-size: 13px;
@@ -216,7 +216,7 @@ tr:nth-child(even) {
     padding: 6px;
   }
   .switches {
-    gap: 4px;
+    gap: 10px;
   }
   .source pre {
     font-size: 12px;
@@ -317,4 +317,8 @@ code > span > span {
 button:disabled {
   opacity: 0.55;
   cursor: default;
+}
+
+.bar i.overdue {
+  background: #ffb87a;
 }

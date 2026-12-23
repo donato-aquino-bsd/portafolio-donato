@@ -10,6 +10,7 @@ import {
   OnDestroy,
 } from "@angular/core";
 import { PortfolioI18n } from "../shared/i18n";
+import { TechnologyFlow } from "./technology-flow.component";
 import { Studio } from "../studio/studio.component";
 import { Guide } from "./reference-guide";
 import { technologyLinks } from "./technology-links";
@@ -17,7 +18,7 @@ import { githubExample } from "./github";
 
 @Component({
   selector: "reference-viewer",
-  imports: [Studio],
+  imports: [Studio, TechnologyFlow],
   templateUrl: "./reference-viewer.component.html",
   styleUrl: "./reference-viewer.component.css",
 })

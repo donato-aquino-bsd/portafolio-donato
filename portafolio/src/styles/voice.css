@@ -87,10 +87,10 @@
 }
 @media (max-width: 380px) {
   .assistant-media-controls {
-    gap: 6px;
+    gap: 8px;
   }
   .assistant-media-controls .blue-audio-player {
-    gap: 5px;
+    gap: 8px;
     padding-inline: 4px;
   }
   .assistant-media-controls .audio-time {
@@ -164,7 +164,7 @@
 }
 #assistant-settings .preference-field {
   margin: 0;
-  gap: 5px;
+  gap: 8px;
 }
 #assistant-settings .preference-field > span {
   font-size: 12px;

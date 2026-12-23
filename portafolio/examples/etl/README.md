@@ -1,3 +1,13 @@
+# Ventas desde Excel
+
+[Excel](../../public/ejemplos/ventas.xlsx) → [Carga reproducible](excel_to_sql.py) → [SQL](../../api/Studio/etl.sql)
+
+Desde portafolio, con Python y openpyxl instalados, ejecuta `python examples/etl/excel_to_sql.py`. Ocho filas de prueba producen cuatro ventas por 10 300 centavos. En el navegador SQLite usa la copia de las filas incluida en el SQL.
+
+En un diseño SSIS, el flujo de control del paquete Ventas.dtsx inicia Data Flow. Excel Source lee Ventas, Derived Column normaliza el SKU y Lookup consulta el catálogo. Conditional Split desvía las cantidades inválidas. En staging se ordenan las revisiones antes de actualizar la tabla de hechos. El diagrama describe el diseño, sin ejecutar un paquete SSIS.
+
+## Ejercicio adicional en TypeScript
+
 # ETL · Consolidación de un lote incremental
 
 [Inicio](../README.md) · [SQL Server](../sql/README.md) · [Triggers](../triggers/README.md) · [Teradata](../teradata/README.md) · [Data Warehouse](../warehouse/README.md) · [Hadoop](../hadoop/README.md)

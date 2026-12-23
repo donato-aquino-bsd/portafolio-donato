@@ -10,7 +10,18 @@
       )
     }}
   </p>
+  <p>
+    {{
+      t(
+        "En Ventas.dtsx, Control Flow inicia la tarea Data Flow. Excel Source lee la hoja Ventas. Derived Column normaliza el SKU, Lookup busca el producto y Conditional Split separa las excepciones antes de cargar el almacén de datos."
+      )
+    }}
+  </p>
   <div class="actions">
+    <a href="/ejemplos/ventas.xlsx" download>Excel · ventas.xlsx</a>
+    <a [href]="pythonLink" target="_blank" rel="noopener noreferrer"
+      >Python · Excel → SQL</a
+    >
     <button
       type="button"
       [attr.aria-pressed]="!retry()"

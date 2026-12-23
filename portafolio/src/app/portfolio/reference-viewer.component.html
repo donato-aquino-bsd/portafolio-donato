@@ -60,6 +60,9 @@
           @for (step of item.practice.steps; track step) {
             <p>{{ t(step) }}</p>
           }
+          @defer (on immediate) {
+            <technology-flow [topic]="item.id" />
+          }
         </section>
         <section>
           <h3>

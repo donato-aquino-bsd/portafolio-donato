@@ -232,7 +232,7 @@
   }
   .assistant-dialog h2 {
     font-size: 21px;
-    gap: 6px;
+    gap: 8px;
   }
   .ai-context-strip code {
     display: none;
@@ -253,7 +253,7 @@
   }
   .ai-audio-card {
     padding: 10px;
-    gap: 6px;
+    gap: 8px;
   }
   .audio-emblem {
     font-size: 24px;
@@ -328,7 +328,7 @@
 }
 @media (max-width: 420px) {
   .blue-audio-player {
-    gap: 6px;
+    gap: 8px;
     padding: 7px;
   }
   .audio-time {

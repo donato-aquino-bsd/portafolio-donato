@@ -247,7 +247,11 @@
 }
 
 @if (reference(); as entry) {
-  <reference-viewer [entry]="entry" (closed)="closeReference()" />
+  @defer (on immediate) {
+    <reference-viewer [entry]="entry" (closed)="closeReference()" />
+  } @error {
+    <p role="alert">{{ t("No se pudo cargar. Inténtalo de nuevo.") }}</p>
+  }
 }
 @if (media(); as asset) {
   <div class="dialog-backdrop media-backdrop" (click)="closeMedia()">

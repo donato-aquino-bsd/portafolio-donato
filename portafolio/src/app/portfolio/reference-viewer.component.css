@@ -111,7 +111,7 @@ li::marker {
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 10px;
 }
 .stack > * {
   border: 1px solid #38566e;
@@ -146,6 +146,9 @@ aside section a {
   padding: 10px 0;
   overflow-wrap: anywhere;
   text-decoration: none;
+}
+aside section a + a {
+  margin-block-start: 8px;
 }
 aside section a:after {
   content: " ↗︎";

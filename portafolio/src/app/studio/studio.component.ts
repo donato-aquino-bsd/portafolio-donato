@@ -66,6 +66,7 @@ export class Studio implements OnInit, OnDestroy {
   readonly batch = computed(() =>
     scenarios[this.id() as keyof typeof scenarios]?.(this.limit()),
   );
+  readonly sla = computed(() => scenarios.enterprise(this.limit()).results);
   readonly tables = computed<Row[][]>(() =>
     this.report() ? [this.output()] : [this.batch().rows, this.batch().results],
   );

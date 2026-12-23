@@ -71,7 +71,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-top: 10px;
 }
 .assistant-bottom-controls button {
@@ -199,7 +199,7 @@
     font-size: 12px;
   }
   .assistant-bottom-controls {
-    gap: 5px;
+    gap: 8px;
     margin-top: 8px;
   }
   .assistant-bottom-controls button {
@@ -382,7 +382,7 @@
   .chat-message:first-child .answer-actions {
     display: grid;
     grid-template-columns: auto 1fr 1fr;
-    gap: 5px;
+    gap: 8px;
   }
   .chat-message:first-child .answer-actions button {
     padding: 5px;

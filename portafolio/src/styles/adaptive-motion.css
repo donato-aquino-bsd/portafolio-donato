@@ -9,7 +9,7 @@
 }
 @media (max-width: 960px) {
   .site-header .topbar {
-    gap: clamp(6px, 2vw, 12px);
+    gap: clamp(9px, 2vw, 12px);
   }
   .topbar .language-control {
     flex: 0 1 136px;

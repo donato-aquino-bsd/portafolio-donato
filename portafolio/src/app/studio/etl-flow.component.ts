@@ -14,7 +14,7 @@ const stages = [
   {
     id: "source",
     name: "Origen",
-    tool: "OLE DB Source",
+    tool: "Excel Source",
     columns: ["seq", "sale", "rev", "product", "qty", "price_cents"],
     path: "M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
   },
@@ -70,6 +70,8 @@ export class EtlFlow {
   readonly stages = stages;
   readonly selected = signal<Stage>(stages[2]);
   readonly link = githubExample("etl");
+  readonly pythonLink =
+    this.link.replace("/tree/", "/blob/") + "/excel_to_sql.py";
   readonly accepted = computed(() =>
     this.rows().filter((r) => r["destination"] != null),
   );

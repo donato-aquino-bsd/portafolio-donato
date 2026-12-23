@@ -8,7 +8,8 @@
       "applied": "Más de cinco años trabajando con Angular en sistemas empresariales y desarrollo independiente: pantallas de administración, formularios, catálogos, capacitación y reportes conectados con APIs. Experiencia con AngularJS y evolución de interfaces hacia versiones posteriores de Angular.",
       "examples": [
         "Interfaces adaptables con TypeScript y RxJS; uso de Angular Material, PrimeNG y Tailwind CSS según el proyecto.",
-        "En este portafolio: componentes standalone, Signals, filtros, modales accesibles, detección de idioma y un asistente con texto y voz."
+        "En este portafolio: componentes standalone, Signals, filtros, modales accesibles, detección de idioma y un asistente con texto y voz.",
+        "En Angular configuré gráficos y paneles de indicadores para generar reportes. Vinculé informes de Power BI desde la aplicación web. Mi trabajo se centró en la integración y la visualización, sin crear los informes en Power BI."
       ],
       "versions": "Experiencia con AngularJS y Angular desde la versión 11. En proyectos recientes trabajo con Angular 22. AngularJS y Angular son tecnologías distintas dentro de esta trayectoria.",
       "stack": [
@@ -51,7 +52,8 @@
       "applied": "Desarrollo y mantenimiento de sistemas con C#, .NET y .NET Core, APIs REST y servicios web; integración con frontend Angular y bases de datos SQL.",
       "examples": [
         "Servicios para usuarios, roles, catálogos, registros, reportes e importación y exportación de información.",
-        "En este portafolio: API del asistente, configuración del servidor y acceso a modelos de IA sin colocar la clave en el navegador."
+        "En este portafolio: API del asistente, configuración del servidor y acceso a modelos de IA sin colocar la clave en el navegador.",
+        "En aplicaciones empresariales analicé los tiempos de respuesta de microservicios .NET Core, consultas SQL y solicitudes desde Angular para localizar cuellos de botella y reducir las esperas."
       ],
       "versions": "Trayectoria con .NET desde 2.0, .NET Framework desde la versión 4 y .NET Core. En las APIs recientes trabajo con .NET 10.",
       "stack": [
@@ -357,8 +359,11 @@
       "concept": "Conectar las operaciones de una aplicación con información consistente para consulta y análisis.",
       "applied": "Trabajo en sistemas empresariales con Angular y .NET, APIs REST, servicios web, dashboards, ETL, Teradata y Data Warehouse, según la trayectoria documentada en el CV.",
       "examples": [
+        "Desarrollé sistemas empresariales de principio a fin. Diseñé los diagramas y las bases de datos, escribí los scripts SQL, construí APIs con .NET Core y las integré con el frontend en Angular.",
         "Optimización SQL, monitoreo de procesos con SQL Server Agent y análisis de incidencias.",
-        "Participación en despliegues y mantenimiento de ambientes de desarrollo, pruebas y operación."
+        "Participación en despliegues y mantenimiento de ambientes de desarrollo, pruebas y operación.",
+        "En un sistema de mejora continua desarrollé funciones para registrar ideas, mejoras y proyectos, dar seguimiento a su avance y adjuntar documentos PDF. También trabajé con SharePoint.",
+        "También realicé pruebas de software en sistemas empresariales. Identifiqué y reporté errores, participé en su corrección y documenté las pruebas, las incidencias y los cambios realizados."
       ],
       "stack": [
         "Angular",
@@ -426,7 +431,8 @@
       "applied": "Desarrollo de catálogos con imágenes, categorías, valores y búsquedas por cantidad o cercanía; integración de guías y documentos PDF con vista previa, controles de página y zoom.",
       "examples": [
         "En este portafolio: CV en español e inglés con cambio de idioma dentro del visor, páginas renderizadas con PDF.js y desplazamiento táctil.",
-        "Generación y revisión de documentos PDF, manejo de imágenes y organización de materiales para consulta y descarga."
+        "Generación y revisión de documentos PDF, manejo de imágenes y organización de materiales para consulta y descarga.",
+        "Implementé la exportación de datos a Excel, la generación de archivos PDF y la descarga de documentos desde aplicaciones web."
       ],
       "stack": [
         "Angular",

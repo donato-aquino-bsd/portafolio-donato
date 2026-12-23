@@ -52,7 +52,7 @@
   :root body .media-dialog .media-toolbar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
     padding: 8px 12px;
   }
   .media-toolbar .cv-language {
@@ -95,7 +95,7 @@
   :root body .media-dialog .media-toolbar {
     display: flex;
     padding: 4px 8px;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: nowrap;
     overflow-x: auto;
     flex-shrink: 0;

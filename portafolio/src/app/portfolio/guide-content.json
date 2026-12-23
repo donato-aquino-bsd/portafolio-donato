@@ -34,7 +34,8 @@
     "steps": [
       "El diseño empieza por definir qué representa cada fila de la tabla de hechos, por ejemplo, una línea de venta. Las dimensiones aportan contexto de producto, cliente y fecha. Cuando cambia una categoría, el historial de vigencias permite reconstruir el reporte de un periodo anterior."
     ],
-    "alternative": "Si llegaran ventas con retraso, buscaría la versión vigente en la fecha de la operación y separaría los registros sin correspondencia para revisarlos."
+    "alternative": "Si llegaran ventas con retraso, buscaría la versión vigente en la fecha de la operación y separaría los registros sin correspondencia para revisarlos.",
+    "history": "Administré almacenes de datos y desarrollé cargas ETL con SSIS. Cuando fallaba una carga o aumentaba su duración, seguía la ejecución por etapas para localizar el punto crítico y corregir la causa. Procesé grandes volúmenes cruzando varias tablas y usando MERGE para insertar o actualizar registros según las reglas de cada reporte."
   },
   "hadoop": {
     "steps": [

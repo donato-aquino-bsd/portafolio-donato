@@ -125,6 +125,9 @@
   text-align: start;
   gap: 8px;
 }
+.project-card .project-link + .project-link {
+  margin-top: 12px;
+}
 .project-card .project-link span {
   color: inherit;
 }
