@@ -507,5 +507,10 @@
   "Canales de contacto": "Canais de contato",
   "Reintentar PDF": "Tentar PDF novamente",
   "Escribe tu pregunta…": "Digite sua pergunta…",
-  "Pregunta por Donato o por programación": "Pergunte sobre Donato ou programação"
+  "Pregunta por Donato o por programación": "Pergunte sobre Donato ou programação",
+  "Reintentar": "Tentar novamente",
+  "No recibí una respuesta. Puedes volver a intentarlo.": "Não recebi uma resposta. Tente novamente.",
+  "La respuesta tardó demasiado. Puedes volver a intentarlo.": "A resposta demorou demais. Tente novamente.",
+  "Consulta interrumpida. Puedes retomarla.": "A consulta foi interrompida. Você pode tentar novamente.",
+  "No se pudo conectar. Revisa tu conexión y vuelve a intentarlo.": "Não foi possível conectar. Verifique sua conexão e tente novamente."
 }

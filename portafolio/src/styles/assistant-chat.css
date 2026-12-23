@@ -391,3 +391,43 @@
     font-size: 12px;
   }
 }
+.assistant-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a1e6df;
+  font-size: 14px;
+  padding-block: 8px;
+}
+.assistant-progress span {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #34566e;
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .assistant-progress span {
+    animation: waiting-for-reply 1s linear infinite;
+  }
+}
+@keyframes waiting-for-reply {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.assistant-dialog .chat-message {
+  overflow-wrap: anywhere;
+}
+.assistant-dialog .chat-recovery {
+  border-color: #b5996e;
+}
+.assistant-dialog .chat-recovery p {
+  margin-top: 0;
+}
+.assistant-dialog .chat-recovery .answer-actions {
+  margin-bottom: 0;
+}
+.assistant-dialog .chat-recovery button:first-child {
+  background: #205862;
+}

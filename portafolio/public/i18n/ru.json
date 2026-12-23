@@ -507,5 +507,10 @@
   "Canales de contacto": "Способы связи",
   "Reintentar PDF": "Повторить загрузку PDF",
   "Escribe tu pregunta…": "Ваш вопрос…",
-  "Pregunta por Donato o por programación": "Спросите о Donato или программировании"
+  "Pregunta por Donato o por programación": "Спросите о Donato или программировании",
+  "Reintentar": "Повторить",
+  "No recibí una respuesta. Puedes volver a intentarlo.": "Ответ не получен. Попробуйте ещё раз.",
+  "La respuesta tardó demasiado. Puedes volver a intentarlo.": "Время ожидания истекло. Попробуйте ещё раз.",
+  "Consulta interrumpida. Puedes retomarla.": "Запрос прерван. Вы можете повторить его.",
+  "No se pudo conectar. Revisa tu conexión y vuelve a intentarlo.": "Не удалось подключиться. Проверьте соединение и попробуйте ещё раз."
 }

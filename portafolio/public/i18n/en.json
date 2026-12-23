@@ -507,5 +507,10 @@
   "Canales de contacto": "Contact options",
   "Reintentar PDF": "Retry PDF",
   "Escribe tu pregunta…": "Ask a question…",
-  "Pregunta por Donato o por programación": "Ask about Donato or programming"
+  "Pregunta por Donato o por programación": "Ask about Donato or programming",
+  "Reintentar": "Retry",
+  "No recibí una respuesta. Puedes volver a intentarlo.": "I didn’t receive a response. Please try again.",
+  "La respuesta tardó demasiado. Puedes volver a intentarlo.": "The response took too long. Please try again.",
+  "Consulta interrumpida. Puedes retomarla.": "The request was interrupted. You can retry it.",
+  "No se pudo conectar. Revisa tu conexión y vuelve a intentarlo.": "Couldn’t connect. Check your connection and try again."
 }

@@ -78,7 +78,8 @@
         }}<span class="nav-arrow" aria-hidden="true"><portfolio-icon /></span
       ></a>
       <a class="nav-contact" href="#contacto" (click)="closeMenu()"
-        ><span class="nav-index" aria-hidden="true">04</span>{{ t("Contacto") }}
+        ><span class="nav-index" aria-hidden="true">04</span
+        >{{ t("Contacto") }}
         <span class="nav-arrow" aria-hidden="true"><portfolio-icon /></span
       ></a>
     </nav>
@@ -92,6 +93,24 @@
       [displayValue]="currentLanguageName()"
       (valueChange)="setLanguage($event)"
     />
+    <div class="assistant-anchor">
+      @if (!demo() && !media() && !reference()) {
+        <button
+          class="assistant-fab"
+          draggableFab
+          type="button"
+          (click)="closeMenu(); openDemo('assistant')"
+          [attr.aria-label]="t('Abrir el asistente de IA')"
+          aria-haspopup="dialog"
+          aria-describedby="robot-move-help"
+        >
+          <ng-container *ngTemplateOutlet="robotFace" />
+          <span
+            >{{ t("Donato") }}<small>{{ t("Asistente de IA") }}</small></span
+          >
+        </button>
+      }
+    </div>
     <button
       class="menu-toggle"
       type="button"
@@ -165,7 +184,7 @@
         srcset="/arquitectura-estatica.svg"
       />
       <img
-        [src]="'/arquitectura.svg?v=14#' + i18n.language()"
+        [src]="'/arquitectura.svg?v=15#' + i18n.language()"
         alt="Angular · .NET · SQL"
         width="478"
         height="470"
@@ -227,23 +246,6 @@
   ><span>{{ t("Angular + .NET · Ingeniería de software") }}</span
   ><a href="#inicio">{{ t("Volver arriba ↑") }}</a>
 </footer>
-
-@if (!demo() && !media() && !reference()) {
-  <button
-    class="assistant-fab"
-    draggableFab
-    type="button"
-    (click)="openDemo('assistant')"
-    [attr.aria-label]="t('Abrir el asistente de IA')"
-    aria-haspopup="dialog"
-    aria-describedby="robot-move-help"
-  >
-    <ng-container *ngTemplateOutlet="robotFace" />
-    <span
-      >{{ t("Donato") }}<small>{{ t("Asistente de IA") }}</small></span
-    >
-  </button>
-}
 
 @if (reference(); as entry) {
   <div
@@ -600,7 +602,8 @@
                 message.mode === "professional-contact" ||
                 message.mode === "openai" ||
                 (message.answerId === "portfolio-greeting" &&
-                  conversation().length === 1)
+                  conversation().length === 1 &&
+                  !pendingQuestion())
               ) {
                 <div class="answer-actions">
                   @if (message.mode === "professional-contact") {
@@ -646,6 +649,33 @@
                 </button>
               }
             </div>
+          }
+          @if (pendingQuestion()) {
+            <div class="chat-message from-user">
+              <small>{{ t("TU CONSULTA") }}</small>
+              <p>{{ pendingQuestion() }}</p>
+            </div>
+            @if (busy()) {
+              <div class="assistant-progress" role="status">
+                <span aria-hidden="true"></span>{{ t("Consultando…") }}
+              </div>
+            } @else if (chatError()) {
+              <div class="chat-message chat-recovery">
+                <p role="status">{{ t(chatError()) }}</p>
+                <div class="answer-actions">
+                  <button
+                    type="button"
+                    [disabled]="voiceInputActive()"
+                    (click)="askAssistant(true)"
+                  >
+                    {{ t("Reintentar") }}
+                  </button>
+                  <button type="button" (click)="followAnswer('cv')">
+                    {{ t("Ver CV") }}
+                  </button>
+                </div>
+              </div>
+            }
           }
         </div>
       </div>

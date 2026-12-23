@@ -16,7 +16,7 @@
   background: linear-gradient(135deg, #153c51, #10273c);
   color: #def6fa;
   font:
-    500 14px/1.5 "DM Sans",
+    500 14px/1.5 "DM Sans Variable",
     system-ui,
     sans-serif;
   text-align: start;
@@ -98,7 +98,7 @@
     0 0 25px #5de4dd17,
     inset 0 1px #bcffff20;
   font:
-    14px/1.55 "DM Sans",
+    14px/1.55 "DM Sans Variable",
     system-ui,
     sans-serif;
   scrollbar-width: thin;

@@ -1,3 +1,4 @@
+import { limitedMotionBudget } from "./shared/motion-budget";
 import { PortfolioIcon } from "./shared/icon.component";
 import resumes from "./cv/resumes.json";
 import { AssistantViewport } from "./assistant/assistant-viewport";
@@ -18,6 +19,8 @@ import { SpeechCache } from "./assistant/speech-cache";
 import {
   Component,
   HostListener,
+  Injector,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -40,6 +43,10 @@ const ASSISTANT_GREETING =
 
 @Component({
   selector: "app-root",
+  host: {
+    "[class.economy]": "economy",
+    "[class.dialog-active]": "!!(demo() || media() || reference())",
+  },
   standalone: true,
   imports: [
     PortfolioIcon,
@@ -60,6 +67,7 @@ const ASSISTANT_GREETING =
   templateUrl: "./app.component.html",
 })
 export class AppComponent {
+  readonly economy = limitedMotionBudget();
   readonly i18n = inject(PortfolioI18n);
   t(text: string) {
     return this.i18n.t(text);
@@ -202,6 +210,9 @@ export class AppComponent {
   );
   private speechRequest?: AbortController;
   private chatRequest?: AbortController;
+  readonly pendingQuestion = signal("");
+  readonly chatError = signal("");
+  private greeted = false;
   private readonly audioCache = new SpeechCache();
   readonly busy = signal(false);
   readonly voiceInputActive = signal(false);
@@ -315,11 +326,21 @@ export class AppComponent {
   togglePanel(panel: "settings" | "terms") {
     this.assistantPanel.update((current) => (current === panel ? null : panel));
   }
+  private readonly injector = inject(Injector);
   private scrollConversation() {
-    setTimeout(() => {
-      const scroll = document.querySelector(".assistant-scroll");
-      if (scroll) scroll.scrollTop = scroll.scrollHeight;
-    });
+    afterNextRender(
+      () => {
+        const scroll = document.querySelector(".assistant-scroll");
+        const message = scroll?.querySelector(".chat-history > :last-child");
+        if (!scroll || !message) return;
+        // Short messages stay beside the question. Long answers start on their first line.
+        const bounds = message.getBoundingClientRect();
+        const offset = bounds.top - scroll.getBoundingClientRect().top;
+        scroll.scrollTop +=
+          offset + Math.min(0, bounds.height - scroll.clientHeight + 16) - 8;
+      },
+      { injector: this.injector },
+    );
   }
   ngOnDestroy() {
     this.stopAudio();
@@ -425,8 +446,12 @@ export class AppComponent {
     this.assistantPanel.set(null);
     this.demo.set(name);
     this.waveform.primeAudioContext();
-    if (name === "assistant" && this.voiceEnabled())
+    if (name === "assistant" && this.voiceEnabled() && !this.greeted) {
+      this.greeted = true;
       void this.playSpeech("portfolio-greeting");
+    }
+    if (this.conversation().length > 1 || this.pendingQuestion())
+      this.scrollConversation();
     document.body.style.overflow = "hidden";
     setTimeout(() =>
       document
@@ -683,12 +708,12 @@ export class AppComponent {
         ?.focus({ preventScroll: true }),
     );
   }
-  async askAssistant() {
+  async askAssistant(retry = false) {
     if (this.voiceInput()?.state() === "listening") {
       this.voiceInput()?.finish();
       return;
     }
-    const text = this.question.trim();
+    const text = retry ? this.pendingQuestion() : this.question.trim();
     if (!text || text.length > 500 || this.busy() || this.voiceInputActive())
       return;
     const field = document.querySelector<HTMLInputElement>("#question");
@@ -701,15 +726,19 @@ export class AppComponent {
       .filter((row) => row.answerId !== "portfolio-greeting")
       .slice(-6)
       .map(({ role, text }) => ({ role, text }));
-    this.question = "";
+    if (!retry) this.question = "";
+    this.pendingQuestion.set(text);
+    this.chatError.set("");
     this.busy.set(true);
+    this.stopAudio();
     this.questionHints.set(false);
     const controller = new AbortController();
     this.chatRequest = controller;
-    this.conversation.update((rows) => [
-      ...rows.slice(-11),
-      { role: "user", text },
-    ]);
+    let timedOut = false;
+    const timeout = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 45000);
     this.scrollConversation();
     try {
       const response = await fetch("/api/assistant/chat", {
@@ -724,13 +753,24 @@ export class AppComponent {
         signal: controller.signal,
       });
       const answer = await response.json().catch(() => null);
-      if (!response.ok)
-        throw new Error(
-          answer?.error ||
-            "Se alcanzó el límite de consultas. Puedes seguir revisando el CV.",
+      if (
+        !response.ok ||
+        typeof answer?.answer !== "string" ||
+        !answer.answer.trim()
+      ) {
+        this.chatError.set(
+          response.status === 429
+            ? "Se alcanzó el límite de consultas. Puedes seguir revisando el CV."
+            : "No recibí una respuesta. Puedes volver a intentarlo.",
         );
+        return;
+      }
+      if (controller.signal.aborted) return;
+      this.pendingQuestion.set("");
+      // Commit complete exchanges only. A failed attempt must not enter the next prompt.
       this.conversation.update((rows) => [
-        ...rows,
+        ...rows.slice(-10),
+        { role: "user", text },
         {
           role: "assistant",
           text: answer.answer,
@@ -742,23 +782,23 @@ export class AppComponent {
           answerId: answer.answerId,
         },
       ]);
-      this.scrollConversation();
-      if (this.voiceEnabled() && this.demo())
+      if (this.voiceEnabled() && this.demo() && answer.answerId)
         void this.playSpeech(answer.answerId);
-    } catch (error) {
-      if (!controller.signal.aborted)
-        this.conversation.update((rows) => [
-          ...rows,
-          {
-            role: "assistant",
-            text:
-              error instanceof Error
-                ? this.t(error.message)
-                : "No se pudo completar la consulta. Puedes consultar el CV y los perfiles.",
-          },
-        ]);
+    } catch {
+      this.chatError.set(
+        timedOut
+          ? "La respuesta tardó demasiado. Puedes volver a intentarlo."
+          : controller.signal.aborted
+            ? "Consulta interrumpida. Puedes retomarla."
+            : "No se pudo conectar. Revisa tu conexión y vuelve a intentarlo.",
+      );
     } finally {
-      if (this.chatRequest === controller) this.busy.set(false);
+      window.clearTimeout(timeout);
+      if (this.chatRequest === controller) {
+        this.chatRequest = undefined;
+        this.busy.set(false);
+        if (this.demo()) this.scrollConversation();
+      }
     }
   }
 }

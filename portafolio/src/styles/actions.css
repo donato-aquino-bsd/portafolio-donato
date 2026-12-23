@@ -42,6 +42,7 @@
   overflow-wrap: anywhere;
 }
 .hero .text-link {
+  gap: 8px;
   background-color: #10263a;
 }
 .hero .actions > a:hover {

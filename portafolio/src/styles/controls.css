@@ -54,7 +54,11 @@
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: robot-orbit 16s linear infinite;
+  animation: robot-orbit 16s linear infinite paused;
+}
+:is(.project-card, .skill-group, .method-note):is(:hover, :focus-within)::after,
+.media-dialog::after {
+  animation-play-state: running;
 }
 .skill-group:nth-child(2n)::after {
   animation-delay: -5s;

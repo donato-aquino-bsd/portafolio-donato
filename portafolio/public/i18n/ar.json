@@ -507,5 +507,10 @@
   "Canales de contacto": "وسائل التواصل",
   "Reintentar PDF": "إعادة محاولة فتح PDF",
   "Escribe tu pregunta…": "اكتب سؤالك…",
-  "Pregunta por Donato o por programación": "اسأل عن Donato أو البرمجة"
+  "Pregunta por Donato o por programación": "اسأل عن Donato أو البرمجة",
+  "Reintentar": "إعادة المحاولة",
+  "No recibí una respuesta. Puedes volver a intentarlo.": "لم أتلقَّ ردًا. يمكنك المحاولة مجددًا.",
+  "La respuesta tardó demasiado. Puedes volver a intentarlo.": "تأخر الرد. يمكنك المحاولة مجددًا.",
+  "Consulta interrumpida. Puedes retomarla.": "توقف الطلب. يمكنك إعادة المحاولة.",
+  "No se pudo conectar. Revisa tu conexión y vuelve a intentarlo.": "تعذّر الاتصال. تحقق من اتصالك وحاول مجددًا."
 }

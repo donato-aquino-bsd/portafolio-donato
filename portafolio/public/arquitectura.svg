@@ -21,6 +21,8 @@
     .leg.api-leg { animation-name: revealAPI }
     .arrow { animation: travel 2.5s linear infinite }
     .echo { animation-delay:-1.25s }
+    .read-meter { animation: readMeter var(--cycle) linear infinite }
+    .save-meter { animation: saveMeter var(--cycle) linear infinite }
     .filename { animation: typeName var(--cycle) infinite }
     .filename-caret { animation: nameCaret var(--cycle) step-end infinite }
     .trail { animation-delay:.1s }
@@ -90,6 +92,15 @@
     0%,10.4%,88.933%,100% { transform:translate(29px,400px);color:#b79aff }
     15.2%,32.8%,66.533%,84.133% { transform:translate(29px,300px);color:#78b9ff }
     38.133%,61.2% { transform:translate(29px,190px);color:#65f5e2 }
+  }
+  /* The mode changes at 52% of the same 30s clock as the three plates. */
+  @keyframes readMeter {
+    0% { transform:scaleX(0) }
+    52%,100% { transform:scaleX(1) }
+  }
+  @keyframes saveMeter {
+    0%,52% { transform:scaleX(0) }
+    100% { transform:scaleX(1) }
   }
   @keyframes read { 0%,51.467%,100% {opacity:1} 52%,99.467% {opacity:0} }
   @keyframes save { 0%,52%,100% {opacity:0} 52.533%,99.467% {opacity:1} }
@@ -287,23 +298,32 @@
   <circle r="7" fill="#fff" stroke="currentColor" stroke-width="3"/>
 </g>
 <g font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">
-<rect x="319" y="6" width="153" height="36" rx="18" fill="#122940" stroke="#50687c"/>
+<rect x="319" y="6" width="153" height="42" rx="18" fill="#122940" stroke="#50687c"/>
+<g transform="translate(339 37)">
+  <rect width="113" height="3.5" rx="1.75" fill="#345166"/>
+  <g class="read">
+    <rect class="read-meter" width="113" height="3.5" rx="1.75" fill="#79f4e4"/>
+  </g>
+  <g class="save">
+    <rect class="save-meter" width="113" height="3.5" rx="1.75" fill="#ffc87e"/>
+  </g>
+</g>
 <g id="en" class="caption ">
-<text x="395.5" y="31" class="read" fill="#79f4e4">Read</text>
-<text x="395.5" y="31" class="save" fill="#ffc87e">Save</text></g>
+<text x="395.5" y="29" class="read" fill="#79f4e4">Reading</text>
+<text x="395.5" y="29" class="save" fill="#ffc87e">Saving</text></g>
 <g id="pt" class="caption ">
-<text x="395.5" y="31" class="read" fill="#79f4e4">Consulta</text>
-<text x="395.5" y="31" class="save" fill="#ffc87e">Gravação</text></g>
+<text x="395.5" y="29" class="read" fill="#79f4e4">Consulta</text>
+<text x="395.5" y="29" class="save" fill="#ffc87e">Salvando</text></g>
 <g id="ru" class="caption ">
-<text x="395.5" y="31" class="read" fill="#79f4e4">Чтение</text>
-<text x="395.5" y="31" class="save" fill="#ffc87e">Запись</text></g>
+<text x="395.5" y="29" class="read" fill="#79f4e4">Чтение</text>
+<text x="395.5" y="29" class="save" fill="#ffc87e">Сохранение</text></g>
 <g id="uk" class="caption ">
-<text x="395.5" y="31" class="read" fill="#79f4e4">Читання</text>
-<text x="395.5" y="31" class="save" fill="#ffc87e">Запис</text></g>
+<text x="395.5" y="29" class="read" fill="#79f4e4">Читання</text>
+<text x="395.5" y="29" class="save" fill="#ffc87e">Збереження</text></g>
 <g id="ar" class="caption ">
-<text x="395.5" y="31" class="read" fill="#79f4e4">قراءة</text>
-<text x="395.5" y="31" class="save" fill="#ffc87e">حفظ</text></g>
+<text x="395.5" y="29" class="read" fill="#79f4e4">قراءة</text>
+<text x="395.5" y="29" class="save" fill="#ffc87e">حفظ</text></g>
 <g id="es" class="caption default">
-<text x="395.5" y="31" class="read" fill="#79f4e4">Consulta</text>
-<text x="395.5" y="31" class="save" fill="#ffc87e">Guardado</text></g>
+<text x="395.5" y="29" class="read" fill="#79f4e4">Consulta</text>
+<text x="395.5" y="29" class="save" fill="#ffc87e">Guardando</text></g>
 </g></svg>

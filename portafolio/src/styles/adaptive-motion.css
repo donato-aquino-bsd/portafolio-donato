@@ -1,0 +1,173 @@
+/* Keep the animated diagram and the robot. Avoid repainting blurred backgrounds. */
+.code-atmosphere .data-neural,
+.stack-design,
+.ambient-orb {
+  filter: none;
+}
+.code-atmosphere .data-neural {
+  opacity: 0.32;
+}
+.assistant-anchor {
+  display: contents;
+}
+@media (max-width: 960px) {
+  .site-header .topbar {
+    gap: clamp(6px, 2vw, 12px);
+  }
+  .assistant-anchor {
+    display: block;
+    flex: 0 0 44px;
+    height: 44px;
+  }
+  .assistant-anchor .assistant-fab {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 4px;
+    border-radius: 14px;
+    justify-content: center;
+    background: #102d3c;
+    box-shadow: none;
+  }
+  .assistant-anchor .assistant-fab:not(.user-positioned) {
+    position: relative;
+    inset: auto;
+  }
+  .assistant-anchor .assistant-fab svg {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+  .assistant-anchor .assistant-fab :is(span, small),
+  .assistant-anchor .assistant-fab::before,
+  .assistant-anchor .assistant-fab::after {
+    display: none;
+  }
+  .topbar .language-control {
+    flex: 0 1 136px;
+    min-width: 0;
+  }
+  .topbar .menu-toggle {
+    flex: 0 0 44px;
+    height: 44px;
+  }
+  .topbar::after {
+    animation: none;
+  }
+  .hero .actions > a {
+    min-height: 50px;
+  }
+  .code-atmosphere .data-neural {
+    opacity: 0.19;
+  }
+}
+@media (max-width: 480px) {
+  .topbar .select-trigger.compact {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .topbar .compact .select-caption {
+    display: none;
+  }
+  .topbar .language-control {
+    flex-basis: 106px;
+  }
+  .topbar .brand-portfolio {
+    font-size: clamp(9px, 2.6vw, 12px);
+    letter-spacing: 0.6px;
+  }
+  .hero .actions > a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 349px) {
+  .topbar .brand-portfolio {
+    display: none;
+  }
+}
+@media (max-height: 480px) and (max-width: 960px) {
+  .site-header .topbar {
+    height: 60px;
+  }
+  html {
+    scroll-padding-top: calc(68px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Hidden layers should not compete with the open dialog for painting time. */
+.dialog-active .code-atmosphere *,
+.dialog-active .code-atmosphere::after,
+.dialog-active main *,
+.dialog-active main *::after,
+.dialog-active main *::before,
+.dialog-active .topbar::after {
+  animation-play-state: paused !important;
+}
+.dialog-active .stack-design img {
+  visibility: hidden;
+}
+.economy .code-atmosphere *,
+.economy .code-atmosphere::after,
+.economy .assistant-fab::before,
+.economy .assistant-fab::after,
+.economy .assistant-dialog::before,
+.economy .chat-message::before,
+.economy .topbar::after,
+.economy :is(.project-card, .skill-group, .method-note, .media-dialog)::after {
+  animation: none !important;
+}
+.economy .code-drift {
+  opacity: 0.11;
+}
+.economy .dialog-backdrop {
+  backdrop-filter: none;
+  background: #06111ff5;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  app-root *,
+  app-root *::before,
+  app-root *::after {
+    transition: none !important;
+  }
+}
+@media (max-width: 310px) {
+  .site-header .topbar {
+    width: calc(100% - 16px);
+  }
+}
+/* Keep both actions aligned on compact tablets, including longer translations. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .hero .actions {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .hero .actions > a {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+}
+@media (max-width: 960px) {
+  .hero-lead {
+    text-wrap: balance;
+  }
+  .hero-intro {
+    text-wrap: pretty;
+  }
+}
+.economy .stack-strip::after {
+  animation: none;
+}
+@media (forced-colors: active) {
+  .gradient {
+    background: none;
+    color: CanvasText;
+  }
+  .hero .actions > a {
+    border: 1px solid ButtonText;
+  }
+}
