@@ -6,6 +6,8 @@ Presentación profesional de desarrollo Full Stack, datos e integración de inte
 
 [Recuperación e instalación](docs/recuperacion.md) · [Publicación](docs/publicacion.md) · [Organización y pruebas](docs/estructura.md)
 
+[CV por secciones](https://portafolio.donato-aquino-barrios.com/#cv) · [18 demostraciones y pruebas reproducibles](portafolio/examples/README.md)
+
 ## Funciones
 
 - Diseño adaptable a escritorio, tablet y móvil.

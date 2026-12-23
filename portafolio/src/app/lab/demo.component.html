@@ -1,0 +1,40 @@
+<section aria-labelledby="demo-title">
+  <p>{{ i18n.t("Ejemplo interactivo") }}</p>
+  <h3 id="demo-title">{{ i18n.t(scenario().title) }}</h3>
+  <p>{{ i18n.t("Simulación en TypeScript con datos ficticios") }}</p>
+  <div class="options">
+    @for (item of scenario().results; track $index) {
+      <button
+        type="button"
+        [attr.aria-pressed]="selected() === $index"
+        (click)="selected.set($index)"
+      >
+        {{ i18n.t("Prueba") }} {{ $index + 1 }}
+      </button>
+    }
+  </div>
+  <div class="trace" aria-live="polite" aria-atomic="true">
+    <div>
+      {{ i18n.t("Entrada") }}
+      <pre dir="ltr">{{ format(result().input) }}</pre>
+    </div>
+    <div>
+      {{ i18n.t("Resultado") }}
+      <pre dir="ltr">{{ format(result().output) }}</pre>
+    </div>
+  </div>
+  <div class="links">
+    <a
+      [href]="base + 'src/app/lab/scenarios/' + id() + '.ts'"
+      target="_blank"
+      rel="noopener noreferrer"
+      >{{ i18n.t("Código en GitHub") }}</a
+    >
+    <a
+      [href]="base + 'tests/examples.test.mjs'"
+      target="_blank"
+      rel="noopener noreferrer"
+      >{{ i18n.t("Pruebas en GitHub") }}</a
+    >
+  </div>
+</section>

@@ -5,6 +5,7 @@
   "scripts": {
     "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
+    "test:examples": "node --experimental-strip-types --test tests/examples.test.mjs",
     "verify:locales": "node scripts/verify-locales.mjs"
   },
   "dependencies": {

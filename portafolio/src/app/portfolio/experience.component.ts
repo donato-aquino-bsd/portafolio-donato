@@ -1,3 +1,4 @@
+import { CvProfile } from "./cv-profile.component";
 import { PortfolioIcon } from "../shared/icon.component";
 import { Component, inject, output } from "@angular/core";
 import data from "../../../api/professional-experience.json";
@@ -5,7 +6,10 @@ import { PortfolioI18n } from "../shared/i18n";
 @Component({
   selector: "section[portfolioExperience]",
   standalone: true,
-  imports: [PortfolioIcon],
+  imports: [PortfolioIcon, CvProfile],
+  styles: [
+    ".role-demo{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#7bead9;background:transparent;border:0;cursor:pointer;padding:0;text-align:start;font-weight:600}.role-demo:hover{text-decoration:underline}",
+  ],
   templateUrl: "./experience.component.html",
 })
 export class ExperienceSection {

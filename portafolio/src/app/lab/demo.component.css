@@ -1,0 +1,60 @@
+section {
+  border: 1px solid #386070;
+  border-radius: 1rem;
+  background: linear-gradient(130deg, #103047, #101a31);
+  padding: clamp(0.8rem, 3vw, 1.3rem);
+  margin-block: 1rem;
+}
+section p:first-child,
+.links a,
+.trace div:last-child {
+  color: #7bf4dc;
+}
+.options,
+.links,
+.trace {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.options button,
+.links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  flex: 1 1 auto;
+}
+button {
+  color: white;
+  background: #0b1c2e;
+  border: 1px solid #467087;
+  border-radius: 0.65rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  background: #78eed6;
+  color: #081928;
+}
+.trace div {
+  flex: 1 1 13rem;
+  background: #071525;
+  border-radius: 0.6rem;
+  padding: 0.8rem;
+  min-width: 0;
+  color: #a6caff;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.85rem/1.5 monospace;
+  color: #edf6ff;
+  margin: 0.5rem 0 0;
+}
+.links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

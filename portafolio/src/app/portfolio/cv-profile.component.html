@@ -1,0 +1,53 @@
+<div class="shell">
+  <div class="top">
+    <h3>{{ i18n.t("CV por secciones") }}</h3>
+    <div dir="ltr">
+      <button
+        type="button"
+        lang="es"
+        [attr.aria-pressed]="language() === 'es'"
+        (click)="language.set('es')"
+      >
+        Español
+      </button>
+      <button
+        type="button"
+        lang="en"
+        [attr.aria-pressed]="language() === 'en'"
+        (click)="language.set('en')"
+      >
+        English
+      </button>
+    </div>
+  </div>
+  <label
+    >{{ i18n.t("Buscar en el CV") }}
+    <input
+      type="search"
+      dir="auto"
+      [value]="query()"
+      #search
+      (input)="query.set(search.value)"
+      placeholder="Angular, SQL, Xalapa…"
+      maxlength="100"
+    />
+  </label>
+  @if (query().trim()) {
+    <p role="status">{{ i18n.t("Coincidencias") }} · {{ matches().length }}</p>
+  }
+  <div class="groups" [attr.lang]="language()" dir="ltr">
+    @for (group of matches(); track group.title) {
+      <details [open]="!!query().trim()">
+        <summary>{{ group.title }}</summary>
+        @for (block of group.body; track $index) {
+          <p
+            [class.match]="highlights(block.text)"
+            [class.subtitle]="block.kind === 'title'"
+          >
+            {{ block.text }}
+          </p>
+        }
+      </details>
+    }
+  </div>
+</div>

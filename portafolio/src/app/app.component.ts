@@ -6,6 +6,7 @@ import { Waveform } from "./assistant/waveform";
 import { ContactSection } from "./contact/contact.component";
 import { ValuesSection } from "./portfolio/values.component";
 import { SkillsSection } from "./portfolio/skills.component";
+import { DemoComponent } from "./lab/demo.component";
 import { ExperienceSection } from "./portfolio/experience.component";
 import { SpecialtiesSection } from "./portfolio/specialties.component";
 import { Atmosphere } from "./shared/atmosphere.component";
@@ -55,6 +56,7 @@ const ASSISTANT_GREETING =
     ValuesSection,
     SkillsSection,
     ExperienceSection,
+    DemoComponent,
     SpecialtiesSection,
     Atmosphere,
     CommonModule,
@@ -239,6 +241,12 @@ export class AppComponent {
   ]);
   private lastTrigger: HTMLElement | null = null;
   constructor() {
+    const example = new URLSearchParams(location.search).get("ejemplo");
+    if (example) setTimeout(() => this.openReference(example));
+    else if (location.hash === "#cv")
+      setTimeout(() =>
+        document.getElementById("cv")?.scrollIntoView({ behavior: "instant" }),
+      );
     try {
       const prefs = JSON.parse(
         localStorage.getItem("donato-assistant-preferences") || "{}",
@@ -384,6 +392,11 @@ export class AppComponent {
   }
   closeReference() {
     this.reference.set(null);
+    const url = new URL(location.href);
+    if (url.searchParams.has("ejemplo")) {
+      url.searchParams.delete("ejemplo");
+      history.replaceState(history.state, "", url);
+    }
     document.body.style.overflow = "";
     setTimeout(() => {
       if (this.lastTrigger?.isConnected)

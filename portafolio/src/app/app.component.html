@@ -300,8 +300,9 @@
             <p>{{ t(entry.versions) }}</p>
           </section>
         }
+        <portfolio-demo [id]="entry.id" />
         <section class="reference-example" aria-labelledby="example-title">
-          <h3 id="example-title">{{ t("Ejemplo interactivo") }}</h3>
+
           <p>
             {{
               t(
@@ -309,7 +310,7 @@
               )
             }}
           </p>
-          <label for="example-search">{{
+          <label id="example-title" for="example-search">{{
             t("Buscar tecnología o experiencia")
           }}</label>
           <input

@@ -34,6 +34,15 @@
           )
         }}
       </p>
+      <button
+        type="button"
+        class="role-demo"
+        aria-haspopup="dialog"
+        (click)="showReference.emit('enterprise')"
+      >
+        {{ t("Ejemplo interactivo") }} ·
+        {{ t("Sistemas empresariales y datos") }} <portfolio-icon />
+      </button>
     </article>
     <article>
       <span class="timeline-dot"></span>
@@ -46,6 +55,15 @@
           )
         }}
       </p>
+      <button
+        type="button"
+        class="role-demo"
+        aria-haspopup="dialog"
+        (click)="showReference.emit('automation')"
+      >
+        {{ t("Ejemplo interactivo") }} · {{ t("Automatización de procesos") }}
+        <portfolio-icon />
+      </button>
     </article>
     <article>
       <span class="timeline-dot"></span>
@@ -59,9 +77,19 @@
           )
         }}
       </p>
+      <button
+        type="button"
+        class="role-demo"
+        aria-haspopup="dialog"
+        (click)="showReference.emit('hybrid')"
+      >
+        {{ t("Ejemplo interactivo") }} ·
+        {{ t("Desarrollo web y móvil híbrido") }} <portfolio-icon />
+      </button>
     </article>
   </div>
 </div>
+<portfolio-cv-profile id="cv" />
 <div class="shell experience-examples">
   <h3>{{ t("Experiencia aplicada por tipo de solución") }}</h3>
   <p class="section-note">
