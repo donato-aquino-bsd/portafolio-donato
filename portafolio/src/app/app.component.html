@@ -6,9 +6,14 @@
       class="wordmark"
       href="#inicio"
       [attr.aria-label]="t('Donato Aquino, inicio')"
-      ><span class="monogram" aria-hidden="true">DA<span>↗</span></span
-      ><strong class="brand-portfolio">{{ t("PORTAFOLIO") }}</strong></a
     >
+      <span class="monogram" aria-hidden="true" dir="ltr">
+        DA<svg viewBox="0 0 16 16" width="16" height="16" fill="none" focusable="false">
+          <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="2.6" />
+        </svg>
+      </span>
+      <strong class="brand-portfolio">{{ t("PORTAFOLIO") }}</strong>
+    </a>
     <nav
       id="site-navigation"
       class="site-navigation"
@@ -118,7 +123,7 @@
         srcset="/arquitectura-estatica.svg"
       />
       <img
-        [src]="'/arquitectura.svg?v=13#' + i18n.language()"
+        [src]="'/arquitectura.svg?v=14#' + i18n.language()"
         alt="Angular · .NET · SQL"
         width="478"
         height="470"

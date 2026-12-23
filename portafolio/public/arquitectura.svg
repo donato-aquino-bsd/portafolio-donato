@@ -5,22 +5,24 @@
   .save, .caption { opacity:0 }
   .caption:target, .caption.default { opacity:1 }
   .caption:target ~ .default { opacity:0 }
+  /* The reading pauses extend the cycle, not the independent arrow or dash loops. */
   @media (prefers-reduced-motion: no-preference) {
+    svg { --cycle:30s }
     .level, .packet, .pulse, .mini, .read, .save, .tick, .load, .selected {
-      animation: transfer 20s ease-in-out infinite;
+      animation: transfer var(--cycle) ease-in-out infinite;
     }
     .ui { animation-name: liftUI }
-    .guides { animation: liftUI 20s ease-in-out infinite }
+    .guides { animation: liftUI var(--cycle) ease-in-out infinite }
     .api { animation-name: liftAPI }
     .data { animation-name: liftSQL }
     .packet { opacity:1 }
     /* Inherit the exact window timing without its translation or scale. */
-    .leg { animation: revealSQL 20s ease-in-out infinite; transform:none !important }
+    .leg { animation: revealSQL var(--cycle) ease-in-out infinite; transform:none !important }
     .leg.api-leg { animation-name: revealAPI }
     .arrow { animation: travel 2.5s linear infinite }
     .echo { animation-delay:-1.25s }
-    .filename { animation: typeName 20s infinite }
-    .filename-caret { animation: nameCaret 20s step-end infinite }
+    .filename { animation: typeName var(--cycle) infinite }
+    .filename-caret { animation: nameCaret var(--cycle) step-end infinite }
     .trail { animation-delay:.1s }
     .data .pulse, .window-data { animation-name: revealSQL }
     .api .pulse, .window-api { animation-name: revealAPI }
@@ -31,24 +33,24 @@
     .tick { animation-name: commit }
     .dash { animation: trace 2.4s linear infinite }
     .load { animation-name: progress; transform-origin: left; transform-box: fill-box }
-    .compiled { animation: compiled 20s infinite }
-    .line0 { animation: type0 20s infinite } .caret0 { animation: caret0 20s step-end infinite }
-    .line1 { animation: type1 20s infinite } .caret1 { animation: caret1 20s step-end infinite }
-    .line2 { animation: type2 20s infinite } .caret2 { animation: caret2 20s step-end infinite }
-    .line3 { animation: type3 20s infinite } .caret3 { animation: caret3 20s step-end infinite }
-    .line4 { animation: type4 20s infinite } .caret4 { animation: caret4 20s step-end infinite }
-    .line5 { animation: type5 20s infinite } .caret5 { animation: caret5 20s step-end infinite }
-    .line6 { animation: type6 20s infinite } .caret6 { animation: caret6 20s step-end infinite }
+    .compiled { animation: compiled var(--cycle) infinite }
+    .line0 { animation: type0 var(--cycle) infinite } .caret0 { animation: caret0 var(--cycle) step-end infinite }
+    .line1 { animation: type1 var(--cycle) infinite } .caret1 { animation: caret1 var(--cycle) step-end infinite }
+    .line2 { animation: type2 var(--cycle) infinite } .caret2 { animation: caret2 var(--cycle) step-end infinite }
+    .line3 { animation: type3 var(--cycle) infinite } .caret3 { animation: caret3 var(--cycle) step-end infinite }
+    .line4 { animation: type4 var(--cycle) infinite } .caret4 { animation: caret4 var(--cycle) step-end infinite }
+    .line5 { animation: type5 var(--cycle) infinite } .caret5 { animation: caret5 var(--cycle) step-end infinite }
+    .line6 { animation: type6 var(--cycle) infinite } .caret6 { animation: caret6 var(--cycle) step-end infinite }
     .selected { animation-name: select }
   }
   /* SQL to API to UI, then the same path in reverse. */
   @keyframes liftUI {
-    0%,34.8%,65.2%,100% { transform:translateY(22px) }
-    39.6%,60.4% { transform:translateY(84px) }
+    0%,35.2%,66.133%,100% { transform:translateY(22px) }
+    38.4%,62.933% { transform:translateY(84px) }
   }
   @keyframes liftAPI {
-    0%,11.2%,88.8%,100% { transform:translateY(0px) }
-    16%,84% { transform:translateY(72px) }
+    0%,12.8%,88.533%,100% { transform:translateY(0px) }
+    16%,85.333% { transform:translateY(72px) }
   }
   @keyframes liftSQL { 0%,100% { transform:translateY(50px) } }
   @keyframes travel {
@@ -58,58 +60,58 @@
     62%,100% { transform:translateY(-140px) scale(.55); opacity:0 }
   }
   @keyframes typeName {
-    0%,42% { transform:translateX(0); animation-timing-function:steps(13) }
-    47.5%,100% { transform:translateX(104px) }
+    0%,40% { transform:translateX(0); animation-timing-function:steps(13) }
+    43.667%,100% { transform:translateX(104px) }
   }
   @keyframes nameCaret {
-    0%,48.5%,100% { opacity:0 }
-    42% { opacity:1 }
+    0%,44.333%,100% { opacity:0 }
+    40% { opacity:1 }
   }
   /* Read from the plate below. Save from above, then settle at the same height. */
   @keyframes revealSQL {
-    0%,.5%,11.2%,99.5%,100% { opacity:0; transform:translateY(76px) scale(.04) }
-    87.7% { opacity:0; transform:translateY(-66px) scale(.04) }
-    3.2%,9.6%,90.4%,96.8% { opacity:1; transform:translateY(0) scale(1.12) }
-    6.4%,93.6% { opacity:1; transform:translateY(-2px) scale(1.12) }
+    0%,0.333%,12.8%,99.667%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    87.8% { opacity:0; transform:translateY(-66px) scale(.04) }
+    2.133%,10.4%,89.6%,97.2% { opacity:1; transform:translateY(0) scale(1.12) }
+    4.267%,91.733% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes revealAPI {
-    0%,15%,34.8%,85%,100% { opacity:0; transform:translateY(76px) scale(.04) }
-    64.1% { opacity:0; transform:translateY(-66px) scale(.04) }
-    17.6%,33.2%,66.8%,82.4% { opacity:1; transform:translateY(0) scale(1.12) }
-    25.4%,74.6% { opacity:1; transform:translateY(-2px) scale(1.12) }
+    0%,15.333%,35.2%,86%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    65.4% { opacity:0; transform:translateY(-66px) scale(.04) }
+    17.067%,32.8%,67.2%,83.6% { opacity:1; transform:translateY(0) scale(1.12) }
+    22.267%,72.4% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes revealUI {
-    0%,38.6%,61.4%,100% { opacity:0; transform:translateY(76px) scale(.04) }
-    50% { opacity:0; transform:translateY(-66px) scale(.04) }
-    41.2%,48.3%,52.7%,58.8% { opacity:1; transform:translateY(0) scale(1.12) }
-    45%,55% { opacity:1; transform:translateY(-2px) scale(1.12) }
+    0%,37.733%,63.6%,100% { opacity:0; transform:translateY(76px) scale(.04) }
+    52% { opacity:0; transform:translateY(-66px) scale(.04) }
+    39.467%,49.533%,53.8%,61.2% { opacity:1; transform:translateY(0) scale(1.12) }
+    42%,55.333% { opacity:1; transform:translateY(-2px) scale(1.12) }
   }
   @keyframes transfer {
-    0%,9.6%,90.4%,100% { transform:translate(29px,400px);color:#b79aff }
-    16.8%,33.2%,66.8%,83.2% { transform:translate(29px,300px);color:#78b9ff }
-    41.2%,58.8% { transform:translate(29px,190px);color:#65f5e2 }
+    0%,10.4%,88.933%,100% { transform:translate(29px,400px);color:#b79aff }
+    15.2%,32.8%,66.533%,84.133% { transform:translate(29px,300px);color:#78b9ff }
+    38.133%,61.2% { transform:translate(29px,190px);color:#65f5e2 }
   }
-  @keyframes read { 0%,49.2%,100% {opacity:1} 50%,99.2% {opacity:0} }
-  @keyframes save { 0%,50%,100% {opacity:0} 50.8%,99.2% {opacity:1} }
-  @keyframes commit { 0%,92.8%,99.2%,100% {opacity:0} 94.4%,97.6% {opacity:1} }
+  @keyframes read { 0%,51.467%,100% {opacity:1} 52%,99.467% {opacity:0} }
+  @keyframes save { 0%,52%,100% {opacity:0} 52.533%,99.467% {opacity:1} }
+  @keyframes commit { 0%,91.2%,98.8%,100% {opacity:0} 92.267%,97.733% {opacity:1} }
   @keyframes trace { to { stroke-dashoffset:-56 } }
-  @keyframes progress { 0%,41.2% {transform:scaleX(.05)} 47.6%,100% {transform:scaleX(1)} }
-  @keyframes select { 0%,4.8%,9.6%,100% { transform:translateY(0) } 6.4%,8% { transform:translateY(17px) } }
-  @keyframes compiled { 0%,29.4%,100% { opacity:0 } 30.2%,34% { opacity:1 } }
-  @keyframes type0 { 0%,17.6% { transform:translateX(0); animation-timing-function:steps(20) } 22.1%,100% { transform:translateX(156.0px) } }
-  @keyframes caret0 { 0%,22.6%,100% { opacity:0 } 17.6% { opacity:1 } }
-  @keyframes type1 { 0%,22.6% { transform:translateX(0); animation-timing-function:steps(1) } 23%,100% { transform:translateX(7.8px) } }
-  @keyframes caret1 { 0%,23.5%,100% { opacity:0 } 22.6% { opacity:1 } }
-  @keyframes type2 { 0%,23.5% { transform:translateX(0); animation-timing-function:steps(19) } 28.6%,100% { transform:translateX(148.2px) } }
-  @keyframes caret2 { 0%,29%,100% { opacity:0 } 23.5% { opacity:1 } }
-  @keyframes type3 { 0%,29% { transform:translateX(0); animation-timing-function:steps(1) } 29.4%,100% { transform:translateX(7.8px) } }
-  @keyframes caret3 { 0%,33.2%,100% { opacity:0 } 29% { opacity:1 } }
-  @keyframes type4 { 0%,66.8% { transform:translateX(0); animation-timing-function:steps(16) } 70.5%,100% { transform:translateX(134.4px) } }
-  @keyframes caret4 { 0%,71%,100% { opacity:0 } 66.8% { opacity:1 } }
-  @keyframes type5 { 0%,71% { transform:translateX(0); animation-timing-function:steps(18) } 75%,100% { transform:translateX(151.2px) } }
-  @keyframes caret5 { 0%,75.5%,100% { opacity:0 } 71% { opacity:1 } }
-  @keyframes type6 { 0%,75.5% { transform:translateX(0); animation-timing-function:steps(17) } 79.5%,100% { transform:translateX(142.8px) } }
-  @keyframes caret6 { 0%,82.4%,100% { opacity:0 } 75.5% { opacity:1 } }
+  @keyframes progress { 0%,39.467% {transform:scaleX(.05)} 43.733%,100% {transform:scaleX(1)} }
+  @keyframes select { 0%,3.2%,6.4%,100% { transform:translateY(0) } 4.267%,5.333% { transform:translateY(17px) } }
+  @keyframes compiled { 0%,24.933%,100% { opacity:0 } 25.467%,33.333% { opacity:1 } }
+  @keyframes type0 { 0%,17.067% { transform:translateX(0); animation-timing-function:steps(20) } 20.067%,100% { transform:translateX(156.0px) } }
+  @keyframes caret0 { 0%,20.4%,100% { opacity:0 } 17.067% { opacity:1 } }
+  @keyframes type1 { 0%,20.4% { transform:translateX(0); animation-timing-function:steps(1) } 20.667%,100% { transform:translateX(7.8px) } }
+  @keyframes caret1 { 0%,21%,100% { opacity:0 } 20.4% { opacity:1 } }
+  @keyframes type2 { 0%,21% { transform:translateX(0); animation-timing-function:steps(19) } 24.4%,100% { transform:translateX(148.2px) } }
+  @keyframes caret2 { 0%,24.667%,100% { opacity:0 } 21% { opacity:1 } }
+  @keyframes type3 { 0%,24.667% { transform:translateX(0); animation-timing-function:steps(1) } 24.933%,100% { transform:translateX(7.8px) } }
+  @keyframes caret3 { 0%,32.8%,100% { opacity:0 } 24.667% { opacity:1 } }
+  @keyframes type4 { 0%,67.2% { transform:translateX(0); animation-timing-function:steps(16) } 69.667%,100% { transform:translateX(134.4px) } }
+  @keyframes caret4 { 0%,70%,100% { opacity:0 } 67.2% { opacity:1 } }
+  @keyframes type5 { 0%,70% { transform:translateX(0); animation-timing-function:steps(18) } 72.667%,100% { transform:translateX(151.2px) } }
+  @keyframes caret5 { 0%,73%,100% { opacity:0 } 70% { opacity:1 } }
+  @keyframes type6 { 0%,73% { transform:translateX(0); animation-timing-function:steps(17) } 75.667%,100% { transform:translateX(142.8px) } }
+  @keyframes caret6 { 0%,83.6%,100% { opacity:0 } 73% { opacity:1 } }
 </style>
 <defs>
 <clipPath id="pdf-name"><rect class="filename" x="-146" y="-16" width="104" height="22"/></clipPath>
