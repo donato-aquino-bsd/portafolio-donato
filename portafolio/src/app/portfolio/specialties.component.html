@@ -27,26 +27,23 @@
 </div>
 <div class="project-grid">
   @if (topic() === "Todos" || topic() === "Frontend") {
-    <article class="project-card">
+    <article class="project-card interface-card">
       <div class="project-visual">
-        <div class="mock-toolbar">
-          <span class="mini-logo">⌘</span
-          ><span>{{ t("Desarrollo de interfaces") }}</span
-          ><span class="mock-chip">{{ t("Angular") }}</span>
+        <div class="specialty-title">
+          <span>{{ t("Desarrollo de interfaces") }}</span>
+          <span class="specialty-tool">{{ t("Angular") }}</span>
         </div>
-        <div class="specialty-visual">
-          {{ t("Interfaces claras.") }}<br /><strong>{{
-            t("Experiencias conectadas.")
-          }}</strong>
-        </div>
-        <div class="mock-caption">
-          <span>{{ t("Angular Material · PrimeNG") }}</span
-          ><span>{{ t("Tailwind CSS") }}</span>
-        </div>
+        <img
+          src="/specialties/interface.svg"
+          width="320"
+          height="154"
+          loading="lazy"
+          alt=""
+        />
       </div>
       <div class="project-body">
         <span class="project-number">{{ t("01 / FRONTEND") }}</span>
-        <h3>{{ t("Del requerimiento") }}<br />{{ t("a la interfaz.") }}</h3>
+        <h3>{{ t("Del requerimiento") }} {{ t("a la interfaz.") }}</h3>
         <p>
           {{
             t(
@@ -57,7 +54,9 @@
         <div class="tags">
           <span>{{ t("Angular") }}</span
           ><span>{{ t("TypeScript") }}</span
-          ><span>{{ t("RxJS") }}</span>
+          ><span>{{ t("RxJS") }}</span
+          ><span>Angular Material</span><span>PrimeNG</span
+          ><span>Tailwind CSS</span>
         </div>
         <button
           class="project-link"
@@ -70,25 +69,23 @@
     </article>
   }
   @if (topic() === "Todos" || topic() === "Backend y datos") {
-    <article class="project-card">
-      <div class="project-visual code-visual">
-        <div class="mock-toolbar">
-          <span class="file-dot"></span
-          ><span>{{ t("Integración y datos") }}</span
-          ><span class="mock-chip">{{ t(".NET + SQL") }}</span>
+    <article class="project-card integration-card">
+      <div class="project-visual">
+        <div class="specialty-title">
+          <span>{{ t("Integración y datos") }}</span>
+          <span class="specialty-tool">{{ t(".NET + SQL") }}</span>
         </div>
-        <div class="specialty-visual">
-          {{ t("APIs REST → ETL") }}<br /><strong>{{
-            t("Data Warehouse · SQL Server · Teradata")
-          }}</strong>
-        </div>
-        <div class="code-status">
-          {{ t("Data Warehouse · Optimización de consultas") }}
-        </div>
+        <img
+          src="/specialties/integration.svg"
+          width="320"
+          height="154"
+          loading="lazy"
+          alt=""
+        />
       </div>
       <div class="project-body">
         <span class="project-number">{{ t("02 / BACKEND Y DATOS") }}</span>
-        <h3>{{ t("Datos que") }}<br />{{ t("conectan sistemas.") }}</h3>
+        <h3>{{ t("Datos que") }} {{ t("conectan sistemas.") }}</h3>
         <p>
           {{
             t(
@@ -99,7 +96,8 @@
         <div class="tags">
           <span>{{ t("C# / .NET") }}</span
           ><span>{{ t("T-SQL") }}</span
-          ><span>{{ t("SSIS") }}</span>
+          ><span>{{ t("SSIS") }}</span
+          ><span>Teradata</span><span>ETL</span><span>REST</span>
         </div>
         <button
           class="project-link"
@@ -112,26 +110,23 @@
     </article>
   }
   @if (topic() === "Todos" || topic() === "IA") {
-    <article class="project-card">
-      <div class="project-visual assistant-visual">
-        <div class="mock-toolbar">
-          <span class="spark">✦</span
-          ><span>{{ t("Donato · Asistente de IA") }}</span>
+    <article class="project-card assistant-card">
+      <div class="project-visual">
+        <div class="specialty-title">
+          <span>{{ t("Donato · Asistente de IA") }}</span>
+          <span class="specialty-tool">{{ t("OpenAI API") }}</span>
         </div>
-        <div class="specialty-visual">
-          {{ t("Tus preguntas.") }}<br /><strong>{{
-            t("Respuestas sobre mi trabajo.")
-          }}</strong>
-        </div>
-        <div class="source-line">
-          {{ t("Texto y voz generados con IA · Perfil profesional") }}
-        </div>
+        <img
+          src="/specialties/assistant.svg"
+          width="320"
+          height="154"
+          loading="lazy"
+          alt=""
+        />
       </div>
       <div class="project-body">
         <span class="project-number">{{ t("03 / IA APLICADA") }}</span>
-        <h3>
-          {{ t("Conversemos sobre") }}<br />{{ t("lo que puedo aportar.") }}
-        </h3>
+        <h3>{{ t("Conversemos sobre") }} {{ t("lo que puedo aportar.") }}</h3>
         <p>
           {{
             t(

@@ -7,41 +7,9 @@
 .code-atmosphere .data-neural {
   opacity: 0.32;
 }
-.assistant-anchor {
-  display: contents;
-}
 @media (max-width: 960px) {
   .site-header .topbar {
     gap: clamp(6px, 2vw, 12px);
-  }
-  .assistant-anchor {
-    display: block;
-    flex: 0 0 44px;
-    height: 44px;
-  }
-  .assistant-anchor .assistant-fab {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 4px;
-    border-radius: 14px;
-    justify-content: center;
-    background: #102d3c;
-    box-shadow: none;
-  }
-  .assistant-anchor .assistant-fab:not(.user-positioned) {
-    position: relative;
-    inset: auto;
-  }
-  .assistant-anchor .assistant-fab svg {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
-  }
-  .assistant-anchor .assistant-fab :is(span, small),
-  .assistant-anchor .assistant-fab::before,
-  .assistant-anchor .assistant-fab::after {
-    display: none;
   }
   .topbar .language-control {
     flex: 0 1 136px;
@@ -66,11 +34,8 @@
     padding-inline: 8px;
     gap: 6px;
   }
-  .topbar .compact .select-caption {
-    display: none;
-  }
   .topbar .language-control {
-    flex-basis: 106px;
+    flex-basis: 126px;
   }
   .topbar .brand-portfolio {
     font-size: clamp(9px, 2.6vw, 12px);
@@ -80,7 +45,19 @@
     padding-inline: 10px;
   }
 }
-@media (max-width: 349px) {
+@media (max-width: 359px) {
+  .topbar .language-control {
+    flex-basis: 116px;
+  }
+  .topbar .compact .select-caption {
+    font-size: 9px;
+  }
+  .topbar .brand-portfolio {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+}
+@media (max-width: 315px) {
   .topbar .brand-portfolio {
     display: none;
   }

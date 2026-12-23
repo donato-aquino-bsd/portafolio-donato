@@ -79,9 +79,20 @@
         (click)="showReference.emit(item.id)"
         aria-haspopup="dialog"
       >
-        <span class="profile-emblem" aria-hidden="true">{{ item.icon }}</span
-        ><strong>{{ t(item.name) }}</strong
-        ><span>{{ t("Explorar experiencia") }} <portfolio-icon /></span>
+        <svg
+          class="case-symbol"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path [attr.d]="symbols[item.id]" />
+        </svg>
+        <strong>{{ t(item.name) }}</strong>
+        <span>{{ t("Explorar experiencia") }} <portfolio-icon /></span>
       </button>
     }
   </div>

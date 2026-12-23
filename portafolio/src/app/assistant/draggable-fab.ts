@@ -109,7 +109,6 @@ export class DraggableFab implements AfterViewInit, OnDestroy {
   private place(left: number, top: number) {
     const el = this.element.nativeElement,
       rect = el.getBoundingClientRect();
-    el.classList.add("user-positioned");
     el.style.left =
       Math.max(24, Math.min(left, innerWidth - rect.width - 24)) + "px";
     el.style.top =
@@ -134,7 +133,6 @@ export class DraggableFab implements AfterViewInit, OnDestroy {
     const style = this.element.nativeElement.style;
     for (const property of ["left", "top", "right", "bottom"])
       style.removeProperty(property);
-    this.element.nativeElement.classList.remove("user-positioned");
     this.positioned = false;
     try {
       localStorage.removeItem(this.key);

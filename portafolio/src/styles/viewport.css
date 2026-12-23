@@ -79,6 +79,17 @@ html {
     font-size: 17px;
   }
 }
+@media (max-width: 600px) and (max-height: 675px) {
+  .hero .actions {
+    width: calc(100% - 82px);
+    margin-right: auto;
+    margin-left: 0;
+  }
+  .hero .actions > a {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
 .stack-design img {
   display: block;
   width: 100%;

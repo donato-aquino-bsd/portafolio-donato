@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 154" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="side"><stop stop-color="#275e98"/><stop offset=".5" stop-color="#16375c"/><stop offset="1" stop-color="#0c213d"/></linearGradient>
+    <g id="rack">
+      <path d="M-42 0 0 21 42 0V14L0 35-42 14Z" fill="url(#side)" stroke="#79bfff"/>
+      <path d="M-42 0 0-21 42 0 0 21Z" fill="#1a4069" stroke="#96cbff"/>
+      <path d="M-33 10-15 19" stroke="#70ecd8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M27 14l3-1.5m3-1.5 3-1.5" stroke="#b8dcff" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M34 80V115L88 142 160 106 228 140 272 118V82M45 66V38L102 10 160 39 216 11 265 36V66" stroke="#325983" stroke-dasharray="3 4"/>
+  <path d="M64 78H252" stroke="#6bbaff" stroke-width="2" stroke-dasharray="4 5"/>
+  <g fill="#a4e8ff"><circle cx="91" cy="78" r="3"/><circle cx="225" cy="78" r="3"/></g>
+  <use href="#rack" x="160" y="89"/><use href="#rack" x="160" y="66"/><use href="#rack" x="160" y="43"/>
+  <path d="M141 43 160 34 179 43 160 52Z" stroke="#9ae6ff" stroke-width="2"/>
+  <g transform="translate(50 78)"><path d="M0-31 27-16V16L0 31-27 16V-16Z" fill="#102942" stroke="#82bfff" stroke-width="1.6"/>
+  <path d="M-10-10h-2q-3 0-3 4v3l-4 3 4 3v3q0 4 3 4h2M10-10h2q3 0 3 4v3l4 3-4 3v3q0 4-3 4h-2M3-10-3 10" stroke="#bddfff" stroke-width="2.5"/></g>
+  <g transform="translate(269 78)" stroke="#8dcaff" stroke-width="1.5">
+    <path d="M-24-19V19a24 9 0 0 0 48 0V-19Z" fill="url(#side)"/>
+    <path d="M-24-7a24 9 0 0 0 48 0M-24 6a24 9 0 0 0 48 0"/>
+    <ellipse cy="-19" rx="24" ry="9" fill="#245585"/>
+  </g>
+</svg>
